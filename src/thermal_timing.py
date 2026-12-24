@@ -101,8 +101,8 @@ w[["temperature_2m", "shortwave_radiation", "cloud_cover", "wind_speed_10m"]].pl
         ("md", t(
             "## 2. Model povrchu a jeden jasný den\n\n"
             "Pro každý povrch se každou minutu řeší energetická bilance $R_n = H + LE + G$:\n\n"
-            "- $R_n$: pohlcené sluneční záření $(1 - \\alpha)\\,S$ plus dlouhovlnná bilance $\\varepsilon\\,(L_\\downarrow - \\sigma T^4)$. L↓ z oblohy je z teploty a vlhkosti vzduchu (Brutsaert 1975) a z oblačnosti (Crawford a Duchon 1999).\n"
-            "- $H$: citelné teplo do vzduchu $h\\,(T - T_a)$, $h = 5{,}7 + 3{,}8\\,U$ (W·m⁻²·K⁻¹), kde $U$ je vítr ve 2 m (m/s) (z větru v 10 m logaritmickým profilem, ×0,75).\n"
+            "- $R_n$: pohlcené sluneční záření $(1 - \\alpha)\\,S$ plus dlouhovlnná bilance $\\varepsilon\\,(L_\\downarrow - \\sigma T^4)$. L↓ (dlouhovlnné záření oblohy) se počítá z teploty a vlhkosti vzduchu (Brutsaert 1975) a z oblačnosti (Crawford a Duchon 1999).\n"
+            "- $H$: citelné teplo do vzduchu $h\\,(T - T_a)$, $h = 5{,}7 + 3{,}8\\,U$ (W·m⁻²·K⁻¹), kde $U$ je rychlost větru ve 2 m (m/s; z větru v 10 m podle logaritmického profilu, ×0,75).\n"
             "- $LE$: výpar $\\rho L\\,(q^*(T) - q_a) / (r_a + r_s)$; odpor průduchů $r_s$ je u louky 70 s/m, u lesa 100 s/m, voda se vypařuje volně, asfalt a panel vůbec.\n"
             "- $G$: teplo do hloubky. Asfalt a půda mají 12 vrstev do 1 m, rybník je promíchaná vrstva vody 1 m, koruny lesa a FV panel jsou tenká vrstva bez vedení do země.\n\n"
             "Sluneční záření, teplota, vlhkost, oblačnost a vítr jsou skutečné hodinové hodnoty z Open-Meteo. Model běží od začátku období, prvních 14 dní slouží k rozběhu.",

@@ -229,7 +229,7 @@ print(f"{day}: median LST by τ:", {k: round(v, 1) for k, v in sens.items()})
 pd.DataFrame(rows).T.round(1)
 ''')),
         ("task", t(
-            "O kolik stupňů posune teplotu oprava o emisivitu a o kolik oprava o atmosféru? Jak moc se medián teploty změní, když τ změníš o 0,05? Co z toho plyne pro přesnost teploty povrchu, když parametry atmosféry pro daný den neznáš?",
+            "O kolik stupňů posune teplotu oprava na emisivitu a o kolik oprava na atmosféru? Jak moc se medián teploty změní, když τ změníš o 0,05? Co z toho plyne pro přesnost teploty povrchu, když parametry atmosféry pro daný den neznáš?",
             "By how many degrees does the emissivity correction shift the temperature, and by how many the atmospheric correction? How much does the median temperature change when τ changes by 0.05? What does this mean for the accuracy of surface temperature when you do not know the atmospheric parameters for the day?")),
         ("md", t(
             "## 3. Povrchový tepelný ostrov\n\nPorovnáme teplotu povrchu zástavby s okolní zemědělskou krajinou a lesem ve dvou dnech. Pro oba dny tu používáme stejné parametry atmosféry, což je zjednodušení: v květnu 2017 bylo ovzduší jiné než ve vlně veder 2019.",

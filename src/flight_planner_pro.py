@@ -265,7 +265,7 @@ w = open_meteo({"latitude": LAT, "longitude": LON, "forecast_days": 1, "wind_spe
                 "hourly": "wind_speed_80m,wind_direction_80m"})
 met = pd.DataFrame(w["hourly"]).set_index("time")
 hour = 6 + int(met.wind_speed_80m.values[6:21].argmax())
-WIND = float(met.wind_speed_80m.iloc[hour])    # ◀ parametr: rychlost větru (m/s); výchozí je největrnější hodina dneška mezi 6 a 20 h
+WIND = float(met.wind_speed_80m.iloc[hour])    # ◀ parametr: rychlost větru (m/s); výchozí je dnešní hodina s nejsilnějším větrem mezi 6 a 20 h
 WDIR = float(met.wind_direction_80m.iloc[hour]) # ◀ parametr: odkud vítr fouká (°, 0 = od severu)
 T_TURN = 8.0                                    # ◀ parametr: čas na jednu otočku (s), orientačně
 P_AVG = 77.0 / (45 / 60)                        # průměrný výkon (W) z udávané výdrže 45 min s baterií 77 Wh

@@ -37,14 +37,14 @@ def meta(P):
         "sources": {
             "cs": [
                 "Počasí: Open-Meteo.com (CC BY 4.0), https://open-meteo.com",
-                "DJI Mavic 3 Enterprise (3E): vzletová hmotnost 915 g, vrtule 9453F (9,4″), baterie 77 Wh, max. doba visení 38 min, max. rychlost klesání 6 m/s; DJI Matrice 350 RTK: hmotnost s bateriemi TB65 6,47 kg, max. vzletová 9,2 kg, vrtule 21″, 2 × 263 Wh, max. rychlost klesání 7 m/s (technické listy DJI).",
+                "DJI Mavic 3 Enterprise (3E): vzletová hmotnost 915 g, vrtule 9453F (9,4″), baterie 77 Wh, max. doba visení 38 min, max. rychlost klesání 6 m/s; DJI Matrice 350 RTK: hmotnost s bateriemi TB65 6,47 kg, max. vzletová 9,2 kg, vrtule 21″, 2 × 263 Wh, max. rychlost klesání 5 m/s svisle a 7 m/s šikmo (technické listy DJI).",
                 "Leishman, J. G. (2006). *Principles of Helicopter Aerodynamics*, 2. vyd. Cambridge University Press (teorie hybnosti, účinnost FM, vírový prstenec).",
                 "Anderson, J. D. (2017). *Fundamentals of Aerodynamics*, 6. vyd. McGraw-Hill (teorie tenkého profilu).",
                 "Hustota vlhkého vzduchu přes virtuální teplotu; tlak nasycených par Magnusovým vzorcem (WMO-No. 8, 2018).",
             ],
             "en": [
                 "Weather: Open-Meteo.com (CC BY 4.0), https://open-meteo.com",
-                "DJI Mavic 3 Enterprise (3E): take-off weight 915 g, 9453F propellers (9.4″), 77 Wh battery, max. hover time 38 min, max. descent speed 6 m/s; DJI Matrice 350 RTK: weight with TB65 batteries 6.47 kg, max. take-off 9.2 kg, 21″ propellers, 2 × 263 Wh, max. descent speed 7 m/s (DJI data sheets).",
+                "DJI Mavic 3 Enterprise (3E): take-off weight 915 g, 9453F propellers (9.4″), 77 Wh battery, max. hover time 38 min, max. descent speed 6 m/s; DJI Matrice 350 RTK: weight with TB65 batteries 6.47 kg, max. take-off 9.2 kg, 21″ propellers, 2 × 263 Wh, max. descent speed 5 m/s vertical and 7 m/s tilted (DJI data sheets).",
                 "Leishman, J. G. (2006). *Principles of Helicopter Aerodynamics*, 2nd ed. Cambridge University Press (momentum theory, figure of merit, vortex ring state).",
                 "Anderson, J. D. (2017). *Fundamentals of Aerodynamics*, 6th ed. McGraw-Hill (thin airfoil theory).",
                 "Density of moist air via virtual temperature; saturation vapour pressure by the Magnus formula (WMO-No. 8, 2018).",
@@ -213,23 +213,23 @@ plt.xlabel("propeller diameter (cm)"); plt.ylabel("hover power (W)"); plt.title(
             "## 5. Klesání a vírový prstenec\n\nKdyž dron klesá svisle rychlostí srovnatelnou s indukovanou rychlostí při visení v_h, vzduch, který rotor tlačí dolů, se mu vrací shora skrz disk. Podle Leishmana (2006) je oblast vírového prstence zhruba mezi 0,5 v_h a 1,5 v_h (přesná mez závisí na měření).",
             "## 5. Descent and the vortex ring state\n\nWhen a drone descends vertically at a speed comparable to the hover induced velocity v_h, the air the rotor pushes down recirculates back through the disc from above. According to Leishman (2006) the vortex ring region lies roughly between 0.5 v_h and 1.5 v_h (the exact boundary depends on the measurements).")),
         ("code", t('''
-v_desc = {"Mavic 3E": 6, "Matrice 350": 7}          # max. rychlost klesání z technických listů (m/s)
+v_desc = {"Mavic 3E": 6, "Matrice 350": 5}          # max. svislá rychlost klesání z technických listů (m/s)
 site = "@MID@"                                       # ◀ parametr: místo (hustota = medián za 92 dní)
 for name, d in DRONES.items():
     vh = hover(d, dens[site].median())["vi"]
     print(f"{name:12s}: v_h = {vh:.1f} m/s → vírový prstenec zhruba {0.5 * vh:.1f}–{1.5 * vh:.1f} m/s, "
-          f"max. klesání výrobce {v_desc[name]} m/s ({v_desc[name] / vh:.1f} v_h)")
+          f"max. svislé klesání od výrobce {v_desc[name]} m/s ({v_desc[name] / vh:.1f} v_h)")
 ''', '''
-v_desc = {"Mavic 3E": 6, "Matrice 350": 7}          # max. descent speed from the data sheets (m/s)
+v_desc = {"Mavic 3E": 6, "Matrice 350": 5}          # max. vertical descent speed from the data sheets (m/s)
 site = "@MID@"                                       # ◀ parameter: site (density = 92-day median)
 for name, d in DRONES.items():
     vh = hover(d, dens[site].median())["vi"]
     print(f"{name:12s}: v_h = {vh:.1f} m/s → vortex ring roughly {0.5 * vh:.1f}–{1.5 * vh:.1f} m/s, "
-          f"manufacturer's max. descent {v_desc[name]} m/s ({v_desc[name] / vh:.1f} v_h)")
+          f"manufacturer's max. vertical descent {v_desc[name]} m/s ({v_desc[name] / vh:.1f} v_h)")
 ''')),
         ("task", t(
-            "Při jaké svislé rychlosti klesání hrozí vírový prstenec u Mavicu a u Matrice? Leží maximální rychlost klesání od výrobce v této oblasti? Proč je bezpečnější klesat šikmo nebo s dopřednou rychlostí a proč je nebezpečné rychlé svislé klesání těsně nad zemí, kdy už není prostor na vybrání?",
-            "At what vertical descent speed does the vortex ring state threaten the Mavic and the Matrice? Does the manufacturer's maximum descent speed lie in this region? Why is it safer to descend at an angle or with forward speed, and why is a fast vertical descent close to the ground dangerous when there is no room to recover?")),
+            "Při jaké svislé rychlosti klesání hrozí vírový prstenec u Mavicu a u Matrice? Leží maximální svislá rychlost klesání od výrobce v této oblasti? Proč je bezpečnější klesat šikmo nebo s dopřednou rychlostí a proč je nebezpečné rychlé svislé klesání těsně nad zemí, kdy už není prostor na vybrání?",
+            "At what vertical descent speed does the vortex ring state threaten the Mavic and the Matrice? Does the manufacturer's maximum vertical descent speed lie in this region? Why is it safer to descend at an angle or with forward speed, and why is a fast vertical descent close to the ground dangerous when there is no room to recover?")),
         ("task", t(
             "+ Spolužáci mohou mít notebook pro jiná místa (Praha, Sněžka a Lomnický štít; Brno, Praděd a Gerlachovský štít; České Budějovice, Plechý a Großglockner). Porovnejte nejřidší vzduch a dobu visení Mavicu na nejvyšším místě. Proč se výška bodu modelu liší od skutečné výšky vrcholu a jak to ovlivní výsledek?",
             "+ Classmates may have the notebook for other places (Prague, Sněžka and Lomnický štít; Brno, Praděd and Gerlachovský štít; České Budějovice, Plechý and Großglockner). Compare the thinnest air and the Mavic's hover time at the highest site. Why does the model point elevation differ from the real summit elevation, and how does that affect the result?")),

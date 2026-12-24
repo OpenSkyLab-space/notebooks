@@ -110,7 +110,7 @@ sc = ax[1].scatter(ground.x, ground.y, s=0.3, c=ground.z, cmap="terrain"); ax[1]
 plt.colorbar(sc, ax=ax[1]); plt.show()
 ''')),
         ("task", t(
-            "Kolik bodů na m² mají DMR 5G a DMP 1G? Skener jich na zem poslal mnohem víc: proč ČÚZK zveřejňuje jen vybrané (klíčové) body a podle čeho je asi vybíral? Ve kterém měsíci se skenovalo? Jak ovlivní listí, kolik pulzů projde až na zem, a proč se lidar pro model terénu ideálně létá mimo vegetační sezónu?",
+            "Kolik bodů na m² mají DMR 5G a DMP 1G? Skener jich na zem poslal mnohem víc: proč ČÚZK zveřejňuje jen vybrané (klíčové) body a podle čeho je asi vybíral? Ve kterém měsíci se skenovalo? Jak ovlivní listí, kolik pulzů projde až na zem, a proč se lidarové skenování pro model terénu ideálně provádí mimo vegetační sezónu?",
             "How many points per m² do DMR 5G and DMP 1G have? The scanner sent many more to the ground: why does ČÚZK publish only selected (key) points, and how might it have selected them? In which month was the scanning done? How do leaves affect how many pulses get through to the ground, and why is lidar for a terrain model ideally flown outside the growing season?")),
         ("md", t(
             "## 2. Z kolikátého odrazu je terén?\n\nKaždý bod nese číslo odrazu (return number) a počet odrazů pulzu (number of returns). Bod terénu s číslem odrazu 2 a víc znamená, že část pulzu se předtím odrazila od koruny a zbytek prošel mezerou až na zem. Les od volné plochy rozlišíme podle výšky povrchu nad terénem z rastrů DMP 1G a DMR 5G.",

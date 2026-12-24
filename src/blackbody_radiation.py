@@ -345,7 +345,7 @@ for x in ax: x.axis("off")
 plt.show()
 ''')),
         ("code", t('''
-# o kolik se splete senzor, když povrch s naměřenou zář má jinou emisivitu, než předpokládáme
+# o kolik se splete senzor, když má povrch jinou emisivitu, než předpokládáme
 T_true = 273.15 + 40          # ◀ parametr: skutečná teplota povrchu v K
 for eps_true in (0.98, 0.95, 0.92, 0.85):
     L = eps_true * planck(10.9, T_true)
@@ -358,7 +358,7 @@ for eps_true in (0.98, 0.95, 0.92, 0.85):
     print(f"ε = {eps_true:.2f}: brightness temperature {planck_inv(10.9, L) - 273.15:5.1f} °C, error {planck_inv(10.9, L) - T_true:+5.2f} K")
 ''')),
         ("task", t(
-            "Kde je oprava o emisivitu největší a proč? Zhruba o kolik kelvinů se senzor splete na každou setinu emisivity? Změň `eps_soil` na 0,95 (beton, asfalt) a sleduj, jak se změní oprava v zastavěných plochách.",
+            "Kde je oprava na emisivitu největší a proč? Zhruba o kolik kelvinů se senzor splete na každou setinu emisivity? Změň `eps_soil` na 0,95 (beton, asfalt) a sleduj, jak se změní oprava v zastavěných plochách.",
             "Where is the emissivity correction largest and why? Roughly how many kelvin is the sensor off for each hundredth of emissivity? Change `eps_soil` to 0.95 (concrete, asphalt) and watch how the correction changes in built-up areas.")),
         ("md", t(
             "## 5. Odraz oblohy\n\nPovrch s emisivitou ε odráží 1 − ε dlouhovlnného záření, které na něj svítí z oblohy. Jasná obloha je v 10 µm velmi studená, zatažená má zhruba teplotu základny oblačnosti. Senzor dostane\n\n$$\nL_\\lambda = \\varepsilon \\, B_\\lambda(T) + (1 - \\varepsilon) \\, B_\\lambda(T_\\mathrm{obloha}).\n$$",

@@ -136,12 +136,12 @@ print(f"{NAV_FILE}: {len(eph)} navigation messages")
 print(eph.groupby("system").agg(satellites=("satellite", "nunique"), messages=("satellite", "size")).to_string())
 ''')),
         ("md", t(
-            "## 2. Z efemeridy poloha družice\n\nKaždá družice vysílá svou efemeridu: GPS, Galileo a BeiDou keplerovské prvky dráhy s opravami (velká poloosa, výstřednost, sklon, délka uzlu, argument šířky a jejich změny), GLONASS polohu, rychlost a zrychlení v jednom okamžiku, ze kterých se dráha dopočítá numerickou integrací. Přijímač z nich počítá polohu družice a z ní svou polohu. Efemerida platí jen několik hodin kolem svého referenčního času, proto se vysílají nové: GPS zhruba každé 2 h, BeiDou každou hodinu, GLONASS každých 30 min, Galileo i častěji. Výpočet podle rozhraní GPS (IS-GPS-200) a GLONASS (ICD GLONASS) dává polohu v souřadnicích pevně spojených se Zemí (ECEF).",
+            "## 2. Z efemeridy poloha družice\n\nKaždá družice vysílá svou efemeridu: GPS, Galileo a BeiDou keplerovské prvky dráhy s opravami (velká poloosa, výstřednost, sklon, délka uzlu, argument šířky a jejich změny), GLONASS polohu, rychlost a zrychlení v jednom okamžiku, ze kterých se dráha dopočítá numerickou integrací. Přijímač z nich počítá polohu družice a z ní svou polohu. Efemerida platí jen několik hodin kolem svého referenčního času, proto se vysílají nové: GPS zhruba každé 2 h, BeiDou každou hodinu, GLONASS každých 30 min, Galileo ještě častěji. Výpočet podle rozhraní GPS (IS-GPS-200) a GLONASS (ICD GLONASS) dává polohu v souřadnicích pevně spojených se Zemí (ECEF).",
             "## 2. From an ephemeris to a satellite position\n\nEvery satellite broadcasts its ephemeris: GPS, Galileo and BeiDou send Keplerian orbital elements with corrections (semi-major axis, eccentricity, inclination, node longitude, argument of latitude and their rates), GLONASS sends position, velocity and acceleration at one instant, from which the orbit is computed by numerical integration. The receiver computes the satellite position from them, and its own position from that. An ephemeris is valid only for a few hours around its reference time, so new ones are broadcast: GPS about every 2 h, BeiDou every hour, GLONASS every 30 min, Galileo even more often. The computation following the GPS interface specification (IS-GPS-200) and the GLONASS ICD gives the position in Earth-fixed coordinates (ECEF).")),
         ("code", t('''
 GPS0 = datetime(1980, 1, 6, tzinfo=timezone.utc)
 def gps_seconds(t_utc):
-    return (t_utc - GPS0).total_seconds() + 18          # čas GPS je 18 s napřed před UTC (přestupné sekundy)
+    return (t_utc - GPS0).total_seconds() + 18          # čas GPS je o 18 s napřed oproti UTC (přestupné sekundy)
 
 MU = {"G": 3.986005e14, "E": 3.986004418e14, "C": 3.986004418e14}      # gravitační parametr Země (m³/s²) podle systému
 WE = {"G": 7.2921151467e-5, "E": 7.2921151467e-5, "C": 7.292115e-5}    # rotace Země (rad/s)

@@ -233,7 +233,7 @@ met = pd.DataFrame(w["hourly"]).set_index("time")
 print(met.iloc[6:20].to_string())
 ''')),
         ("code", t('''
-hour = 6 + int(met.wind_speed_80m.values[6:21].argmax())   # ◀ parametr: hodina letu (místní čas); výchozí je největrnější hodina mezi 6 a 20 h
+hour = 6 + int(met.wind_speed_80m.values[6:21].argmax())   # ◀ parametr: hodina letu (místní čas); výchozí je hodina s nejsilnějším větrem mezi 6 a 20 h
 t_exp = z_viz("t_exp", 1 / 1000)   # ◀ parametr: expoziční čas (s)
 t_read = z_viz("t_read", 0.030)    # ◀ parametr: doba vyčtení čipu u postupné závěrky (s); 0 = globální závěrka
 wind = met.wind_speed_80m.iloc[hour]
