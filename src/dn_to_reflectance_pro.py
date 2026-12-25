@@ -6,7 +6,7 @@ META = {
               "en": "From DN to reflectance, advanced: topographic correction in the Krkonoše mountains"},
     "visual": {"cs": "Od DN k odrazivosti", "en": "From DN to reflectance"},
     "lead": {
-        "cs": "Pokročilá verze notebooku k převodu DN na odrazivost. Vzorec pro odrazivost TOA dělí sinem výšky Slunce, tedy předpokládá rovinu. V horách ale každý svah dostává jiné osvětlení. Spočítáš ho z digitálního modelu terénu pro dvě scény Landsatu 8 s různou výškou Slunce, změříš, jak silně mění odrazivost lesa, a porovnáš pět topografických korekcí.",
+        "cs": "Pokročilá verze notebooku k převodu DN na odrazivost. Vzorec pro odrazivost TOA dělí sinem výšky Slunce, tedy předpokládá rovinu. V horách ale každý svah dostává jiné osvětlení. Spočítáte ho z digitálního modelu terénu pro dvě scény Landsatu 8 s různou výškou Slunce, změříte, jak silně mění odrazivost lesa, a porovnáte pět topografických korekcí.",
         "en": "The advanced version of the DN-to-reflectance notebook. The TOA reflectance formula divides by the sine of the sun elevation, i.e. it assumes flat ground. In the mountains every slope gets different illumination. You compute it from a digital elevation model for two Landsat 8 scenes with different sun elevation, measure how strongly it changes forest reflectance, and compare five topographic corrections.",
     },
     "goal": {
@@ -181,7 +181,7 @@ for season, s in L8.items():
           f"in self-shadow (cos i < 0) {np.mean(s['cosi'] < 0):.1%} of pixels")
 ''')),
         ("task", t(
-            "Porovnej mapy cos i v létě a na podzim. Proč se na podzim osvětlení jižních a severních svahů liší mnohem víc a kolik pixelů je ve vlastním stínu? Proč vzorec odrazivosti TOA z notebooku k laboratoři (dělení sinem výšky Slunce) na svahu nedává skutečnou odrazivost povrchu?",
+            "Porovnejte mapy cos i v létě a na podzim. Proč se na podzim osvětlení jižních a severních svahů liší mnohem víc a kolik pixelů je ve vlastním stínu? Proč vzorec odrazivosti TOA z notebooku k laboratoři (dělení sinem výšky Slunce) na svahu nedává skutečnou odrazivost povrchu?",
             "Compare the cos i maps in summer and in autumn. Why do south- and north-facing slopes differ much more in autumn, and how many pixels are in self-shadow? Why does the TOA reflectance formula from the lab's notebook (dividing by the sine of the sun elevation) not give the true surface reflectance on a slope?")),
         ("md", t(
             "## 3. Jak silně terén mění odrazivost lesa\n\nVezmeme lesní pixely podle WorldCoveru a proložíme přímku $\\rho = m \\cos i + b$. Kdyby svah osvětlovalo jen přímé Slunce a les odrážel stejně do všech směrů, byla by odrazivost úměrná cos i a posun b by byl nulový. Poměr $C = b/m$ je základem C-korekce (Teillet a kol. 1982).",
@@ -222,7 +222,7 @@ plt.show()
 pd.DataFrame(rows).set_index(["season", "band"]).round(3)
 ''')),
         ("task", t(
-            "Ve kterém pásmu a období je vztah s cos i nejsilnější? Proč má modrá pásmo velké C, tedy velký posun ve srovnání se sklonem, a SWIR skoro nulové? Spoj to s podílem difuzního světla oblohy v jednotlivých vlnových délkách.",
+            "Ve kterém pásmu a období je vztah s cos i nejsilnější? Proč má modré pásmo velké C, tedy velký posun ve srovnání se sklonem, a SWIR skoro nulové? Spoj to s podílem difuzního světla oblohy v jednotlivých vlnových délkách.",
             "In which band and season is the relationship with cos i strongest? Why does the blue band have a large C, i.e. a large offset compared with the slope, and SWIR almost zero? Relate it to the share of diffuse skylight at different wavelengths.")),
         ("md", t(
             "## 4. Pět korekcí\n\nKosinová korekce ρ · cos θ_s / cos i předpokládá jen přímé světlo. C-korekce přidá C do čitatele i jmenovatele, Minnaertova korekce ρ · (cos θ_s / cos i)^k odhadne exponent k z dat a SCS+C (Soenen a kol. 2005) bere v úvahu, že stromy rostou svisle, ne kolmo ke svahu. Hodnotíme korelaci s cos i po korekci, rozptyl odrazivosti lesa a poměr mediánů na strmých jižních a severních svazích (u stejného lesa by měl být blízko 1).",
@@ -299,7 +299,7 @@ res = pd.DataFrame(rows).set_index(["season", "band", "method"])
 res.round(3)
 ''')),
         ("task", t(
-            "Která metoda překorigovává (záporné r, poměr jižních a severních svahů pod 1) a proč nejvíc v modré a na podzim? Proč u C, Minnaertovy korekce a SCS+C vychází r skoro přesně nula a proč to samo o sobě nedokazuje, že korekce funguje? Navrhni poctivější ověření (např. odhad parametrů na jedné polovině výřezu a hodnocení na druhé).",
+            "Která metoda překorigovává (záporné r, poměr jižních a severních svahů pod 1) a proč nejvíc v modré a na podzim? Proč u C, Minnaertovy korekce a SCS+C vychází r skoro přesně nula a proč to samo o sobě nedokazuje, že korekce funguje? Navrhněte poctivější ověření (např. odhad parametrů na jedné polovině výřezu a hodnocení na druhé).",
             "Which method overcorrects (negative r, south/north ratio below 1) and why most in the blue band and in autumn? Why does r come out almost exactly zero for C, Minnaert and SCS+C, and why does that alone not prove the correction works? Suggest a fairer check (e.g. estimating the parameters on one half of the window and assessing on the other).")),
         ("md", t(
             "## 5. Mapy a vegetační index",
@@ -334,12 +334,12 @@ for season, v in L8.items():
           f"red {np.corrcoef(v['cosi'][fs], v['toa'][4][fs])[0, 1]:.2f}, NDVI {np.corrcoef(v['cosi'][fs], ndvi[season][fs])[0, 1]:.2f}")
 ''')),
         ("task", t(
-            "Kde v opravené mapě zůstávají chyby (strmé severní svahy, místa pod `COSI_MIN`)? Nastav `COSI_MIN` na 0,05 a na 0,3 a popiš rozdíl. Proč kosinová korekce dělá ze stinných svahů nejjasnější místa scény?",
+            "Kde v opravené mapě zůstávají chyby (strmé severní svahy, místa pod `COSI_MIN`)? Nastavte `COSI_MIN` na 0,05 a na 0,3 a popište rozdíl. Proč kosinová korekce dělá ze stinných svahů nejjasnější místa scény?",
             "Where do errors remain in the corrected map (steep north-facing slopes, places below `COSI_MIN`)? Set `COSI_MIN` to 0.05 and 0.3 and describe the difference. Why does the cosine correction turn shaded slopes into the brightest places in the scene?")),
         ("task", t(
             "V létě NDVI s cos i skoro nekoreluje, na podzim ano. Proč poměrový index vliv terénu vyruší jen tehdy, když je efekt čistě násobný? Které dva rozdíly mezi červenou a NIR (podíl difuzního světla z kroku 3, zář dráhy) to při nízkém Slunci kazí?",
             "In summer NDVI hardly correlates with cos i, in autumn it does. Why does a ratio index cancel the terrain effect only when the effect is purely multiplicative? Which two differences between red and NIR (share of diffuse light from step 3, path radiance) spoil this at low sun?")),
         ("task", t(
-            "+ Přesuň výřez do Šumavy (dlaždici DEM a WorldCoveru je pak třeba změnit, scény Landsatu musí pokrývat nové místo) nebo použij místo lesa louky (`wc == 30`). Vyjdou parametry C a k podobně?",
+            "+ Přesuňte výřez do Šumavy (dlaždici DEM a WorldCoveru je pak třeba změnit, scény Landsatu musí pokrývat nové místo) nebo použijte místo lesa louky (`wc == 30`). Vyjdou parametry C a k podobně?",
             "+ Move the window to the Šumava mountains (the DEM and WorldCover tiles then have to change, and the Landsat scenes must cover the new place) or use grassland (`wc == 30`) instead of forest. Do the C and k parameters come out similar?")),
     ]

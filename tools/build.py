@@ -149,9 +149,9 @@ VIZ_PRO = {"eu_rules_pro"}
 def viz_cell(stem, lang):
     t = (lambda cs, en: cs if lang == "cs" else en)
     return "\n".join([
-        t('#@title Nastavení z laboratoře (spusť; vložení je nepovinné) {display-mode: "form"}',
+        t('#@title Nastavení z laboratoře (spusťte; vložení je nepovinné) {display-mode: "form"}',
           '#@title Settings from the lab (run it; pasting is optional) {display-mode: "form"}'),
-        t("#@markdown V laboratoři klikni na odkaz Notebook. Nastavení se zkopíruje; vlož ho sem místo `{}` (Ctrl+V) a buňku spusť.",
+        t("#@markdown V laboratoři klikněte na odkaz Notebook. Nastavení se zkopíruje; vložte ho sem místo `{}` (Ctrl+V) a buňku spusťte.",
           "#@markdown In the lab, click the Notebook link. The settings are copied; paste them here in place of `{}` (Ctrl+V) and run the cell."),
         'Z_VIZUALU = {}  #@param {type:"raw"}',
         f'STEM = "{stem}"',
@@ -205,11 +205,11 @@ def header(meta, lang):
         t("**Data:** ", "**Data:** ") + meta["data"][lang],
         "",
         t(f"**Úkoly:** {meta['tasks']['cs']}. Odpovědi piš do buněk *Tvoje odpověď* pod úkoly. "
-          f"Řádky označené `# ◀ parametr` můžeš měnit a buňku spustit znovu (Shift + Enter).",
+          f"Řádky označené `# ◀ parametr` můžete měnit a buňku spustit znovu (Shift + Enter).",
           f"**Tasks:** {meta['tasks']['en']}. Write your answers in the *Your answer* cells below the tasks. "
           f"Lines marked `# ◀ parameter` are meant to be changed; run the cell again with Shift + Enter."),
         "",
-        t(f"**Čas:** asi {meta['minutes']} min. Potřebuješ Google účet (Colab); nic se neinstaluje do počítače. "
+        t(f"**Čas:** asi {meta['minutes']} min. Potřebujete Google účet (Colab); nic se neinstaluje do počítače. "
           "Buňky spouštěj popořadě shora dolů.",
           f"**Time:** about {meta['minutes']} min. You need a Google account (Colab); nothing is installed on your computer. "
           "Run the cells in order from top to bottom."),
@@ -243,7 +243,7 @@ def footer(meta, lang):
     ])
 
 
-VIZ_NOTE = ("**Povinná buňka, spusť ji hned po přípravě.** Vložení nastavení je nepovinné: když do pole `Z_VIZUALU` vložíš nastavení zkopírované z laboratoře, převezmou buňky níže stejné hodnoty parametrů a u každé to vypíšou. Když pole necháš prázdné (`{}`), použijí se výchozí hodnoty. Buňku spusť v obou případech, protože definuje funkci `z_viz`, kterou používají další buňky. Nic nestahuje. Kód je sbalený; zobrazíš ho pomocí **Show code**.",
+VIZ_NOTE = ("**Povinná buňka, spusťte ji hned po přípravě.** Vložení nastavení je nepovinné: když do pole `Z_VIZUALU` vložíte nastavení zkopírované z laboratoře, převezmou buňky níže stejné hodnoty parametrů a u každé to vypíšou. Když pole necháte prázdné (`{}`), použijí se výchozí hodnoty. Buňku spusťte v obou případech, protože definuje funkci `z_viz`, kterou používají další buňky. Nic nestahuje. Kód je sbalený; zobrazíte ho pomocí **Show code**.",
             "**Required cell, run it right after the setup.** Pasting the settings is optional: if you paste the settings copied from the lab into the `Z_VIZUALU` field, the cells below take the same parameter values and say so for each one. If you leave the field empty (`{}`), the default values are used. Run the cell in either case, because it defines the function `z_viz` that later cells use. It downloads nothing. The code is collapsed; reveal it with **Show code**.")
 
 
@@ -363,9 +363,9 @@ def build_one(stem, meta, cells_fn):
             elif kind == "setup":
                 # required setup code (libraries, data access): collapsed in Colab, explained above
                 cells.append(nbf.v4.new_markdown_cell(
-                    t("**Povinná buňka, spusť ji jako první.** ", "**Required cell, run it first.** ") + t(*notes[n_code])
-                    + t(" Kód je sbalený; zobrazíš ho pomocí **Show code**.", " The code is collapsed; reveal it with **Show code**.")))
-                title = t("Příprava (spusť jako první)", "Setup (run first)")
+                    t("**Povinná buňka, spusťte ji jako první.** ", "**Required cell, run it first.** ") + t(*notes[n_code])
+                    + t(" Kód je sbalený; zobrazíte ho pomocí **Show code**.", " The code is collapsed; reveal it with **Show code**.")))
+                title = t("Příprava (spusťte jako první)", "Setup (run first)")
                 if text.startswith("# @title "):
                     title, _, text = text.partition("\n")
                     title = title[len("# @title "):]

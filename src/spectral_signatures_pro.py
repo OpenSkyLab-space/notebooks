@@ -8,7 +8,7 @@ META = {
               "en": "Spectral signatures, advanced: the PROSAIL model, index saturation and LAI retrieval"},
     "visual": {"cs": "Spektrální signatury", "en": "Spectral signatures"},
     "lead": {
-        "cs": "Pokročilá verze notebooku ke spektrálním signaturám. Křivky z laboratoře tu počítá skutečný model přenosu záření PROSAIL, který spojuje optiku listu (PROSPECT) s porostem (SAIL). Ukážeš v něm, proč se NDVI nasycuje, sestavíš tabulku simulací a z ní odhadneš LAI pro každý pixel dvou snímků Sentinel-2 u Roztok, včetně nejistoty a míst, kde model selhává.",
+        "cs": "Pokročilá verze notebooku ke spektrálním signaturám. Křivky z laboratoře tu počítá skutečný model přenosu záření PROSAIL, který spojuje optiku listu (PROSPECT) s porostem (SAIL). Ukážete v něm, proč se NDVI nasycuje, sestavíte tabulku simulací a z ní odhadnete LAI pro každý pixel dvou snímků Sentinel-2 u Roztok, včetně nejistoty a míst, kde model selhává.",
         "en": "The advanced version of the spectral signatures notebook. The curves from the lab are computed here by a real radiative transfer model, PROSAIL, which couples leaf optics (PROSPECT) with the canopy (SAIL). You use it to show why NDVI saturates, build a table of simulations and from it estimate LAI for every pixel of two Sentinel-2 images near Roztoky, with its uncertainty and the places where the model fails.",
     },
     "goal": {
@@ -163,13 +163,13 @@ sens.index = [f"{k} {lo}→{hi}" for k, (lo, hi) in STEPS.items()]
 sens.round(3)
 ''')),
         ("task", t(
-            "Spusť buňku pro `cab`, `cw`, `cm`, `lai` a `ala`. Podle grafů a tabulky citlivosti řekni, která pásma Sentinelu-2 nesou informaci o chlorofylu, o vodě v listech a o LAI. Které dvě proměnné mění red edge a NIR skoro stejně, jen s opačným znaménkem, a co to znamená pro odhad LAI z jednoho snímku?",
+            "Spusťte buňku pro `cab`, `cw`, `cm`, `lai` a `ala`. Podle grafů a tabulky citlivosti řekněte, která pásma Sentinelu-2 nesou informaci o chlorofylu, o vodě v listech a o LAI. Které dvě proměnné mění red edge a NIR skoro stejně, jen s opačným znaménkem, a co to znamená pro odhad LAI z jednoho snímku?",
             "Run the cell for `cab`, `cw`, `cm`, `lai` and `ala`. From the plots and the sensitivity table, say which Sentinel-2 bands carry information on chlorophyll, leaf water and LAI. Which two variables change the red edge and NIR almost equally but with opposite sign, and what does this mean for estimating LAI from one image?")),
         ("md", t(
             "## 3. Nasycení indexů v modelu\n\nNecháme LAI růst od 0 do 7 pro tři obsahy chlorofylu a sledujeme NDVI, NDRE a $\\mathrm{CI_{re}} = \\mathrm{NIR}/\\mathrm{RE1} - 1$ (Gitelson a kol. 2005). Tabulka ukazuje, při jakém LAI index dosáhne 90 % rozdílu mezi holou půdou a LAI 7, a jak moc index posune změna chlorofylu, vztaženo k tomuto rozdílu.",
             "## 3. Index saturation in the model\n\nWe let LAI grow from 0 to 7 for three chlorophyll contents and follow NDVI, NDRE and CIre = NIR/RE1 − 1 (Gitelson et al. 2005). The table shows at what LAI the index reaches 90 % of the difference between bare soil and LAI 7, and how much a change in chlorophyll shifts the index, relative to that difference.")),
         ("code", t('''
-INDICES = {                                                            # ◀ parametr: indexy; přidej vlastní, např. MTCI
+INDICES = {                                                            # ◀ parametr: indexy; přidejte vlastní, např. MTCI
     "NDVI": lambda b: (b["nir"] - b["red"]) / (b["nir"] + b["red"]),
     "NDRE": lambda b: (b["nir"] - b["rededge1"]) / (b["nir"] + b["rededge1"]),
     "CIre": lambda b: b["nir"] / b["rededge1"] - 1,
@@ -214,7 +214,7 @@ plt.tight_layout(); plt.show()
 pd.DataFrame(rows).T.round(2)
 ''')),
         ("task", t(
-            "Při jakém LAI se nasytí NDVI a při jakém NDRE a CIre? Proč se indexy s červenou hranou nasycují později? Jakou cenu za to platí (poslední sloupec)? Přidej do `INDICES` vlastní index, např. MTCI = (B6 − B5)/(B5 − B4), tj. `(b[\"rededge2\"] - b[\"rededge1\"]) / (b[\"rededge1\"] - b[\"red\"])`, a zařaď ho mezi ostatní.",
+            "Při jakém LAI se nasytí NDVI a při jakém NDRE a CIre? Proč se indexy s červenou hranou nasycují později? Jakou cenu za to platí (poslední sloupec)? Přidejte do `INDICES` vlastní index, např. MTCI = (B6 − B5)/(B5 − B4), tj. `(b[\"rededge2\"] - b[\"rededge1\"]) / (b[\"rededge1\"] - b[\"red\"])`, a zařaďte ho mezi ostatní.",
             "At what LAI does NDVI saturate, and at what LAI NDRE and CIre? Why do red-edge indices saturate later? What price do they pay for it (last column)? Add your own index to `INDICES`, e.g. MTCI = (B6 − B5)/(B5 − B4), i.e. `(b[\"rededge2\"] - b[\"rededge1\"]) / (b[\"rededge1\"] - b[\"red\"])`, and place it among the others.")),
         ("md", t(
             "## 4. Tabulka simulací a jeden pixel\n\nModel neumí počítat pozpátku. Proto spustíme tisíce simulací s náhodnými hodnotami proměnných v zadaných rozsazích a pro pixel hledáme ty, jejichž pásma se nejvíc podobají naměřeným (nejmenší RMSE). Rozsahy jsou apriorní znalost: co o porostu víme předem. Pro každý snímek se tabulka počítá s jeho výškou Slunce.",
@@ -240,7 +240,7 @@ print(f"{N_LUT} simulations for {len(DAYS)} images in {time.time() - t0:.0f} s")
 ''')),
         ("code", t('''
 K = 50                                     # ◀ parametr: kolik nejlepších řešení z tabulky vzít
-PLON, PLAT = 14.3516, 50.1632              # ◀ parametr: bod (pole u Únětic); zkus les 14.366, 50.148
+PLON, PLAT = 14.3516, 50.1632              # ◀ parametr: bod (pole u Únětic); zkuste les 14.366, 50.148
 day = DAYS[0]
 x, y = Transformer.from_crs(4326, grid[1], always_xy=True).transform(PLON, PLAT)
 col, row = [int(v) for v in ~grid[0] * (x, y)]
@@ -282,7 +282,7 @@ summary["coefficient of variation"] = sol[["lai", "cab", "ccc", "ala", "cw"]].st
 summary.round(3)
 ''')),
         ("task", t(
-            "Jak široké je rozpětí LAI mezi nejlepšími řešeními a jak souvisí s úhlem listů a chlorofylem (grafy vpravo)? Porovnej variační koeficient `lai`, `cab` a jejich součinu `ccc` (chlorofyl v porostu, µg na cm² půdy). Proč je součin určen lépe než každá složka zvlášť? Zkus `K = 10` a `K = 200` a bod v lese.",
+            "Jak široké je rozpětí LAI mezi nejlepšími řešeními a jak souvisí s úhlem listů a chlorofylem (grafy vpravo)? Porovnejte variační koeficient `lai`, `cab` a jejich součinu `ccc` (chlorofyl v porostu, µg na cm² půdy). Proč je součin určen lépe než každá složka zvlášť? Zkuste `K = 10` a `K = 200` a bod v lese.",
             "How wide is the LAI range among the best solutions and how does it relate to leaf angle and chlorophyll (plots on the right)? Compare the coefficient of variation of `lai`, `cab` and their product `ccc` (canopy chlorophyll, µg per cm² of ground). Why is the product better determined than either part? Try `K = 10` and `K = 200` and a forest point.")),
         ("md", t(
             "## 5. Mapa LAI a kde model nesedí\n\nStejný postup pro všechny pixely výřezu. Pro každý pixel dostaneme medián LAI z nejlepších řešení, jejich směrodatnou odchylku jako míru nejistoty a RMSE nejlepší simulace jako míru, jak dobře model pixel vůbec vysvětlí.",
@@ -383,6 +383,6 @@ pd.DataFrame({name: {"NDVI " + DAYS[0]: np.median(ndvi0[both & (wc == c)]), "NDV
             "Od jakého NDVI roste nejistota LAI nejrychleji a jak to souvisí s nasycením z kroku 3? Jak se mezi květnem a červencem změnilo NDVI a LAI na polích, loukách a v lese? Proč by samotné NDVI podcenilo rozdíl mezi dvěma hustými porosty?",
             "From what NDVI does the LAI uncertainty grow fastest, and how does this relate to the saturation in step 3? How did NDVI and LAI change between May and July on cropland, grassland and in the forest? Why would NDVI alone underestimate the difference between two dense canopies?")),
         ("task", t(
-            "+ Zužte rozsahy v `RANGES` podle toho, co o porostu víš (např. `ala` 50–65, `cab` 30–60), a spusť kroky 4 až 6 znovu. Jak se změní nejistota LAI? Co se stane, když apriorní znalost neplatí, třeba pro les s jiným úhlem listů?",
+            "+ Zužte rozsahy v `RANGES` podle toho, co o porostu víte (např. `ala` 50–65, `cab` 30–60), a spusťte kroky 4 až 6 znovu. Jak se změní nejistota LAI? Co se stane, když apriorní znalost neplatí, třeba pro les s jiným úhlem listů?",
             "+ Narrow the ranges in `RANGES` to what you know about the canopy (e.g. `ala` 50–65, `cab` 30–60) and run steps 4 to 6 again. How does the LAI uncertainty change? What happens when the prior knowledge is wrong, for example for a forest with a different leaf angle?")),
     ]

@@ -6,7 +6,7 @@ META = {
     "title": {"cs": "Lidar a fotogrammetrie v lese: mračna bodů a modely ČÚZK", "en": "Lidar and photogrammetry in a forest: ČÚZK point clouds and models"},
     "visual": {"cs": "LiDAR a fotogrammetrie v porostu", "en": "LiDAR vs photogrammetry under canopy"},
     "lead": {
-        "cs": "Laboratoř ukazuje, proč laserový pulz najde terén i pod korunami, zatímco fotogrammetrie vidí jen povrch. Tady to ověříš na skutečných datech ČÚZK z Roztockého háje u Suchdola: body terénu a povrchu z leteckého laserového skenování a povrch z obrazové korelace leteckých snímků.",
+        "cs": "Laboratoř ukazuje, proč laserový pulz najde terén i pod korunami, zatímco fotogrammetrie vidí jen povrch. Tady to ověříte na skutečných datech ČÚZK z Roztockého háje u Suchdola: body terénu a povrchu z leteckého laserového skenování a povrch z obrazové korelace leteckých snímků.",
         "en": "The lab shows why a laser pulse finds the ground even under tree crowns while photogrammetry sees only the surface. Here you check it on real ČÚZK data from the Roztoky forest near Suchdol: ground and surface points from airborne laser scanning and a surface from image matching of aerial photographs.",
     },
     "goal": {
@@ -110,7 +110,7 @@ sc = ax[1].scatter(ground.x, ground.y, s=0.3, c=ground.z, cmap="terrain"); ax[1]
 plt.colorbar(sc, ax=ax[1]); plt.show()
 ''')),
         ("task", t(
-            "Kolik bodů na m² mají DMR 5G a DMP 1G? Skener jich na zem poslal mnohem víc: proč ČÚZK zveřejňuje jen vybrané (klíčové) body a podle čeho je asi vybíral? Ve kterém měsíci se skenovalo? Jak ovlivní listí, kolik pulzů projde až na zem, a proč se lidar pro model terénu ideálně létá mimo vegetační sezónu?",
+            "Kolik bodů na m² mají DMR 5G a DMP 1G? Skener jich na zem poslal mnohem víc: proč ČÚZK zveřejňuje jen vybrané (klíčové) body a podle čeho je asi vybíral? Ve kterém měsíci se skenovalo? Jak ovlivní listí, kolik pulzů projde až na zem, a proč se lidarové skenování pro model terénu ideálně provádí mimo vegetační sezónu?",
             "How many points per m² do DMR 5G and DMP 1G have? The scanner sent many more to the ground: why does ČÚZK publish only selected (key) points, and how might it have selected them? In which month was the scanning done? How do leaves affect how many pulses get through to the ground, and why is lidar for a terrain model ideally flown outside the growing season?")),
         ("md", t(
             "## 2. Z kolikátého odrazu je terén?\n\nKaždý bod nese číslo odrazu (return number) a počet odrazů pulzu (number of returns). Bod terénu s číslem odrazu 2 a víc znamená, že část pulzu se předtím odrazila od koruny a zbytek prošel mezerou až na zem. Les od volné plochy rozlišíme podle výšky povrchu nad terénem z rastrů DMP 1G a DMR 5G.",
@@ -176,7 +176,7 @@ fm = chm_l > FOREST_H
 print(pd.DataFrame({"lidar": pd.Series(chm_l[fm]).describe(percentiles=[0.5, 0.95]), "photogrammetry": pd.Series(chm_p[fm]).describe(percentiles=[0.5, 0.95])}).loc[["mean", "50%", "95%", "max"]].round(1))
 ''')),
         ("task", t(
-            "Který CHM ukazuje v lese vyšší porost a o kolik (medián, 95. percentil)? Najdi aspoň tři důvody: roky mezi snímkováním, listí v létě a v době skenování, jak obrazová korelace „vyhlazuje“ mezery mezi korunami. Kde v mapě jsou rozdíly největší?",
+            "Který CHM ukazuje v lese vyšší porost a o kolik (medián, 95. percentil)? Najděte aspoň tři důvody: roky mezi snímkováním, listí v létě a v době skenování, jak obrazová korelace „vyhlazuje“ mezery mezi korunami. Kde v mapě jsou rozdíly největší?",
             "Which CHM shows taller vegetation in the forest, and by how much (median, 95th percentile)? Find at least three reasons: the years between acquisitions, leaves in summer and at the time of scanning, how image matching \"smooths over\" gaps between crowns. Where in the map are the differences largest?")),
         ("md", t(
             "## 4. Profil porostem\n\nBody obou mračen v pásu podél zvolené čáry a profily tří povrchů.",
@@ -225,7 +225,7 @@ ax.scatter(s[~k], z[~k], s=14, marker="^", c="k", label="DMR 5G points, 1st retu
 ax.set_xlabel("distance from the start of the profile (m)"); ax.set_ylabel("height Bpv (m)"); ax.legend(fontsize=7, ncol=2); plt.show()
 ''')),
         ("task", t(
-            "Kde v profilu je les a kde volná plocha? Jak se liší DSM z lidaru a z fotogrammetrie na okraji lesa a v mezerách mezi korunami? Které body terénu jsou v lese z 2. a dalšího odrazu? Přesuň profil jinam (třeba přes údolí nebo budovy) a popiš, co vidíš.",
+            "Kde v profilu je les a kde volná plocha? Jak se liší DSM z lidaru a z fotogrammetrie na okraji lesa a v mezerách mezi korunami? Které body terénu jsou v lese z 2. a dalšího odrazu? Přesuňte profil jinam (třeba přes údolí nebo budovy) a popište, co vidíte.",
             "Where in the profile is the forest and where the open land? How do the lidar and photogrammetric DSMs differ at the forest edge and in gaps between crowns? Which ground points in the forest come from the 2nd or a later return? Move the profile elsewhere (e.g. across the valley or buildings) and describe what you see.")),
         ("md", t(
             "## 5. Vrcholy stromů\n\nVrchol stromu hledáme jako lokální maximum CHM v okně dané velikosti, které je vyšší než zvolená mez. Použijeme fotogrammetrický DSM v plném rozlišení 0,5 m.",
@@ -264,7 +264,7 @@ xs, ys = rasterio.transform.xy(t05, rows_, cols_)
 ax.scatter(xs, ys, s=8, c="r"); ax.set_title("CHM 0.5 m and the tops found"); plt.show()
 ''')),
         ("task", t(
-            "Kolik stromů na hektar najdeš s oknem 3 m, 5 m a 9 m? Které číslo je nejblíž skutečnosti, pokud mají koruny průměr kolem 8–12 m, a proč malé okno počet přeceňuje? Co by se stalo s počtem, kdybys použil CHM z lidaru s pixelem 2 m?",
+            "Kolik stromů na hektar najdete s oknem 3 m, 5 m a 9 m? Které číslo je nejblíž skutečnosti, pokud mají koruny průměr kolem 8–12 m, a proč malé okno počet přeceňuje? Co by se stalo s počtem, kdybyste použil CHM z lidaru s pixelem 2 m?",
             "How many trees per hectare do you find with a window of 3 m, 5 m and 9 m? Which number is closest to reality if the crowns are about 8–12 m across, and why does a small window overestimate the count? What would happen to the count if you used the lidar CHM with a 2 m pixel?")),
         ("md", t(
             "## 6. Co se mezi snímkováními změnilo\n\nRozdíl CHM z fotogrammetrie a z lidaru ukazuje růst porostu, těžbu i chyby obou metod. Přesnost udává ČÚZK jako úplnou střední chybu výšky: DMR 5G 0,18 m v odkrytém a 0,3 m v zalesněném terénu, DMP 1G 0,4 m u budov a 0,7 m u vegetace.",
@@ -287,6 +287,6 @@ ax[1].hist(diff[fm], np.arange(-20, 20, 0.5), color="gray"); ax[1].set_xlabel("d
 print(f"in the forest: median difference {np.median(diff[fm]):+.1f} m; more than {CHANGE} m higher on {100 * (diff[fm] > CHANGE).mean():.0f} %, more than {CHANGE} m lower on {100 * (diff[fm] < -CHANGE).mean():.0f} % of the area")
 ''')),
         ("task", t(
-            "Je medián rozdílu v lese větší, než vysvětlí udávaná přesnost obou modelů? Kolik by musel les za ta léta vyrůst a je to realistické (dohledej, jaký je typický roční výškový přírůst dospělého listnatého lesa)? Najdi v mapě místa, kde porost zmizel (těžba, polom) nebo přibyl. Proč nejde z jednoho fotogrammetrického DSM bez lidarového DTM výšku porostu vůbec spočítat?",
+            "Je medián rozdílu v lese větší, než vysvětlí udávaná přesnost obou modelů? Kolik by musel les za ta léta vyrůst a je to realistické (dohledejte, jaký je typický roční výškový přírůst dospělého listnatého lesa)? Najděte v mapě místa, kde porost zmizel (těžba, polom) nebo přibyl. Proč nejde z jednoho fotogrammetrického DSM bez lidarového DTM výšku porostu vůbec spočítat?",
             "Is the median difference in the forest larger than the stated accuracy of both models explains? How much would the forest have had to grow over those years, and is that realistic (look up the typical annual height increment of a mature broadleaved forest)? Find places in the map where the forest disappeared (felling, windthrow) or appeared. Why can canopy height not be computed at all from a single photogrammetric DSM without a lidar DTM?")),
     ]

@@ -28,7 +28,7 @@ def meta(P):
         "title": {"cs": "Teplota " + P["gen_cs"] + " z Landsatu 8: Planckův zákon v praxi", "en": "The temperature of " + P["place_en"] + " from Landsat 8: Planck's law in practice"},
         "visual": {"cs": "Záření černého tělesa", "en": "Blackbody radiation"},
         "lead": {
-            "cs": "Laboratoř ukazuje Planckův zákon, Wienův posun, čtvrtou mocninu Stefanova–Boltzmannova zákona a vliv emisivity. Tady stejné vzorce použiješ na skutečný termální snímek Landsatu 8 " + P["when_cs"] + " a z digitálních čísel spočítáš teplotu povrchu " + P["gen_cs"] + ".",
+            "cs": "Laboratoř ukazuje Planckův zákon, Wienův posun, čtvrtou mocninu Stefanova–Boltzmannova zákona a vliv emisivity. Tady stejné vzorce použijete na skutečný termální snímek Landsatu 8 " + P["when_cs"] + " a z digitálních čísel spočítáte teplotu povrchu " + P["gen_cs"] + ".",
             "en": "The lab shows Planck's law, Wien's shift, the fourth power of the Stefan–Boltzmann law and the role of emissivity. Here you apply the same formulas to a real Landsat 8 thermal image " + P["when_en"] + " and turn digital numbers into the surface temperature of " + P["place_en"] + ".",
         },
         "goal": {
@@ -234,7 +234,7 @@ ax.set(xlabel="wavelength (µm)", ylabel="spectral radiance (W·m⁻²·sr⁻¹�
 ax.legend(); plt.show()
 ''')),
         ("task", t(
-            "Kolikrát vzroste celkový tok a kolikrát zář v 10,9 µm, když teplotu zdvojnásobíš z 300 na 600 K? Proč se obě čísla liší? Spočítej také, o kolik procent víc vyzáří asfalt o 45 °C než tráva o 25 °C.",
+            "Kolikrát vzroste celkový tok a kolikrát zář v 10,9 µm, když teplotu zdvojnásobíte z 300 na 600 K? Proč se obě čísla liší? Spočítejte také, o kolik procent víc vyzáří asfalt o 45 °C než tráva o 25 °C.",
             "How many times do the total exitance and the radiance at 10.9 µm increase when you double the temperature from 300 to 600 K? Why do the two numbers differ? Also compute how many per cent more asphalt at 45 °C emits than grass at 25 °C.")),
         ("md", t(
             "## 3. Skutečná scéna: z DN na jasovou teplotu\n\nPásmo B10 (10,6–11,2 µm) ukládá digitální čísla (DN). Soubor MTL obsahuje koeficienty lineárního převodu na spektrální zář a konstanty $K_1$, $K_2$ pro převod záře na jasovou teplotu:\n\n$$\nL_\\lambda = M_L \\cdot DN + A_L, \\qquad T_b = \\frac{K_2}{\\ln\\!\\left(\\frac{K_1}{L_\\lambda} + 1\\right)}.\n$$\n\n$M_L$ a $A_L$ jsou `RADIANCE_MULT_BAND_10` a `RADIANCE_ADD_BAND_10`, $L_\\lambda$ vychází ve W·m⁻²·sr⁻¹·µm⁻¹ a $T_b$ v kelvinech. Druhý vzorec je Planckův zákon zjednodušený na jedno pásmo: $K_1$ a $K_2$ v sobě mají konstanty $h$, $c$, $k$ a efektivní vlnovou délku pásma.",
@@ -298,7 +298,7 @@ ax.set_title(f"@PLACE_EN@, {mtl['DATE_ACQUIRED']}, Landsat 8 B10\\n(30 m pixel, 
 ax.axis("off"); plt.show()
 ''')),
         ("task", t(
-            "Najdi na mapě @LANDMARKS_CS@. Jaké jasové teploty mají? Proč je rozdíl mezi vodou a střechami hal kolem poledne tak velký? Proč není jasová teplota totéž co teplota povrchu?",
+            "Najděte na mapě @LANDMARKS_CS@. Jaké jasové teploty mají? Proč je rozdíl mezi vodou a střechami hal kolem poledne tak velký? Proč není jasová teplota totéž co teplota povrchu?",
             "Find @LANDMARKS_EN@ on the map. What brightness temperatures do they have? Why is the difference between the water and hall roofs so large around noon? Why is brightness temperature not the same as surface temperature?")),
         ("md", t(
             "## 4. Emisivita\n\nReálné povrchy vyzařují méně než černé těleso: $L_\\lambda = \\varepsilon \\, B_\\lambda(T)$, kde $B_\\lambda$ je Planckova funkce a $\\varepsilon$ emisivita (0 až 1). Emisivitu odhadneme z NDVI zjednodušenou metodou prahů podle Sobrina a kol. (2004): holý povrch 0,97, plná vegetace 0,99, mezi tím podle podílu vegetace s opravou na vícenásobné odrazy mezi rostlinami a půdou. Vodě (NDVI < 0) dáme typickou hodnotu 0,991. Odraz oblohy a atmosféru zatím zanedbáme.",
@@ -345,7 +345,7 @@ for x in ax: x.axis("off")
 plt.show()
 ''')),
         ("code", t('''
-# o kolik se splete senzor, když povrch s naměřenou zář má jinou emisivitu, než předpokládáme
+# o kolik se splete senzor, když má povrch jinou emisivitu, než předpokládáme
 T_true = 273.15 + 40          # ◀ parametr: skutečná teplota povrchu v K
 for eps_true in (0.98, 0.95, 0.92, 0.85):
     L = eps_true * planck(10.9, T_true)
@@ -358,7 +358,7 @@ for eps_true in (0.98, 0.95, 0.92, 0.85):
     print(f"ε = {eps_true:.2f}: brightness temperature {planck_inv(10.9, L) - 273.15:5.1f} °C, error {planck_inv(10.9, L) - T_true:+5.2f} K")
 ''')),
         ("task", t(
-            "Kde je oprava o emisivitu největší a proč? Zhruba o kolik kelvinů se senzor splete na každou setinu emisivity? Změň `eps_soil` na 0,95 (beton, asfalt) a sleduj, jak se změní oprava v zastavěných plochách.",
+            "Kde je oprava na emisivitu největší a proč? Zhruba o kolik kelvinů se senzor splete na každou setinu emisivity? Změňte `eps_soil` na 0,95 (beton, asfalt) a sledujte, jak se změní oprava v zastavěných plochách.",
             "Where is the emissivity correction largest and why? Roughly how many kelvin is the sensor off for each hundredth of emissivity? Change `eps_soil` to 0.95 (concrete, asphalt) and watch how the correction changes in built-up areas.")),
         ("md", t(
             "## 5. Odraz oblohy\n\nPovrch s emisivitou ε odráží 1 − ε dlouhovlnného záření, které na něj svítí z oblohy. Jasná obloha je v 10 µm velmi studená, zatažená má zhruba teplotu základny oblačnosti. Senzor dostane\n\n$$\nL_\\lambda = \\varepsilon \\, B_\\lambda(T) + (1 - \\varepsilon) \\, B_\\lambda(T_\\mathrm{obloha}).\n$$",
@@ -381,7 +381,7 @@ for name, eps_m in [("grass", 0.98), ("concrete", 0.92), ("oxidised sheet metal"
     print(f"{name:20s} ε={eps_m:.2f}: brightness temperature with sky −40/−10/+10/+27 °C:", " ".join(row), "°C")
 ''')),
         ("task", t(
-            "Proč lesklý plech pod jasnou oblohou vypadá v termokameře mrazivě studený, i když má 27 °C? Proč při obloze stejně teplé jako povrch nehraje emisivita žádnou roli? Za jakého počasí bys proto plánoval termální snímkování střech?",
+            "Proč lesklý plech pod jasnou oblohou vypadá v termokameře mrazivě studený, i když má 27 °C? Proč při obloze stejně teplé jako povrch nehraje emisivita žádnou roli? Za jakého počasí byste proto plánoval termální snímkování střech?",
             "Why does polished sheet metal under a clear sky look freezing cold in a thermal camera although it is at 27 °C? Why does emissivity not matter at all when the sky is as warm as the surface? In what weather would you therefore plan thermal imaging of roofs?")),
         ("md", t(
             "## 6. Požár menší než pixel\n\nPixel je směs: podíl $p$ hoří při teplotě požáru, zbytek má teplotu pozadí, takže $L_\\lambda = p \\, B_\\lambda(T_\\mathrm{požár}) + (1 - p) \\, B_\\lambda(T_\\mathrm{pozadí})$. Jako pozadí vezmeme medián skutečné jasové teploty z výřezu (@PLACE_CS@) a porovnáme pásmo 3,9 µm (požárová pásma MODIS a VIIRS leží mezi 3,7 a 4,1 µm) s pásmem 10,9 µm.",
@@ -418,10 +418,10 @@ for lam_b in (3.9, 10.9):
     print(f"{lam_b} µm: a pixel 10 K warmer already at a fraction of {p10 * 100:.3f} % = {p10 * 1e6:.0f} m² of a 1 × 1 km pixel")
 ''')),
         ("task", t(
-            "Při jakém podílu požáru se pixel ohřeje o 10 K ve 3,9 µm a při jakém v 10,9 µm? Jakou plochu to je v pixelu MODIS 1 × 1 km? Vysvětli rozdíl Wienovým zákonem. Proč algoritmy ve dne hlídají i odražené Slunce ve 3,9 µm?",
+            "Při jakém podílu požáru se pixel ohřeje o 10 K ve 3,9 µm a při jakém v 10,9 µm? Jakou plochu to je v pixelu MODIS 1 × 1 km? Vysvětlete rozdíl Wienovým zákonem. Proč algoritmy ve dne hlídají i odražené Slunce ve 3,9 µm?",
             "At what fire fraction does the pixel warm by 10 K at 3.9 µm and at 10.9 µm? What area is that within a 1 × 1 km MODIS pixel? Explain the difference with Wien's law. Why do daytime algorithms also watch for reflected sunlight at 3.9 µm?")),
         ("task", t(
-        "+ Porovnej se spolužákem, který spustil notebook pro jiné místo a den: jaký rozsah jasových teplot vyšel jemu? Kolik z rozdílu může jít na vrub jiného dne a hodiny, jiné výšky Slunce a jiného složení krajiny?",
+        "+ Porovnejte se spolužákem, který spustil notebook pro jiné místo a den: jaký rozsah jasových teplot vyšel jemu? Kolik z rozdílu může jít na vrub jiného dne a hodiny, jiné výšky Slunce a jiného složení krajiny?",
         "+ Compare with a classmate who ran the notebook for another place and day: what range of brightness temperatures did they get? How much of the difference can be due to another day and hour, another sun elevation and a different landscape?")),
     ]
     tokens = {"@SCENE@": P["scene"], "@PATH@": P["scene"][10:13], "@ROW@": P["scene"][13:16], "@LON@": str(P["lon"]), "@LAT@": str(P["lat"]),

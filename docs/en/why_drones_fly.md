@@ -59,7 +59,7 @@ Parameters the student changes:
 
 - `site = "Sněžka"`: site (density = 92-day median)
 
-**Task 5.** At what vertical descent speed does the vortex ring state threaten the Mavic and the Matrice? Does the manufacturer's maximum descent speed lie in this region? Why is it safer to descend at an angle or with forward speed, and why is a fast vertical descent close to the ground dangerous when there is no room to recover?
+**Task 5.** At what vertical descent speed does the vortex ring state threaten the Mavic and the Matrice? Does the manufacturer's maximum vertical descent speed lie in this region? Why is it safer to descend at an angle or with forward speed, and why is a fast vertical descent close to the ground dangerous when there is no room to recover?
 
 **Extension (optional).** Classmates may have the notebook for other places (Prague, Sněžka and Lomnický štít; Brno, Praděd and Gerlachovský štít; České Budějovice, Plechý and Großglockner). Compare the thinnest air and the Mavic's hover time at the highest site. Why does the model point elevation differ from the real summit elevation, and how does that affect the result?
 
@@ -70,7 +70,7 @@ A Google account and a browser; the notebook runs in Google Colab and nothing is
 ## Data sources and references
 
 - Weather: Open-Meteo.com (CC BY 4.0), https://open-meteo.com
-- DJI Mavic 3 Enterprise (3E): take-off weight 915 g, 9453F propellers (9.4″), 77 Wh battery, max. hover time 38 min, max. descent speed 6 m/s; DJI Matrice 350 RTK: weight with TB65 batteries 6.47 kg, max. take-off 9.2 kg, 21″ propellers, 2 × 263 Wh, max. descent speed 7 m/s (DJI data sheets).
+- DJI Mavic 3 Enterprise (3E): take-off weight 915 g, 9453F propellers (9.4″), 77 Wh battery, max. hover time 38 min, max. descent speed 6 m/s; DJI Matrice 350 RTK: weight with TB65 batteries 6.47 kg, max. take-off 9.2 kg, 21″ propellers, 2 × 263 Wh, max. descent speed 5 m/s vertical and 7 m/s tilted (DJI data sheets).
 - Leishman, J. G. (2006). *Principles of Helicopter Aerodynamics*, 2nd ed. Cambridge University Press (momentum theory, figure of merit, vortex ring state).
 - Anderson, J. D. (2017). *Fundamentals of Aerodynamics*, 6th ed. McGraw-Hill (thin airfoil theory).
 - Density of moist air via virtual temperature; saturation vapour pressure by the Magnus formula (WMO-No. 8, 2018).

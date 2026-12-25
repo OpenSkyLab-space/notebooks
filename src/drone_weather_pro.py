@@ -8,7 +8,7 @@ META = {
               "en": "Can I fly?, advanced: how accurate the model is, the wind profile and flyable hours"},
     "visual": {"cs": "Můžu letět? Počasí pro drony", "en": "Can I fly? Weather for drones"},
     "lead": {
-        "cs": "Pokročilá verze notebooku o počasí pro drony. Modelovou předpověď Open-Meteo porovnáš s týdnem skutečných zpráv METAR ze čtyř českých letišť a spočítáš, jak moc se model plete ve větru, teplotě a rosném bodu. Pak z tří měsíců modelových dat pro Roztoky zjistíš, jak se mění profil větru se stabilitou ovzduší během dne a ve kterých hodinách se dalo létat nejčastěji.",
+        "cs": "Pokročilá verze notebooku o počasí pro drony. Modelovou předpověď Open-Meteo porovnáte s týdnem skutečných zpráv METAR ze čtyř českých letišť a spočítáte, jak moc se model plete ve větru, teplotě a rosném bodu. Pak z tří měsíců modelových dat pro Roztoky zjistíte, jak se mění profil větru se stabilitou ovzduší během dne a ve kterých hodinách se dalo létat nejčastěji.",
         "en": "The advanced version of the drone weather notebook. You compare the Open-Meteo model with a week of real METAR reports from four Czech airports and compute how much the model errs in wind, temperature and dew point. Then, from three months of model data for Roztoky, you find out how the wind profile changes with atmospheric stability during the day and in which hours flying was possible most often.",
     },
     "goal": {
@@ -16,7 +16,7 @@ META = {
         "en": "decode a week of METAR reports, verify the model against them (bias, RMSE, correlation), compute the wind profile exponent and its dependence on temperature stratification, and build the daily cycle of the share of hours suitable for flying by wind, gusts, precipitation, visibility and icing.",
     },
     "data": {
-        "cs": "zprávy METAR za posledních 7 dní z letišť Praha (LKPR), Brno (LKTB), Ostrava (LKMT) a Karlovy Vary (LKKV) ze služby NOAA Aviation Weather Center; hodinová data Open-Meteo za stejných 7 dní pro souřadnice letišť a za 92 dní pro Roztoky (vítr v 10, 80 a 120 m, nárazy, teplota ve 2 a 120 m, rosný bod, srážky, dohlednost). Hodnoty Open-Meteo pro minulé dny jsou uložené krátkodobé předpovědi modelů, ne měření. Data se průběžně mění, tvoje čísla budou jiná než v uloženém notebooku.",
+        "cs": "zprávy METAR za posledních 7 dní z letišť Praha (LKPR), Brno (LKTB), Ostrava (LKMT) a Karlovy Vary (LKKV) ze služby NOAA Aviation Weather Center; hodinová data Open-Meteo za stejných 7 dní pro souřadnice letišť a za 92 dní pro Roztoky (vítr v 10, 80 a 120 m, nárazy, teplota ve 2 a 120 m, rosný bod, srážky, dohlednost). Hodnoty Open-Meteo pro minulé dny jsou uložené krátkodobé předpovědi modelů, ne měření. Data se průběžně mění, vaše čísla budou jiná než v uloženém notebooku.",
         "en": "METAR reports for the last 7 days from Prague (LKPR), Brno (LKTB), Ostrava (LKMT) and Karlovy Vary (LKKV) airports from the NOAA Aviation Weather Center; hourly Open-Meteo data for the same 7 days at the airport coordinates and for 92 days for Roztoky (wind at 10, 80 and 120 m, gusts, temperature at 2 and 120 m, dew point, precipitation, visibility). Open-Meteo values for past days are stored short-range model forecasts, not measurements. The data change continuously, so your numbers will differ from the stored notebook.",
     },
     "sources": {
@@ -203,7 +203,7 @@ print(f"{len(loc)} hours; the dry adiabatic drop over 118 m is −1.15 °C")
 loc.groupby("stability", observed=True).agg(hours=("alpha", "size"), alpha=("alpha", "median"), wind10=("wind_speed_10m", "median"), wind120=("wind_speed_120m", "median")).round(2)
 ''')),
         ("task", t(
-            "Proč je α v noci a ráno velké a přes den malé? Proč je při inverzi u země téměř bezvětří, zatímco ve 120 m fouká? Co to znamená, když ráno před vzletem změříš vítr ručním anemometrem a podle něj odhaduješ vítr ve výšce letu? V kolik hodin se inverze typicky rozpouští?",
+            "Proč je α v noci a ráno velké a přes den malé? Proč je při inverzi u země téměř bezvětří, zatímco ve 120 m fouká? Co to znamená, když ráno před vzletem změříte vítr ručním anemometrem a podle něj odhadujete vítr ve výšce letu? V kolik hodin se inverze typicky rozpouští?",
             "Why is α large at night and in the morning and small during the day? Why is there almost no wind at the ground in an inversion while it blows at 120 m? What does it mean when you measure the wind with a hand anemometer before a morning take-off and estimate the wind at flight height from it? At what time does the inversion typically break up?")),
         ("md", t(
             "## 5. Létavé hodiny za poslední tři měsíce\n\nPro každou hodinu za 92 dní vyhodnotíme podmínky jako semafor v základní verzi: vítr ve 120 m, odhad nárazů ve 120 m, srážky, dohlednost a riziko námrazy. Nárazy ve 120 m model nedává, proto je odhadneme ze 10 m dvěma způsoby (`GUSTS`).",
@@ -242,12 +242,12 @@ fig, ax = plt.subplots(figsize=(10, 3.5))
 ax.set(xlabel="hour (local time)", ylabel="% of hours", ylim=(0, 105)); plt.show()
 ''')),
         ("task", t(
-            "Která podmínka v posledních třech měsících omezovala létání nejčastěji a ve kterou denní dobu byla šance na let nejlepší? Přepni `GUSTS` na druhý způsob odhadu nárazů: o kolik se změní podíl létavých hodin? Který odhad je podle tebe bližší skutečnosti a proč (jak se poryvy mění s výškou)?",
+            "Která podmínka v posledních třech měsících omezovala létání nejčastěji a ve kterou denní dobu byla šance na let nejlepší? Přepněte `GUSTS` na druhý způsob odhadu nárazů: o kolik se změní podíl létavých hodin? Který odhad je podle vás bližší skutečnosti a proč (jak se poryvy mění s výškou)?",
             "Which condition limited flying most often over the last three months, and at what time of day was the chance to fly best? Switch `GUSTS` to the other gust estimate: by how much does the share of flyable hours change? Which estimate do you think is closer to reality, and why (how do gusts change with height)?")),
         ("task", t(
-            "Nastav limity pro menší dron (`LIM_WIND = 8`, `LIM_GUST = 10.7` jako odolnost DJI Mini 4 Pro) a pak pro přísnější provoz se snímkováním (dohlednost 8 km). Jak se změní podíl létavých hodin a jejich denní chod? Proč by tento výpočet pro zimní měsíce vyšel jinak?",
+            "Nastavte limity pro menší dron (`LIM_WIND = 8`, `LIM_GUST = 10.7` jako odolnost DJI Mini 4 Pro) a pak pro přísnější provoz se snímkováním (dohlednost 8 km). Jak se změní podíl létavých hodin a jejich denní chod? Proč by tento výpočet pro zimní měsíce vyšel jinak?",
             "Set the limits for a smaller drone (`LIM_WIND = 8`, `LIM_GUST = 10.7` as the wind resistance of the DJI Mini 4 Pro) and then for stricter operation with imaging (visibility 8 km). How do the share of flyable hours and its daily cycle change? Why would this calculation turn out differently for the winter months?")),
         ("task", t(
-            "+ Přidej do `AIRPORTS` letiště Linec (`\"LOWL\": (48.2332, 14.1875)`) nebo jiné a porovnej přesnost modelu. Změň `LAT, LON` na jiné místo letu (třeba Brno-Bystrc 49.2467, 16.4798) a porovnej profil větru a létavé hodiny.",
+            "+ Přidejte do `AIRPORTS` letiště Linec (`\"LOWL\": (48.2332, 14.1875)`) nebo jiné a porovnejte přesnost modelu. Změňte `LAT, LON` na jiné místo letu (třeba Brno-Bystrc 49.2467, 16.4798) a porovnejte profil větru a létavé hodiny.",
             "+ Add Linz airport (`\"LOWL\": (48.2332, 14.1875)`) or another to `AIRPORTS` and compare the model accuracy. Change `LAT, LON` to another flight site (for example Brno-Bystrc 49.2467, 16.4798) and compare the wind profile and flyable hours.")),
     ]

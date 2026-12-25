@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [LiDAR a fotogrammetrie v porostu](https://opensky
 
 ## O čem notebook je
 
-Laboratoř ukazuje, proč laserový pulz najde terén i pod korunami, zatímco fotogrammetrie vidí jen povrch. Tady to ověříš na skutečných datech ČÚZK z Roztockého háje u Suchdola: body terénu a povrchu z leteckého laserového skenování a povrch z obrazové korelace leteckých snímků.
+Laboratoř ukazuje, proč laserový pulz najde terén i pod korunami, zatímco fotogrammetrie vidí jen povrch. Tady to ověříte na skutečných datech ČÚZK z Roztockého háje u Suchdola: body terénu a povrchu z leteckého laserového skenování a povrch z obrazové korelace leteckých snímků.
 
 ## Cíl
 
@@ -27,7 +27,7 @@ Parametry, které student mění:
 - `SHEET = "KRAV77"`: mapový list SM5 (názvy listů jsou v atomové službě ČÚZK)
 - `X0, Y0, X1, Y1 = -744800, -1036000, -743800, -1035300`: výřez v S-JTSK (m), Roztocký háj a Tiché údolí
 
-**Úkol 1.** Kolik bodů na m² mají DMR 5G a DMP 1G? Skener jich na zem poslal mnohem víc: proč ČÚZK zveřejňuje jen vybrané (klíčové) body a podle čeho je asi vybíral? Ve kterém měsíci se skenovalo? Jak ovlivní listí, kolik pulzů projde až na zem, a proč se lidar pro model terénu ideálně létá mimo vegetační sezónu?
+**Úkol 1.** Kolik bodů na m² mají DMR 5G a DMP 1G? Skener jich na zem poslal mnohem víc: proč ČÚZK zveřejňuje jen vybrané (klíčové) body a podle čeho je asi vybíral? Ve kterém měsíci se skenovalo? Jak ovlivní listí, kolik pulzů projde až na zem, a proč se lidarové skenování pro model terénu ideálně provádí mimo vegetační sezónu?
 
 ### 2. Z kolikátého odrazu je terén?
 
@@ -50,7 +50,7 @@ $$
 
 DTM bereme vždy z lidaru (DMR 5G). DSM jednou z lidaru (DMP 1G), jednou z obrazové korelace leteckých měřických snímků (DMP OK), které ČÚZK pořídil později (letecké měřické snímkování probíhá obvykle od jara do léta). Obrazová korelace je stejný princip jako fotogrammetrie z dronu.
 
-**Úkol 3.** Který CHM ukazuje v lese vyšší porost a o kolik (medián, 95. percentil)? Najdi aspoň tři důvody: roky mezi snímkováním, listí v létě a v době skenování, jak obrazová korelace „vyhlazuje“ mezery mezi korunami. Kde v mapě jsou rozdíly největší?
+**Úkol 3.** Který CHM ukazuje v lese vyšší porost a o kolik (medián, 95. percentil)? Najděte aspoň tři důvody: roky mezi snímkováním, listí v létě a v době skenování, jak obrazová korelace „vyhlazuje“ mezery mezi korunami. Kde v mapě jsou rozdíly největší?
 
 ### 4. Profil porostem
 
@@ -62,7 +62,7 @@ Parametry, které student mění:
 - `B_XY = (-744300, -1035350)`: konec profilu
 - `HALF_W = 5`: poloviční šířka pásu (m)
 
-**Úkol 4.** Kde v profilu je les a kde volná plocha? Jak se liší DSM z lidaru a z fotogrammetrie na okraji lesa a v mezerách mezi korunami? Které body terénu jsou v lese z 2. a dalšího odrazu? Přesuň profil jinam (třeba přes údolí nebo budovy) a popiš, co vidíš.
+**Úkol 4.** Kde v profilu je les a kde volná plocha? Jak se liší DSM z lidaru a z fotogrammetrie na okraji lesa a v mezerách mezi korunami? Které body terénu jsou v lese z 2. a dalšího odrazu? Přesuňte profil jinam (třeba přes údolí nebo budovy) a popište, co vidíte.
 
 ### 5. Vrcholy stromů
 
@@ -74,7 +74,7 @@ Parametry, které student mění:
 - `MIN_H = 10`: minimální výška stromu (m)
 - `SUB = (-744600, -1035900, -744300, -1035600)`: menší výřez v lese (S-JTSK, m)
 
-**Úkol 5.** Kolik stromů na hektar najdeš s oknem 3 m, 5 m a 9 m? Které číslo je nejblíž skutečnosti, pokud mají koruny průměr kolem 8–12 m, a proč malé okno počet přeceňuje? Co by se stalo s počtem, kdybys použil CHM z lidaru s pixelem 2 m?
+**Úkol 5.** Kolik stromů na hektar najdete s oknem 3 m, 5 m a 9 m? Které číslo je nejblíž skutečnosti, pokud mají koruny průměr kolem 8–12 m, a proč malé okno počet přeceňuje? Co by se stalo s počtem, kdybyste použil CHM z lidaru s pixelem 2 m?
 
 ### 6. Co se mezi snímkováními změnilo
 
@@ -84,7 +84,7 @@ Parametry, které student mění:
 
 - `CHANGE = 5`: od jakého rozdílu výšky (m) to považujeme za změnu
 
-**Úkol 6.** Je medián rozdílu v lese větší, než vysvětlí udávaná přesnost obou modelů? Kolik by musel les za ta léta vyrůst a je to realistické (dohledej, jaký je typický roční výškový přírůst dospělého listnatého lesa)? Najdi v mapě místa, kde porost zmizel (těžba, polom) nebo přibyl. Proč nejde z jednoho fotogrammetrického DSM bez lidarového DTM výšku porostu vůbec spočítat?
+**Úkol 6.** Je medián rozdílu v lese větší, než vysvětlí udávaná přesnost obou modelů? Kolik by musel les za ta léta vyrůst a je to realistické (dohledejte, jaký je typický roční výškový přírůst dospělého listnatého lesa)? Najděte v mapě místa, kde porost zmizel (těžba, polom) nebo přibyl. Proč nejde z jednoho fotogrammetrického DSM bez lidarového DTM výšku porostu vůbec spočítat?
 
 ## Co je potřeba
 

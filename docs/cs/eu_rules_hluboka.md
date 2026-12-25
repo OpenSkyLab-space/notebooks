@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Kde a jak smím létat](https://openskylab.space/
 
 ## O čem notebook je
 
-Laboratoř vede rozhodovacím stromem evropských pravidel pro drony. Jednu jeho větev, zeměpisné zóny UAS, tady projdeš na skutečných datech: stáhneš aktuální zóny, které zveřejňuje Řízení letového provozu ČR, zjistíš, do kterých zón padají plánovaná místa letu, jak vysoko se v okolí letišť smí létat a jak se zóny mění v čase. Je to výuková pomůcka, ne právní posouzení: před letem vždy ověř zóny v aplikaci DroneMap a podmínky v opatřeních obecné povahy ÚCL.
+Laboratoř vede rozhodovacím stromem evropských pravidel pro drony. Jednu jeho větev, zeměpisné zóny UAS, tady projdete na skutečných datech: stáhnete aktuální zóny, které zveřejňuje Řízení letového provozu ČR, zjistíte, do kterých zón padají plánovaná místa letu, jak vysoko se v okolí letišť smí létat a jak se zóny mění v čase. Je to výuková pomůcka, ne právní posouzení: před letem vždy ověřte zóny v aplikaci DroneMap a podmínky v opatřeních obecné povahy ÚCL.
 
 ## Cíl
 
@@ -31,7 +31,7 @@ Parametry, které student mění:
 - `MAX_MB = 20`: největší stahovaný soubor (MB)
 - `SITES = {`: místa letu (zeměpisná šířka, délka)
 
-**Úkol 1.** Ve kterých zónách leží jednotlivá místa? Které místo je bez omezení ze stažených vrstev a proč to ještě neznamená, že tam smíš létat (které velké vrstvy jsi nestáhl a co by mohly změnit)? Přidej do SITES místo, kde chceš sám létat, a výsledek porovnej s mapou DroneMap.
+**Úkol 1.** Ve kterých zónách leží jednotlivá místa? Které místo je bez omezení ze stažených vrstev a proč to ještě neznamená, že tam smíte létat (které velké vrstvy jste nestáhl a co by mohly změnit)? Přidejte do SITES místo, kde chcete sám létat, a výsledek porovnejte s mapou DroneMap.
 
 ### 3. Svislé hranice zón
 
@@ -45,14 +45,14 @@ Parametry, které student mění:
 
 ### 4. Gridová síť kolem letišť
 
-V okolí letišť ŘLP zveřejňuje síť buněk, kde každá buňka udává, do jaké výšky nad terénem je let povolen bez dalšího souhlasu. Kolem řízených letišť (CTR) je to soubor GRID_CTR s buňkami 30″ × 30″, v prostorech neřízeného letového provozu soubor GRID_ATZ s buňkami 15″ × 15″ (asi 300 × 450 m). V okolí Českých Budějovic a Hluboké platí GRID_ATZ. Podmínky použití sítě jsou v příslušném OOP.
+V okolí letišť ŘLP zveřejňuje síť buněk, kde každá buňka udává, do jaké výšky nad terénem je let povolen bez dalšího souhlasu. Kolem řízených letišť (CTR) je to soubor GRID_CTR s buňkami 30″ × 30″, kolem neřízených letišť (v letištních provozních zónách ATZ) soubor GRID_ATZ s buňkami 15″ × 15″ (asi 300 × 450 m). V okolí Českých Budějovic a Hluboké platí GRID_ATZ. Podmínky použití sítě jsou v příslušném OOP.
 
 Parametry, které student mění:
 
 - `CENTER = (49.00, 14.45)`: střed mapy (šířka, délka)
 - `SPAN = 0.10`: poloviční rozsah mapy (°)
 
-**Úkol 3.** Do jaké výšky smíš podle sítě létat u Jihočeské univerzity, u zámku v Hluboké a v údolí u Hosína? Proč je u Hosína povolená výška 0 m nad terénem (podívej se, do které zóny LKR315A místo patří)? Jak se povolená výška mění směrem k letišti České Budějovice? Proč je síť výhodnější než jedna velká zóna s jedinou výškou?
+**Úkol 3.** Do jaké výšky smíte podle sítě létat u Jihočeské univerzity, u zámku v Hluboké a v údolí u Hosína? Proč je u Hosína povolená výška 0 m nad terénem (podívejte se, do které zóny LKR315A místo patří)? Jak se povolená výška mění směrem k letišti České Budějovice? Proč je síť výhodnější než jedna velká zóna s jedinou výškou?
 
 ### 5. Celé území mapovacího letu
 
@@ -63,7 +63,7 @@ Parametry, které student mění:
 - `SITE = "Hluboká nad Vltavou, zámek"`: místo ze SITES
 - `HALF_M = 1500`: polovina strany čtverce letu (m)
 
-**Úkol 4.** Které zóny zasahují do čtverce letu, i když samotný střed v nich neleží? Jak se výsledek změní pro čtverec 0,5 km a 3 km? Jak bys mapovací let rozdělil, aby co nejvíc plochy leželo mimo omezení, a co bys musel vyřídit pro zbytek?
+**Úkol 4.** Které zóny zasahují do čtverce letu, i když samotný střed v nich neleží? Jak se výsledek změní pro čtverec 0,5 km a 3 km? Jak byste mapovací let rozdělil, aby co nejvíc plochy leželo mimo omezení, a co byste musel vyřídit pro zbytek?
 
 ### 6. Zóny se mění
 

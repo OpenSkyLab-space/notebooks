@@ -4,7 +4,7 @@ META = {
     "title": {"cs": "Vlícovací a kontrolní body: přesnost transformace na skutečném bodovém poli", "en": "Ground control and check points: transformation accuracy on a real survey network"},
     "visual": {"cs": "Vlícovací body a přesnost", "en": "Ground control points and accuracy"},
     "lead": {
-        "cs": "Laboratoř simuluje, jak rozmístění vlícovacích bodů a způsob georeferencování ovlivní přesnost mapy z dronu. Tady stejné principy ověříš na skutečných bodech bodového pole ČÚZK: každý bod má souřadnice z GNSS v ETRS89 a zároveň souřadnice v S-JTSK a nadmořskou výšku v Bpv. Převod mezi systémy odhadneš z několika vlícovacích bodů a jeho přesnost změříš na ostatních, nezávislých kontrolních bodech. Je to stejná úloha jako georeferencování bloku snímků, jen na území desítek kilometrů.",
+        "cs": "Laboratoř simuluje, jak rozmístění vlícovacích bodů a způsob georeferencování ovlivní přesnost mapy z dronu. Tady stejné principy ověříte na skutečných bodech bodového pole ČÚZK: každý bod má souřadnice z GNSS v ETRS89 a zároveň souřadnice v S-JTSK a nadmořskou výšku v Bpv. Převod mezi systémy odhadnete z několika vlícovacích bodů a jeho přesnost změříte na ostatních, nezávislých kontrolních bodech. Je to stejná úloha jako georeferencování bloku snímků, jen na území desítek kilometrů.",
         "en": "The lab simulates how the layout of ground control points and the georeferencing method affect the accuracy of a drone map. Here you test the same principles on real points of the ČÚZK survey network: every point has GNSS coordinates in ETRS89 as well as coordinates in S-JTSK and an elevation in Bpv. You estimate the conversion between the systems from a few ground control points and measure its accuracy on the other, independent check points. It is the same task as georeferencing an image block, only over tens of kilometres.",
     },
     "goal": {
@@ -184,7 +184,7 @@ ax.scatter(p.sx[gcp], p.sy[gcp], marker="^", s=120, c="r", label="ground control
 ax.set_aspect("equal"); ax.legend(loc="lower right"); ax.set_title("residuals on check points (arrows)"); plt.colorbar(q_, label="m", shrink=0.7); plt.show()
 ''')),
         ("task", t(
-            "Pro „shluk v rohu“ porovnej RMSE_H na vlícovacích a na kontrolních bodech. Proč jsou odchylky na vlícovacích bodech tak malé a proč z nich nelze vykázat přesnost? Kde na mapě rostou odchylky kontrolních bodů? Pak zvol „rohy + střed“: proč je teď odchylka na vlícovacích bodech větší než na kontrolních?",
+            "Pro „shluk v rohu“ porovnejte RMSE_H na vlícovacích a na kontrolních bodech. Proč jsou odchylky na vlícovacích bodech tak malé a proč z nich nelze vykázat přesnost? Kde na mapě rostou odchylky kontrolních bodů? Pak zvolte „rohy + střed“: proč je teď odchylka na vlícovacích bodech větší než na kontrolních?",
             "For the “cluster in a corner” compare RMSE_H on the control points and on the check points. Why are the residuals on the control points so small, and why can they not be reported as accuracy? Where on the map do the check point residuals grow? Then choose “corners + centre”: why is the residual on the control points now larger than on the check points?")),
         ("md", t(
             "## 3. Porovnání rozmístění, polohy i výšky\n\n"
@@ -223,7 +223,7 @@ print(f"\\nζ over the area: {zeta.min():.2f} to {zeta.max():.2f} m. Whoever for
 fig, ax = plt.subplots(figsize=(7, 6)); sc = ax.scatter(p.sx, p.sy, c=zeta, cmap="viridis"); plt.colorbar(sc, label="ζ = h − H (m)"); ax.set_aspect("equal"); ax.set_title("height anomaly at the points"); plt.show()
 ''')),
         ("task", t(
-            "Které rozmístění je nejlepší polohově a které výškově? Proč body „jen podél linie“ polohu ještě drží, ale rovinu výšek (náklon) neurčí? Co dělá jediný bod ve středu a k čemu se přesto hodí, když máš RTK nebo PPK? Proč by záměna elipsoidické a nadmořské výšky byla v ČR chyba desítek metrů?",
+            "Které rozmístění je nejlepší polohově a které výškově? Proč body „jen podél linie“ polohu ještě drží, ale rovinu výšek (náklon) neurčí? Co dělá jediný bod ve středu a k čemu se přesto hodí, když máte RTK nebo PPK? Proč by záměna elipsoidické a nadmořské výšky byla v ČR chyba desítek metrů?",
             "Which layout is best for position and which for height? Why do points “along a line only” still hold the position but fail to determine the plane of heights (the tilt)? What does a single point in the centre do, and what is it still good for when you have RTK or PPK? Why would mixing up ellipsoidal and normal height be an error of tens of metres in Czechia?")),
         ("md", t(
             "## 4. Kolik kontrolních bodů?\n\nPřesnost odhadujeme z omezeného počtu kontrolních bodů, takže i samotné RMSE má nejistotu. Vybereme náhodně 12 nebo 30 kontrolních bodů mnohokrát po sobě a podíváme se, jak moc se odhad mění.",
@@ -299,6 +299,6 @@ print("RMSE_H on check points (m), median:"); print(tab.round(3)); print("90th p
 tab.plot(marker="o", logy=True, figsize=(7, 3.8), ylabel="RMSE_H check points (m)"); plt.show()
 ''')),
         ("task", t(
-            "Která transformace je nejlepší se 3–4 body a která se 40 body? Proč je afinní transformace při všech počtech o něco horší než Helmertova, kdežto polynom 2. stupně je od 8 bodů výrazně lepší? Co to říká o tvaru skutečného rozdílu mezi S-JTSK a UTM? Porovnej 90. percentil polynomu se 6 body s mediánem: jak riskantní je model, který má skoro tolik parametrů jako podmínek? Podle čeho bys v praxi volil model transformace nebo počet parametrů autokalibrace kamery?",
+            "Která transformace je nejlepší se 3–4 body a která se 40 body? Proč je afinní transformace při všech počtech o něco horší než Helmertova, kdežto polynom 2. stupně je od 8 bodů výrazně lepší? Co to říká o tvaru skutečného rozdílu mezi S-JTSK a UTM? Porovnejte 90. percentil polynomu se 6 body s mediánem: jak riskantní je model, který má skoro tolik parametrů jako podmínek? Podle čeho byste v praxi volil model transformace nebo počet parametrů autokalibrace kamery?",
             "Which transformation is best with 3–4 points and which with 40 points? Why is the affine transformation slightly worse than the Helmert one at every count, whereas the 2nd-degree polynomial is clearly better from 8 points on? What does that say about the shape of the real difference between S-JTSK and UTM? Compare the 90th percentile of the polynomial with 6 points with its median: how risky is a model with almost as many parameters as observations? How would you choose the transformation model, or the number of camera self-calibration parameters, in practice?")),
     ]

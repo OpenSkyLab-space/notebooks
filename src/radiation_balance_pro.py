@@ -8,7 +8,7 @@ META = {
               "en": "Where sunlight goes, advanced: the diurnal course of surface temperature"},
     "visual": {"cs": "Kam zmizí záření", "en": "Where radiation goes"},
     "lead": {
-        "cs": "Pokročilá verze notebooku k radiační bilanci. Místo rovnováhy v jedné hodině tu povrch ohříváš a ochlazuješ hodinu po hodině při skutečném počasí několika dní. K pohlcenému záření a vyzařování přibude výpar a tok tepla do země, takže uvidíš, proč je les v poledne chladnější než pole a proč město v noci zůstává teplé.",
+        "cs": "Pokročilá verze notebooku k radiační bilanci. Místo rovnováhy v jedné hodině tu povrch ohříváte a ochlazujete hodinu po hodině při skutečném počasí několika dní. K pohlcenému záření a vyzařování přibude výpar a tok tepla do země, takže uvidíte, proč je les v poledne chladnější než pole a proč město v noci zůstává teplé.",
         "en": "The advanced version of the radiation balance notebook. Instead of an equilibrium in one hour you heat and cool the surface hour by hour under several days of real weather. Evaporation and heat flow into the ground join absorbed and emitted radiation, so you see why a forest is cooler than a field at noon and why a town stays warm at night.",
     },
     "goal": {
@@ -137,7 +137,7 @@ F[["temperature_2m", "dew_point_2m"]].plot(ax=ax[1]); (F.cloud_cover / 10).plot(
 ax[1].set(ylabel="°C", title="temperature, dew point, cloud cover"); ax[1].legend(); plt.show()
 ''')),
         ("task", t(
-            "Najdi v grafech noc s jasnou a noc se zataženou oblohou. O kolik se v nich liší L↓ a proč? Co to znamená pro ochlazování povrchu v noci?",
+            "Najděte v grafech noc s jasnou a noc se zataženou oblohou. O kolik se v nich liší L↓ a proč? Co to znamená pro ochlazování povrchu v noci?",
             "Find a night with clear and a night with overcast sky in the plots. How much does L↓ differ between them and why? What does that mean for the cooling of the surface at night?")),
         ("md", t(
             "## 3. Model povrchu\n\nČistá radiace se dělí na citelné teplo, výpar a tok do země:\n\n$$\n\\begin{aligned}\nR_n &= (1 - \\alpha)\\, S + \\varepsilon L_\\downarrow - \\varepsilon \\sigma T_s^4,\\\\\nH &= h\\,(T_s - T_\\mathrm{vzduch}),\\\\\nLE &= \\beta\\, \\frac{L_v}{c_p}\\, h \\left(q_\\mathrm{sat}(T_s) - q_\\mathrm{vzduch}\\right),\\\\\nG &= R_n - H - LE.\n\\end{aligned}\n$$\n\nTeplotu povrchu $T_s$ posouvá $G$ podle modelu force-restore (Noilhan a Planton 1989):\n\n$$\n\\frac{dT_s}{dt} = C_T\\, G - \\frac{2\\pi}{\\tau}\\,(T_s - T_2), \\qquad C_T = \\frac{2\\sqrt{\\pi/\\tau}}{P},\n$$\n\nkde $\\tau$ je délka dne (s), $T_2$ teplota hlubší vrstvy a $P$ tepelná setrvačnost (J·m⁻²·K⁻¹·s⁻¹ᐟ²). β říká, kolik vody má povrch k dispozici (0 suchý beton, 1 mokrý povrch).",
@@ -300,6 +300,6 @@ pd.DataFrame(cmp).T.round(1)
             "O kolik stupňů je rovnovážná teplota bez výparu a toku do země vyšší než teplota z modelu? Které dva členy bilance rozdíl vysvětlují a u kterého povrchu je který důležitější? Proč termokamera z dronu v poledne ukáže mezi lesem a polem rozdíl, ze kterého lze usuzovat na vodní stres?",
             "How many degrees higher is the equilibrium temperature without evaporation and ground heat flux than the model temperature? Which two terms of the balance explain the difference, and for which surface is which more important? Why does a drone thermal camera at noon show a difference between forest and field from which water stress can be inferred?")),
         ("task", t(
-            "+ Změň `LAT, LON` na jiné místo (třeba horskou stanici) nebo `N_DAYS` na 10 a podívej se, jak se mění noční minima při jasné a zatažené obloze. Proč jsou mrazové kotliny nejchladnější za jasných a klidných nocí?",
+            "+ Změňte `LAT, LON` na jiné místo (třeba horskou stanici) nebo `N_DAYS` na 10 a podívejte se, jak se mění noční minima při jasné a zatažené obloze. Proč jsou mrazové kotliny nejchladnější za jasných a klidných nocí?",
             "+ Change `LAT, LON` to another place (for example a mountain station) or `N_DAYS` to 10 and look at how night minima change under clear and overcast skies. Why are frost hollows coldest on clear and calm nights?")),
     ]

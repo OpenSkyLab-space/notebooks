@@ -6,7 +6,7 @@ META = {
               "en": "Blackbody radiation, advanced: surface temperature, heat island and drought from Landsat 8"},
     "visual": {"cs": "Záření černého tělesa", "en": "Blackbody radiation"},
     "lead": {
-        "cs": "Pokročilá verze notebooku k Planckovu zákonu. Teplotu povrchu tu z termálního pásma Landsatu 8 počítáš rovnicí přenosu záření, tedy s emisivitou i atmosférou, a zjistíš, která z oprav je důležitější. Výsledek použiješ na tepelný ostrov Prahy ve dvou dnech a na index sucha TVDI z prostoru teplota–NDVI.",
+        "cs": "Pokročilá verze notebooku k Planckovu zákonu. Teplotu povrchu tu z termálního pásma Landsatu 8 počítáte rovnicí přenosu záření, tedy s emisivitou i atmosférou, a zjistíte, která z oprav je důležitější. Výsledek použijete na tepelný ostrov Prahy ve dvou dnech a na index sucha TVDI z prostoru teplota–NDVI.",
         "en": "The advanced version of the Planck's law notebook. Here you compute surface temperature from the Landsat 8 thermal band with the radiative transfer equation, i.e. with both emissivity and atmosphere, and find out which correction matters more. You then apply the result to the Prague urban heat island on two days and to the TVDI drought index from the temperature–NDVI space.",
     },
     "goal": {
@@ -229,7 +229,7 @@ print(f"{day}: median LST by τ:", {k: round(v, 1) for k, v in sens.items()})
 pd.DataFrame(rows).T.round(1)
 ''')),
         ("task", t(
-            "O kolik stupňů posune teplotu oprava o emisivitu a o kolik oprava o atmosféru? Jak moc se medián teploty změní, když τ změníš o 0,05? Co z toho plyne pro přesnost teploty povrchu, když parametry atmosféry pro daný den neznáš?",
+            "O kolik stupňů posune teplotu oprava na emisivitu a o kolik oprava na atmosféru? Jak moc se medián teploty změní, když τ změníte o 0,05? Co z toho plyne pro přesnost teploty povrchu, když parametry atmosféry pro daný den neznáte?",
             "By how many degrees does the emissivity correction shift the temperature, and by how many the atmospheric correction? How much does the median temperature change when τ changes by 0.05? What does this mean for the accuracy of surface temperature when you do not know the atmospheric parameters for the day?")),
         ("md", t(
             "## 3. Povrchový tepelný ostrov\n\nPorovnáme teplotu povrchu zástavby s okolní zemědělskou krajinou a lesem ve dvou dnech. Pro oba dny tu používáme stejné parametry atmosféry, což je zjednodušení: v květnu 2017 bylo ovzduší jiné než ve vlně veder 2019.",
@@ -260,7 +260,7 @@ plt.show()
 pd.DataFrame(rows).round(1)
 ''')),
         ("task", t(
-            "Ve kterém dni je rozdíl mezi zástavbou a poli větší a proč, když vlna veder byla v červnu 2019? Proč se rozdíl zástavby a lesa mezi dny mění méně? Jak by se tepelný ostrov změnil v noci (vzpomeň na tepelnou setrvačnost)?",
+            "Ve kterém dni je rozdíl mezi zástavbou a poli větší a proč, když vlna veder byla v červnu 2019? Proč se rozdíl zástavby a lesa mezi dny mění méně? Jak by se tepelný ostrov změnil v noci (vzpomeňte na tepelnou setrvačnost)?",
             "On which day is the difference between built-up land and cropland larger, and why, given that the heat wave was in June 2019? Why does the built-up minus forest difference change less between the days? How would the heat island change at night (remember thermal inertia)?")),
         ("md", t(
             "## 4. Prostor teplota–NDVI a index sucha TVDI\n\nV grafu teploty povrchu proti NDVI tvoří pixely trojúhelník nebo lichoběžník. Horní, suchá hrana spojuje nejteplejší pixely pro každé NDVI (povrchy bez vody k výparu), dolní, mokrá hrana nejchladnější. Index\n\n$$\n\\mathrm{TVDI} = \\frac{T_s - T_{s,\\mathrm{mokrá}}}{T_{s,\\mathrm{suchá}}(\\mathrm{NDVI}) - T_{s,\\mathrm{mokrá}}}\n$$\n\nleží mezi 0 (vlhko) a 1 (sucho) (Sandholt a kol. 2002). Počítáme ho pro louky a pole.",
@@ -329,12 +329,12 @@ plt.show()
 pd.DataFrame(summary).round(2)
 ''')),
         ("task", t(
-            "Proč má suchá hrana záporný sklon, tj. proč jsou suché pixely s vyšším NDVI chladnější? Ve kterém dni vychází pole sušší a odpovídá to tomu, co víš o jaru 2017 a vlně veder 2019? Proč nelze TVDI dvou dnů srovnávat přímo, když se hrany počítají pro každý snímek zvlášť?",
+            "Proč má suchá hrana záporný sklon, tj. proč jsou suché pixely s vyšším NDVI chladnější? Ve kterém dni vychází pole sušší a odpovídá to tomu, co víte o jaru 2017 a vlně veder 2019? Proč nelze TVDI dvou dnů srovnávat přímo, když se hrany počítají pro každý snímek zvlášť?",
             "Why does the dry edge have a negative slope, i.e. why are dry pixels with higher NDVI cooler? On which day does cropland come out drier, and does that match what you know about spring 2017 and the 2019 heat wave? Why can the TVDI of two days not be compared directly when the edges are computed for each image separately?")),
         ("task", t(
-            "Louky vycházejí v TVDI sušší než pole. Podívej se v mapě, kde louky podle WorldCoveru leží (městské trávníky, suché svahy, okraje zástavby). Které předpoklady metody (stejné počasí v celém výřezu, jen rozdíly ve vlhkosti, ne v drsnosti a nadmořské výšce) tu mohou neplatit? Změň `NBINS` a sleduj, jak citlivá je suchá hrana.",
+            "Louky vycházejí v TVDI sušší než pole. Podívejte se v mapě, kde louky podle WorldCoveru leží (městské trávníky, suché svahy, okraje zástavby). Které předpoklady metody (stejné počasí v celém výřezu, jen rozdíly ve vlhkosti, ne v drsnosti a nadmořské výšce) tu mohou neplatit? Změňte `NBINS` a sledujte, jak citlivá je suchá hrana.",
             "Grassland comes out drier than cropland in TVDI. Look at the map to see where grassland lies according to WorldCover (urban lawns, dry slopes, edges of built-up areas). Which assumptions of the method (the same weather across the window, only differences in moisture, not in roughness or elevation) may not hold here? Change `NBINS` and watch how sensitive the dry edge is.")),
         ("task", t(
-            "+ Najdi v kalkulačce NASA (atmcorr.gsfc.nasa.gov) parametry atmosféry pro Prahu a oba dny, vlož je místo orientačních hodnot (pro každý den zvlášť) a porovnej teploty a tepelný ostrov.",
+            "+ Najděte v kalkulačce NASA (atmcorr.gsfc.nasa.gov) parametry atmosféry pro Prahu a oba dny, vložte je místo orientačních hodnot (pro každý den zvlášť) a porovnejte teploty a tepelný ostrov.",
             "+ Look up the atmospheric parameters for Prague and both days in the NASA calculator (atmcorr.gsfc.nasa.gov), put them in place of the indicative values (separately for each day) and compare the temperatures and the heat island.")),
     ]

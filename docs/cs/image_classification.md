@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Od pixelu ke třídě](https://openskylab.space/e
 
 ## O čem notebook je
 
-V laboratoři jsi dělil pixely prahem indexu, porovnával klasické klasifikátory a sledoval, jak se neuronová síť přeučí. Tady totéž uděláš na skutečném snímku Sentinel-2 u Roztok s referencí ESA WorldCover a přesnost vyhodnotíš chybovou maticí.
+V laboratoři jste dělil pixely prahem indexu, porovnával klasické klasifikátory a sledoval, jak se neuronová síť přeučí. Tady totéž uděláte na skutečném snímku Sentinel-2 u Roztok s referencí ESA WorldCover a přesnost vyhodnotíte chybovou maticí.
 
 ## Cíl
 
@@ -30,9 +30,9 @@ Parametry, které student mění:
 
 - `L = 0.5`: korekční faktor půdy pro SAVI (0 = NDVI, 0,5 obvykle, 1 řídký porost)
 
-**Úkol 1.** Jaký práh NDVI je nejlepší a jaké chyby při něm zůstávají? Proč se nedá zbavit obou chyb současně? Které pixely „vegetace“ mají NDVI nízké (podívej se na pole: po žních je strniště, na jaře může být půda ještě holá) a proč je podle WorldCover počítáme jako vegetaci?
+**Úkol 1.** Jaký práh NDVI je nejlepší a jaké chyby při něm zůstávají? Proč se nedá zbavit obou chyb současně? Které pixely „vegetace“ mají NDVI nízké (podívejte se na pole: po žních je strniště, na jaře může být půda ještě holá) a proč je podle WorldCover počítáme jako vegetaci?
 
-**Úkol 2.** Porovnej NDVI a SAVI. Nastav `L = 0`, `0.25` a `1`. Jak se mění rozsah hodnot a nejlepší práh? Proč SAVI méně závisí na jasu půdy a proč v hustém porostu na tom skoro nezáleží?
+**Úkol 2.** Porovnejte NDVI a SAVI. Nastavte `L = 0`, `0.25` a `1`. Jak se mění rozsah hodnot a nejlepší práh? Proč SAVI méně závisí na jasu půdy a proč v hustém porostu na tom skoro nezáleží?
 
 ### 3. Trénovací a testovací pixely
 
@@ -59,7 +59,7 @@ převahu početných tříd; testovací přesnost proto nevyjadřuje přirozené
 zastoupení tříd v celé krajině.
 
 Semínko `1` umožní opakovat celý výběr. Jednotlivá volání `sample` postupně
-posouvají stav generátoru. **Po změně `n_train` spusť tuto buňku a navazující
+posouvají stav generátoru. **Po změně `n_train` spusťte tuto buňku a navazující
 modely znovu.**
 
 ### Jak budeme vyhodnocovat klasifikátory
@@ -77,13 +77,13 @@ Parametry, které student mění:
 
 Načte knihovny a stáhne data.
 
-**Úkol 3.** Čti chybovou matici maximální věrohodnosti: řádky jsou reference, sloupce výsledek. Která třída má nízkou přesnost zpracovatele (PA, je přehlížená) a která nízkou přesnost uživatele (UA, jiné třídy se do ní propadají)? Které dvojice tříd se nejvíc pletou a proč? Která z obou metod vyšla lépe? Maximální věrohodnost počítá s rozptylem a korelací pásem v každé třídě; proč přesto nemusí vyhrát (třídy nejsou normálně rozdělené, louka a les mají podobné spektrum, reference má chyby)?
+**Úkol 3.** Čtěte chybovou matici maximální věrohodnosti: řádky jsou reference, sloupce výsledek. Která třída má nízkou přesnost zpracovatele (PA, je přehlížená) a která nízkou přesnost uživatele (UA, jiné třídy se do ní propadají)? Které dvojice tříd se nejvíc pletou a proč? Která z obou metod vyšla lépe? Maximální věrohodnost počítá s rozptylem a korelací pásem v každé třídě; proč přesto nemusí vyhrát (třídy nejsou normálně rozdělené, louka a les mají podobné spektrum, reference má chyby)?
 
 ### 5. Jak složitý model? k-NN a náhodný les
 
 Načte knihovny a stáhne data.
 
-**Úkol 4.** Při k = 1 je přesnost na trénovacích pixelech 100 % nebo skoro 100 %. Proč to nic neznamená? Které k a jaká hloubka stromů dávají nejlepší testovací přesnost? Popiš, jak vypadá přeučení a nedoučení v obou grafech.
+**Úkol 4.** Při k = 1 je přesnost na trénovacích pixelech 100 % nebo skoro 100 %. Proč to nic neznamená? Které k a jaká hloubka stromů dávají nejlepší testovací přesnost? Popište, jak vypadá přeučení a nedoučení v obou grafech.
 
 ### 6. Neuronová síť a přeučení
 
@@ -94,7 +94,7 @@ Parametry, které student mění:
 - `hidden = 64`: počet skrytých neuronů
 - `n_small = 30`: nejvýše trénovacích pixelů na třídu
 
-**Úkol 5.** Vyzkoušej `hidden` 4, 64 a 256 a `n_small` 30 a 300. Kdy se síť přeučí (trénink roste, test klesá nebo stagnuje)? Co by pomohlo: víc dat, menší síť, nebo zastavit učení dřív? Proč je rozdíl trénink–test u sítě větší než u maximální věrohodnosti?
+**Úkol 5.** Vyzkoušejte `hidden` 4, 64 a 256 a `n_small` 30 a 300. Kdy se síť přeučí (trénink roste, test klesá nebo stagnuje)? Co by pomohlo: víc dat, menší síť, nebo zastavit učení dřív? Proč je rozdíl trénink–test u sítě větší než u maximální věrohodnosti?
 
 ### 7. Mapa výsledku
 
@@ -116,9 +116,9 @@ WorldCover.
 Vlevo zůstává reference WorldCover 2021, vpravo předpověď ze Sentinelu-2 2024.
 Bílá čára v pravé mapě vyznačuje rozdělení na trénovací sever a testovací jih.
 
-**Úkol 6.** Najdi místa, kde se mapa liší od WorldCover. Je chyba vždy v klasifikaci? Uvažuj o tom, že WorldCover je z roku 2021 a sám má chyby, že jeden snímek z jednoho dne nerozliší louku od pole s pícninou ani zelené obilí na jaře od trávy a že pixel 10 m na okraji lesa je směs. Jak bys přesnost hodnotil poctivě?
+**Úkol 6.** Najděte místa, kde se mapa liší od WorldCover. Je chyba vždy v klasifikaci? Uvažujte o tom, že WorldCover je z roku 2021 a sám má chyby, že jeden snímek z jednoho dne nerozliší louku od pole s pícninou ani zelené obilí na jaře od trávy a že pixel 10 m na okraji lesa je směs. Jak byste přesnost hodnotil poctivě?
 
-**Rozšíření (nepovinné).** Porovnej své výsledky se spolužákem, který má notebook pro jiné místo (Roztoky, Brno, Hluboká nad Vltavou). Které třídy se jinde pletou víc a proč (roční doba snímku, druh krajiny, velikost polí)?
+**Rozšíření (nepovinné).** Porovnejte své výsledky se spolužákem, který má notebook pro jiné místo (Roztoky, Brno, Hluboká nad Vltavou). Které třídy se jinde pletou víc a proč (roční doba snímku, druh krajiny, velikost polí)?
 
 ## Co je potřeba
 

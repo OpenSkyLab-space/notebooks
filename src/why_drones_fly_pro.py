@@ -8,7 +8,7 @@ META = {
               "en": "Why a drone flies, advanced: power in forward flight, wind, air density and ground effect"},
     "visual": {"cs": "Proč dron letí", "en": "Why a drone flies"},
     "lead": {
-        "cs": "Pokročilá verze notebooku o letu dronu. Mavic 3E podle výrobce visí 38 minut, ale stálou rychlostí 32,4 km/h letí 45 minut: v dopředném letu tedy potřebuje méně výkonu než na místě. Sestavíš model výkonu z teorie hybnosti, nakalibruješ ho na tyto dva údaje a použiješ ho na nejlepší rychlost pro výdrž a dolet, na skutečný vítr ve 120 m za poslední tři měsíce, na hustotu vzduchu a na let těsně nad zemí.",
+        "cs": "Pokročilá verze notebooku o letu dronu. Mavic 3E podle výrobce visí 38 minut, ale stálou rychlostí 32,4 km/h letí 45 minut: v dopředném letu tedy potřebuje méně výkonu než na místě. Sestavíte model výkonu z teorie hybnosti, nakalibrujete ho na tyto dva údaje a použijete ho na nejlepší rychlost pro výdrž a dolet, na skutečný vítr ve 120 m za poslední tři měsíce, na hustotu vzduchu a na let těsně nad zemí.",
         "en": "The advanced version of the drone flight notebook. According to the manufacturer the Mavic 3E hovers for 38 minutes but flies for 45 minutes at a constant 32.4 km/h, so it needs less power in forward flight than on the spot. You build a power model from momentum theory, calibrate it to these two figures and use it for the best speed for endurance and range, for the real wind at 120 m over the last three months, for air density and for flight close to the ground.",
     },
     "goal": {
@@ -152,7 +152,7 @@ print(f"minimum energy per km {curve['total'][V_rng] / V_rng / 3.6:.2f} Wh/km at
 curve.iloc[::4].round(1)
 ''')),
         ("task", t(
-            "Proč indukovaný výkon s rychlostí klesá a škodlivý roste? Při jaké rychlosti má dron nejdelší výdrž a při jaké největší dolet, a proč to nejsou stejné rychlosti? Je ekvivalentní plocha odporu f věrohodná pro dron velikosti Mavicu (odhadni čelní plochu trupu a součinitel odporu kolem 1)? Změň `FM` na 0,5 a 0,7: jak se změní kalibrace a výsledné rychlosti?",
+            "Proč indukovaný výkon s rychlostí klesá a škodlivý roste? Při jaké rychlosti má dron nejdelší výdrž a při jaké největší dolet, a proč to nejsou stejné rychlosti? Je ekvivalentní plocha odporu f věrohodná pro dron velikosti Mavicu (odhadněte čelní plochu trupu a součinitel odporu kolem 1)? Změňte `FM` na 0,5 a 0,7: jak se změní kalibrace a výsledné rychlosti?",
             "Why does induced power decrease with speed and parasite power increase? At what speed does the drone have the longest endurance and at what speed the greatest range, and why are these not the same speed? Is the equivalent drag area f plausible for a drone the size of a Mavic (estimate the frontal area of the airframe and a drag coefficient of about 1)? Change `FM` to 0.5 and 0.7: how do the calibration and the resulting speeds change?")),
         ("md", t(
             "## 3. Let proti větru\n\nPři protivětru se počítá energie na kilometr vůči zemi: výkon dělený rychlostí vůči zemi (V − vítr). Tabulka ukazuje nejlepší rychlost vůči vzduchu pro různý protivítr a srovnání se stálými 9 m/s.",
@@ -214,7 +214,7 @@ plt.figure(figsize=(9, 3.2)); plt.hist([day.wind_speed_10m, day.wind_speed_120m]
 plt.axvline(WIND_LIMIT, color="r", ls=":"); plt.xlabel("wind speed (m/s)"); plt.ylabel("hours"); plt.legend(); plt.show()
 ''')),
         ("task", t(
-            "Jak se liší vítr v 10 a ve 120 m a co to znamená, když vítr odhaduješ u země před vzletem? V kolika procentech denních hodin by vítr ve 120 m překročil odolnost dronu? O kolik procent víc energie na kilometr spotřebuje typický návrat proti větru proti bezvětří a co z toho plyne pro rezervu baterie?",
+            "Jak se liší vítr v 10 a ve 120 m a co to znamená, když vítr odhadujete u země před vzletem? V kolika procentech denních hodin by vítr ve 120 m překročil odolnost dronu? O kolik procent víc energie na kilometr spotřebuje typický návrat proti větru proti bezvětří a co z toho plyne pro rezervu baterie?",
             "How does the wind at 10 m differ from the wind at 120 m, and what does that mean when you judge the wind on the ground before take-off? In what percentage of daytime hours would the wind at 120 m exceed the drone's wind resistance? How many per cent more energy per kilometre does a typical return against the wind use compared with calm air, and what follows for the battery reserve?")),
         ("md", t(
             "## 5. Hustota vzduchu\n\nZ tlaku, teploty a vlhkosti spočítáme hustotu vzduchu v Roztokách za stejných 92 dní a přidáme hustotu pro vysoké hory. Předpokládáme, že účinnost rotoru FM a pohonu η se s hustotou nemění.",
@@ -249,7 +249,7 @@ for name, r in cases.items():
 pd.DataFrame(rows).T.round(2)
 ''')),
         ("task", t(
-            "O kolik se v řidším vzduchu zkrátí doba visení a jak se posunou rychlosti nejdelší výdrže a největšího doletu? Proč se dolet v horách téměř nemění, i když výkon roste? (Porovnej, jak na hustotě závisí indukovaný a škodlivý výkon.) Co by se stalo, kdyby dron ve stejných horách nesl náklad, který zvýší hmotnost o 20 %? Zkus `m` v buňce modelu.",
+            "O kolik se v řidším vzduchu zkrátí doba visení a jak se posunou rychlosti nejdelší výdrže a největšího doletu? Proč se dolet v horách téměř nemění, i když výkon roste? (Porovnejte, jak na hustotě závisí indukovaný a škodlivý výkon.) Co by se stalo, kdyby dron ve stejných horách nesl náklad, který zvýší hmotnost o 20 %? Zkuste `m` v buňce modelu.",
             "By how much does hover time shorten in thinner air, and how do the speeds for maximum endurance and maximum range shift? Why does the range in the mountains hardly change although power increases? (Compare how induced and parasite power depend on density.) What would happen if the drone carried a payload in the same mountains that increased its mass by 20 %? Try `m` in the model cell.")),
         ("md", t(
             "## 6. Visení těsně nad zemí\n\nBlízko země se proud pod rotorem nemůže volně rozšířit, indukovaná rychlost klesne a stejný tah stojí méně výkonu. Cheeseman a Bennett (1955) to popsali vztahem $v_\\mathrm{IGE} / v_\\mathrm{OGE} = 1 - (R / 4z)^2$, kde $R$ je poloměr rotoru a $z$ jeho výška nad zemí. Vztah platí pro jeden rotor; u kvadrokoptéry se proudy čtyř vrtulí navíc ovlivňují.",
@@ -280,9 +280,9 @@ for zR in [0.5, 0.75, 1, 1.5, 2, 3, 5]:          # rotor height above the ground
 pd.DataFrame(rows).set_index("z / R").round(1)
 ''')),
         ("task", t(
-            "Do jaké výšky nad zemí je vliv země u Mavicu znatelný (úspora výkonu nad 2 %)? Proč dron při přistání těsně nad zemí „plave“ a proč je to u velkých vrtulí výraznější v metrech? Proč ti vliv země nepomůže při letu nad vysokou vegetací nebo nad vodou se zvlněnou hladinou stejně jako nad betonem?",
+            "Do jaké výšky nad zemí je vliv země u Mavicu znatelný (úspora výkonu nad 2 %)? Proč dron při přistání těsně nad zemí „plave“ a proč je to u velkých vrtulí výraznější v metrech? Proč vám vliv země nepomůže při letu nad vysokou vegetací nebo nad vodou se zvlněnou hladinou stejně jako nad betonem?",
             "Up to what height above the ground is ground effect noticeable for the Mavic (power saving above 2 %)? Why does the drone \"float\" just above the ground when landing, and why is this more pronounced in metres for large propellers? Why does ground effect not help you over tall vegetation or over rippled water as much as over concrete?")),
         ("task", t(
-            "+ Uprav model na Matrice 350 RTK (hmotnost 6,47 kg, vrtule 21″, baterie 2 × 263 Wh). Výrobce udává 55 min letu bez nákladu; doplň `T_FLIGHT`, odhadni `T_HOVER` a sleduj, jak výdrž klesá s nákladem až do maximální vzletové hmotnosti 9,2 kg.",
+            "+ Upravte model na Matrice 350 RTK (hmotnost 6,47 kg, vrtule 21″, baterie 2 × 263 Wh). Výrobce udává 55 min letu bez nákladu; doplňte `T_FLIGHT`, odhadněte `T_HOVER` a sledujte, jak výdrž klesá s nákladem až do maximální vzletové hmotnosti 9,2 kg.",
             "+ Adapt the model to the Matrice 350 RTK (mass 6.47 kg, 21″ propellers, battery 2 × 263 Wh). The manufacturer states 55 min of flight without payload; fill in `T_FLIGHT`, estimate `T_HOVER` and watch how endurance falls with payload up to the maximum take-off mass of 9.2 kg.")),
     ]

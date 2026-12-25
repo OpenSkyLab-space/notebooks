@@ -17,7 +17,7 @@ def meta(P):
         "title": {"cs": "Od pixelu ke třídě: klasifikace Sentinelu-2 " + P["near_cs"], "en": "From pixel to class: classifying Sentinel-2 " + P["near_en"]},
         "visual": {"cs": "Od pixelu ke třídě", "en": "From pixel to class"},
         "lead": {
-            "cs": "V laboratoři jsi dělil pixely prahem indexu, porovnával klasické klasifikátory a sledoval, jak se neuronová síť přeučí. Tady totéž uděláš na skutečném snímku Sentinel-2 " + P["near_cs"] + " s referencí ESA WorldCover a přesnost vyhodnotíš chybovou maticí.",
+            "cs": "V laboratoři jste dělil pixely prahem indexu, porovnával klasické klasifikátory a sledoval, jak se neuronová síť přeučí. Tady totéž uděláte na skutečném snímku Sentinel-2 " + P["near_cs"] + " s referencí ESA WorldCover a přesnost vyhodnotíte chybovou maticí.",
             "en": "In the lab you split pixels with an index threshold, compared classic classifiers and watched a neural network overfit. Here you do the same on a real Sentinel-2 image " + P["near_en"] + " with ESA WorldCover as reference and assess accuracy with a confusion matrix.",
         },
         "goal": {
@@ -136,10 +136,10 @@ for a, (name, idx) in zip(ax, [("NDVI", ndvi), (f"SAVI (L = {L})", savi)]):
 ax[0].legend(); plt.show()
 ''')),
         ("task", t(
-            "Jaký práh NDVI je nejlepší a jaké chyby při něm zůstávají? Proč se nedá zbavit obou chyb současně? Které pixely „vegetace“ mají NDVI nízké (podívej se na pole: po žních je strniště, na jaře může být půda ještě holá) a proč je podle WorldCover počítáme jako vegetaci?",
+            "Jaký práh NDVI je nejlepší a jaké chyby při něm zůstávají? Proč se nedá zbavit obou chyb současně? Které pixely „vegetace“ mají NDVI nízké (podívejte se na pole: po žních je strniště, na jaře může být půda ještě holá) a proč je podle WorldCover počítáme jako vegetaci?",
             "Which NDVI threshold is best and which errors remain? Why can you not get rid of both errors at once? Which “vegetation” pixels have a low NDVI (look at the fields: after harvest there is stubble, in spring the soil may still be bare) and why are they counted as vegetation in WorldCover?")),
         ("task", t(
-            "Porovnej NDVI a SAVI. Nastav `L = 0`, `0.25` a `1`. Jak se mění rozsah hodnot a nejlepší práh? Proč SAVI méně závisí na jasu půdy a proč v hustém porostu na tom skoro nezáleží?",
+            "Porovnejte NDVI a SAVI. Nastavte `L = 0`, `0.25` a `1`. Jak se mění rozsah hodnot a nejlepší práh? Proč SAVI méně závisí na jasu půdy a proč v hustém porostu na tom skoro nezáleží?",
             "Compare NDVI and SAVI. Set `L = 0`, `0.25` and `1`. How do the range of values and the best threshold change? Why does SAVI depend less on soil brightness and why does it hardly matter in dense vegetation?")),
         ("md", t(
             "## 3. Trénovací a testovací pixely\n\nSousední pixely jsou si podobné, takže náhodné rozdělení by přesnost nadsadilo. Trénujeme proto na severní polovině výřezu a testujeme na jižní.",
@@ -165,7 +165,7 @@ převahu početných tříd; testovací přesnost proto nevyjadřuje přirozené
 zastoupení tříd v celé krajině.
 
 Semínko `1` umožní opakovat celý výběr. Jednotlivá volání `sample` postupně
-posouvají stav generátoru. **Po změně `n_train` spusť tuto buňku a navazující
+posouvají stav generátoru. **Po změně `n_train` spusťte tuto buňku a navazující
 modely znovu.**""", r"""We take **up to `n_train` pixels of each class** in the north for training and up to
 2,000 pixels of each class in the south for testing. If fewer suitable pixels exist,
 we take all of them. The mask `ok` already restricts the pixels to a suitable SCL class
@@ -301,7 +301,7 @@ ml = QuadraticDiscriminantAnalysis(reg_param=1e-3).fit(Xtr, ytr)      # Gaussian
 display(report(ml, "Maximum likelihood"))
 ''')),
         ("task", t(
-            "Čti chybovou matici maximální věrohodnosti: řádky jsou reference, sloupce výsledek. Která třída má nízkou přesnost zpracovatele (PA, je přehlížená) a která nízkou přesnost uživatele (UA, jiné třídy se do ní propadají)? Které dvojice tříd se nejvíc pletou a proč? Která z obou metod vyšla lépe? Maximální věrohodnost počítá s rozptylem a korelací pásem v každé třídě; proč přesto nemusí vyhrát (třídy nejsou normálně rozdělené, louka a les mají podobné spektrum, reference má chyby)?",
+            "Čtěte chybovou matici maximální věrohodnosti: řádky jsou reference, sloupce výsledek. Která třída má nízkou přesnost zpracovatele (PA, je přehlížená) a která nízkou přesnost uživatele (UA, jiné třídy se do ní propadají)? Které dvojice tříd se nejvíc pletou a proč? Která z obou metod vyšla lépe? Maximální věrohodnost počítá s rozptylem a korelací pásem v každé třídě; proč přesto nemusí vyhrát (třídy nejsou normálně rozdělené, louka a les mají podobné spektrum, reference má chyby)?",
             "Read the maximum likelihood confusion matrix: rows are the reference, columns the result. Which class has a low producer's accuracy (PA, it is missed) and which a low user's accuracy (UA, other classes fall into it)? Which pairs of classes are confused most and why? Which of the two methods did better? Maximum likelihood accounts for the spread and correlation of bands within each class; why might it still not win (classes are not normally distributed, meadow and forest have similar spectra, the reference has errors)?")),
         ("md", t(
             "## 5. Jak složitý model? k-NN a náhodný les",
@@ -338,7 +338,7 @@ ax[1].plot(lbl, acc["forest training"], "o-", label="training"); ax[1].plot(lbl,
 ax[1].set(xlabel="max. tree depth", title="random forest (200 trees)"); ax[1].legend(); plt.show()
 ''')),
         ("task", t(
-            "Při k = 1 je přesnost na trénovacích pixelech 100 % nebo skoro 100 %. Proč to nic neznamená? Které k a jaká hloubka stromů dávají nejlepší testovací přesnost? Popiš, jak vypadá přeučení a nedoučení v obou grafech.",
+            "Při k = 1 je přesnost na trénovacích pixelech 100 % nebo skoro 100 %. Proč to nic neznamená? Které k a jaká hloubka stromů dávají nejlepší testovací přesnost? Popište, jak vypadá přeučení a nedoučení v obou grafech.",
             "With k = 1 the accuracy on training pixels is 100 % or nearly so. Why does that mean nothing? Which k and which tree depth give the best test accuracy? Describe what overfitting and underfitting look like in both plots.")),
         ("md", t(
             "## 6. Neuronová síť a přeučení\n\nMalá síť s jednou skrytou vrstvou. Učíme ji na málo pixelech a sledujeme přesnost na tréninku a testu po epochách.",
@@ -375,7 +375,7 @@ plt.xlabel("epoch"); plt.ylabel("overall accuracy"); plt.title(f"network with {h
 print(f"end: training {hist[-1, 0]:.1%}, test {hist[-1, 1]:.1%}; best test {hist[:, 1].max():.1%} at epoch {hist[:, 1].argmax()}")
 ''')),
         ("task", t(
-            "Vyzkoušej `hidden` 4, 64 a 256 a `n_small` 30 a 300. Kdy se síť přeučí (trénink roste, test klesá nebo stagnuje)? Co by pomohlo: víc dat, menší síť, nebo zastavit učení dřív? Proč je rozdíl trénink–test u sítě větší než u maximální věrohodnosti?",
+            "Vyzkoušejte `hidden` 4, 64 a 256 a `n_small` 30 a 300. Kdy se síť přeučí (trénink roste, test klesá nebo stagnuje)? Co by pomohlo: víc dat, menší síť, nebo zastavit učení dřív? Proč je rozdíl trénink–test u sítě větší než u maximální věrohodnosti?",
             "Try `hidden` 4, 64 and 256 and `n_small` 30 and 300. When does the network overfit (training rises, test falls or stalls)? What would help: more data, a smaller network or stopping earlier? Why is the training–test gap larger for the network than for maximum likelihood?")),
         ("md", t("## 7. Mapa výsledku", "## 7. Result map")),
         ("md", t(r"""Pro výslednou mapu použijeme `forest`: náhodný les s **200 stromy a maximální
@@ -418,7 +418,7 @@ display(report(forest, "Náhodný les, hloubka 12"))
 pred = forest.predict(X_img.reshape(-1, len(FEAT))).reshape(wc.shape).astype(float)
 # Vegetace (4), nevegetační povrchy (5) a voda (6).
 visible_pixels = np.isin(scl, [4, 5, 6])
-# Ostatní pixely v mapě skryj.
+# Ostatní pixely v mapě skryjte.
 pred[~visible_pixels] = np.nan
 fig, axes = plt.subplots(1, 2, figsize=(11, 5))
 maps = [(lab, "WorldCover 2021"), (pred, "náhodný les, Sentinel-2 @YEAR@")]
@@ -447,11 +447,11 @@ axes[1].axhline(wc.shape[0] / 2, color="w", lw=1)
 plt.show()
 ''')),
         ("task", t(
-            "Najdi místa, kde se mapa liší od WorldCover. Je chyba vždy v klasifikaci? Uvažuj o tom, že WorldCover je z roku 2021 a sám má chyby, že jeden snímek z jednoho dne nerozliší louku od pole s pícninou ani zelené obilí na jaře od trávy a že pixel 10 m na okraji lesa je směs. Jak bys přesnost hodnotil poctivě?",
+            "Najděte místa, kde se mapa liší od WorldCover. Je chyba vždy v klasifikaci? Uvažujte o tom, že WorldCover je z roku 2021 a sám má chyby, že jeden snímek z jednoho dne nerozliší louku od pole s pícninou ani zelené obilí na jaře od trávy a že pixel 10 m na okraji lesa je směs. Jak byste přesnost hodnotil poctivě?",
             "Find places where the map differs from WorldCover. Is the error always in the classification? Consider that WorldCover is from 2021 and has errors of its own, that a single image from one day cannot tell a meadow from a field of forage crops, nor green spring cereals from grass, and that a 10 m pixel at a forest edge is a mixture. How would you assess accuracy honestly?")),
         ("task", t(
-            "+Porovnej své výsledky se spolužákem, který má notebook pro jiné místo (Roztoky, Brno, Hluboká nad Vltavou). Které třídy se jinde pletou víc a proč (roční doba snímku, druh krajiny, velikost polí)?",
-            "+Compare your results with a classmate who has the notebook for another place (Roztoky, Brno, Hluboká nad Vltavou). Which classes are confused more elsewhere, and why (season of the image, type of landscape, field size)?")),
+            "+ Porovnejte své výsledky se spolužákem, který má notebook pro jiné místo (Roztoky, Brno, Hluboká nad Vltavou). Které třídy se jinde pletou víc a proč (roční doba snímku, druh krajiny, velikost polí)?",
+            "+ Compare your results with a classmate who has the notebook for another place (Roztoky, Brno, Hluboká nad Vltavou). Which classes are confused more elsewhere, and why (season of the image, type of landscape, field size)?")),
     ]
     for k, v in tokens.items():
         out = [(kind, text.replace(k, v)) for kind, text in out]

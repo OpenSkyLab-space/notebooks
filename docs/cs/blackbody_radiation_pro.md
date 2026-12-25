@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Záření černého tělesa](https://openskylab.s
 
 ## O čem notebook je
 
-Pokročilá verze notebooku k Planckovu zákonu. Teplotu povrchu tu z termálního pásma Landsatu 8 počítáš rovnicí přenosu záření, tedy s emisivitou i atmosférou, a zjistíš, která z oprav je důležitější. Výsledek použiješ na tepelný ostrov Prahy ve dvou dnech a na index sucha TVDI z prostoru teplota–NDVI.
+Pokročilá verze notebooku k Planckovu zákonu. Teplotu povrchu tu z termálního pásma Landsatu 8 počítáte rovnicí přenosu záření, tedy s emisivitou i atmosférou, a zjistíte, která z oprav je důležitější. Výsledek použijete na tepelný ostrov Prahy ve dvou dnech a na index sucha TVDI z prostoru teplota–NDVI.
 
 ## Cíl
 
@@ -48,13 +48,13 @@ Parametry, které student mění:
 
 - `TAU, L_UP, L_DOWN = 0.80, 1.6, 2.7`: propustnost a zář atmosféry nahoru a dolů (W·m⁻²·sr⁻¹·µm⁻¹), orientační léto
 
-**Úkol 1.** O kolik stupňů posune teplotu oprava o emisivitu a o kolik oprava o atmosféru? Jak moc se medián teploty změní, když τ změníš o 0,05? Co z toho plyne pro přesnost teploty povrchu, když parametry atmosféry pro daný den neznáš?
+**Úkol 1.** O kolik stupňů posune teplotu oprava na emisivitu a o kolik oprava na atmosféru? Jak moc se medián teploty změní, když τ změníte o 0,05? Co z toho plyne pro přesnost teploty povrchu, když parametry atmosféry pro daný den neznáte?
 
 ### 3. Povrchový tepelný ostrov
 
 Porovnáme teplotu povrchu zástavby s okolní zemědělskou krajinou a lesem ve dvou dnech. Pro oba dny tu používáme stejné parametry atmosféry, což je zjednodušení: v květnu 2017 bylo ovzduší jiné než ve vlně veder 2019.
 
-**Úkol 2.** Ve kterém dni je rozdíl mezi zástavbou a poli větší a proč, když vlna veder byla v červnu 2019? Proč se rozdíl zástavby a lesa mezi dny mění méně? Jak by se tepelný ostrov změnil v noci (vzpomeň na tepelnou setrvačnost)?
+**Úkol 2.** Ve kterém dni je rozdíl mezi zástavbou a poli větší a proč, když vlna veder byla v červnu 2019? Proč se rozdíl zástavby a lesa mezi dny mění méně? Jak by se tepelný ostrov změnil v noci (vzpomeňte na tepelnou setrvačnost)?
 
 ### 4. Prostor teplota–NDVI a index sucha TVDI
 
@@ -70,11 +70,11 @@ Parametry, které student mění:
 
 - `NBINS = 20`: počet tříd NDVI pro hledání suché hrany
 
-**Úkol 3.** Proč má suchá hrana záporný sklon, tj. proč jsou suché pixely s vyšším NDVI chladnější? Ve kterém dni vychází pole sušší a odpovídá to tomu, co víš o jaru 2017 a vlně veder 2019? Proč nelze TVDI dvou dnů srovnávat přímo, když se hrany počítají pro každý snímek zvlášť?
+**Úkol 3.** Proč má suchá hrana záporný sklon, tj. proč jsou suché pixely s vyšším NDVI chladnější? Ve kterém dni vychází pole sušší a odpovídá to tomu, co víte o jaru 2017 a vlně veder 2019? Proč nelze TVDI dvou dnů srovnávat přímo, když se hrany počítají pro každý snímek zvlášť?
 
-**Úkol 4.** Louky vycházejí v TVDI sušší než pole. Podívej se v mapě, kde louky podle WorldCoveru leží (městské trávníky, suché svahy, okraje zástavby). Které předpoklady metody (stejné počasí v celém výřezu, jen rozdíly ve vlhkosti, ne v drsnosti a nadmořské výšce) tu mohou neplatit? Změň `NBINS` a sleduj, jak citlivá je suchá hrana.
+**Úkol 4.** Louky vycházejí v TVDI sušší než pole. Podívejte se v mapě, kde louky podle WorldCoveru leží (městské trávníky, suché svahy, okraje zástavby). Které předpoklady metody (stejné počasí v celém výřezu, jen rozdíly ve vlhkosti, ne v drsnosti a nadmořské výšce) tu mohou neplatit? Změňte `NBINS` a sledujte, jak citlivá je suchá hrana.
 
-**Rozšíření (nepovinné).** Najdi v kalkulačce NASA (atmcorr.gsfc.nasa.gov) parametry atmosféry pro Prahu a oba dny, vlož je místo orientačních hodnot (pro každý den zvlášť) a porovnej teploty a tepelný ostrov.
+**Rozšíření (nepovinné).** Najděte v kalkulačce NASA (atmcorr.gsfc.nasa.gov) parametry atmosféry pro Prahu a oba dny, vložte je místo orientačních hodnot (pro každý den zvlášť) a porovnejte teploty a tepelný ostrov.
 
 ## Co je potřeba
 

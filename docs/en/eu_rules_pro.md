@@ -38,7 +38,7 @@ Parameters the student changes:
 
 ### 3. A map of allowed height around Brno
 
-The GRID_CTR grid (around controlled airports, 30″ cells) and the GRID_ATZ grid (areas of uncontrolled air traffic, 15″ cells) state in every cell up to what height above ground flight is allowed without further approval. We sample the area every 7.5″, so each point lies inside one cell. Besides that we count how many zones from the ground (GND) overlap at a point.
+The GRID_CTR grid (around controlled airports, 30″ cells) and the GRID_ATZ grid (aerodrome traffic zones of uncontrolled aerodromes, 15″ cells) state in every cell up to what height above ground flight is allowed without further approval. We sample the area every 7.5″, so each point lies inside one cell. Besides that we count how many zones from the ground (GND) overlap at a point.
 
 Parameters the student changes:
 
@@ -59,7 +59,7 @@ Parameters the student changes:
 
 ### 5. When zones apply: the AIRAC cycle
 
-Changes to aeronautical information are published for the fixed dates of the AIRAC cycle, which follow every 28 days, and ŘLP updates the zone data in line with this cycle. Every zone feature has an effective date (effective_date). We find out which effective dates are AIRAC dates.
+Changes to aeronautical information take effect on the fixed dates of the AIRAC cycle, which follow every 28 days, and ŘLP updates the zone data in line with this cycle. Every zone feature has an effective date (effective_date). We find out which effective dates are AIRAC dates.
 
 **Task 4.** Which effective dates match the AIRAC cycle and which do not? Which layers changed most often, and why those? The OOPUAS-0055 zone has a date outside the cycle: find on the ŘLP page or in DroneMap what zone it is, and explain why it can be created outside the cycle. When is the next AIRAC date, and what do you do before a flight after that date?
 

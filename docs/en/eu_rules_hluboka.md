@@ -45,7 +45,7 @@ Parameters the student changes:
 
 ### 4. The grid around airports
 
-Around airports ŘLP publishes a grid of cells where each cell states up to what height above ground flight is allowed without further approval. Around controlled airports (CTR) it is the GRID_CTR file with 30″ × 30″ cells, in areas of uncontrolled air traffic the GRID_ATZ file with 15″ × 15″ cells (about 300 × 450 m). Around České Budějovice and Hluboká GRID_ATZ applies. The conditions of using the grid are in the relevant OOP.
+Around airports ŘLP publishes a grid of cells where each cell states up to what height above ground flight is allowed without further approval. Around controlled airports (CTR) it is the GRID_CTR file with 30″ × 30″ cells, around uncontrolled aerodromes (in their aerodrome traffic zones, ATZ) the GRID_ATZ file with 15″ × 15″ cells (about 300 × 450 m). Around České Budějovice and Hluboká GRID_ATZ applies. The conditions of using the grid are in the relevant OOP.
 
 Parameters the student changes:
 

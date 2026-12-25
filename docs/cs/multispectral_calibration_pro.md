@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Kalibrace multispektrální kamery](https://opens
 
 ## O čem notebook je
 
-Pokročilá verze notebooku o kalibraci multispektrální kamery. Kamera MicaSense Altum-PT má sedm samostatných objektivů: pět multispektrálních, jeden panchromatický a jeden termální. Na skutečném snímku z letu zjistíš, jak se pásma vůči sobě posouvají, otáčejí a liší měřítkem a co to dělá s NDVI, jak se chyba kalibrace jednoho pásma přenáší do indexů, jak souvisí teplota povrchu s vegetací a co umí a neumí zostření panchromatickým pásmem.
+Pokročilá verze notebooku o kalibraci multispektrální kamery. Kamera MicaSense Altum-PT má sedm samostatných objektivů: pět multispektrálních, jeden panchromatický a jeden termální. Na skutečném snímku z letu zjistíte, jak se pásma vůči sobě posouvají, otáčejí a liší měřítkem a co to dělá s NDVI, jak se chyba kalibrace jednoho pásma přenáší do indexů, jak souvisí teplota povrchu s vegetací a co umí a neumí zostření panchromatickým pásmem.
 
 ## Cíl
 
@@ -26,7 +26,7 @@ Načteme všech sedm pásem snímku z letu a pět pásem snímku panelu. Tabulka
 
 Dva objektivy vzdálené o T vidí stejný bod ve vzdálenosti H posunutý o Δ = T · f / (H · p) pixelů, kde f je ohnisková vzdálenost a p velikost pixelu snímače. Ze 100 m je to kolem jednoho pixelu, z metru ze země přes sto. Část posunu nezávisí na vzdálenosti (objektivy nejsou přesně rovnoběžné), proto porovnáme posun na snímku panelu a na snímku z letu: rozdíl je téměř čistá paralaxa panelu.
 
-**Úkol 1.** Proč se posun pásem na snímku panelu liší od posunu na snímku z letu o desítky pixelů, když jde o stejnou kameru? Z jaké vzdálenosti byl panel vyfocen a jak tomu odpovídá výška letu nad terénem? Spočítej paralaxu modrého pásma vůči zelenému při letu ve 30 m a při letu ve 40 m nad lesem s korunami vysokými 20 m (pro koruny i pro zem). Proč pak k sesazení pásem nestačí jeden posun pro celý snímek?
+**Úkol 1.** Proč se posun pásem na snímku panelu liší od posunu na snímku z letu o desítky pixelů, když jde o stejnou kameru? Z jaké vzdálenosti byl panel vyfocen a jak tomu odpovídá výška letu nad terénem? Spočítejte paralaxu modrého pásma vůči zelenému při letu ve 30 m a při letu ve 40 m nad lesem s korunami vysokými 20 m (pro koruny i pro zem). Proč pak k sesazení pásem nestačí jeden posun pro celý snímek?
 
 ### 3. Měřítko a otočení pásem
 
@@ -37,7 +37,7 @@ Parametry, které student mění:
 - `TILE = 256`: velikost dlaždice (px)
 - `BAND = 3`: pásmo pro mapu posunů (1 modré, 3 červené, 4 NIR, 5 red edge)
 
-**Úkol 2.** Proč se posun pásem mění po snímku (podívej se na šipky pro červené pásmo a pak pro NIR)? Souhlasí měřítko s poměrem ohniskových vzdáleností a otočení s RigRelatives? O kolik pixelů se v rohu snímku liší skutečný posun od posunu ve středu? Kde ve snímku a na kterých objektech se NDVI z celopixelového posunu (jako v základní verzi) liší od afinního sesazení nejvíc a proč právě tam?
+**Úkol 2.** Proč se posun pásem mění po snímku (podívejte se na šipky pro červené pásmo a pak pro NIR)? Souhlasí měřítko s poměrem ohniskových vzdáleností a otočení s RigRelatives? O kolik pixelů se v rohu snímku liší skutečný posun od posunu ve středu? Kde ve snímku a na kterých objektech se NDVI z celopixelového posunu (jako v základní verzi) liší od afinního sesazení nejvíc a proč právě tam?
 
 ### 4. Jak se chyba kalibrace přenáší do NDVI
 
@@ -48,7 +48,7 @@ Parametry, které student mění:
 - `REGIONS = {"silnice": (slice(1140, 1260), slice(1570, 1650)), "suchá louka": (slice(100, 500), slice(1120, 1500)), "sad": (slice(20, 640), slice(20, 560))}`: oblasti (řádky, sloupce)
 - `ERR_RED, ERR_NIR = 0.00, 0.05`: relativní chyba kalibrace červeného a NIR pásma (0,05 = +5 %)
 
-**Úkol 3.** Nastav ERR_NIR = 0,05 a ERR_RED = 0: proč se NDVI silnice a louky posune víc než NDVI sadu? Ověř vzorec pro ERR_RED = 0,05 a pro ERR_RED = ERR_NIR. Kalibrace jen z DLS dává odrazivost v jednotlivých pásmech jinou o jednotky až desítky procent (poměr vypsal výpočet), přesto se NDVI změní jen o setiny. Proč? Pro které úlohy tedy stačí DLS bez panelu a pro které ne?
+**Úkol 3.** Nastavte ERR_NIR = 0,05 a ERR_RED = 0: proč se NDVI silnice a louky posune víc než NDVI sadu? Ověřte vzorec pro ERR_RED = 0,05 a pro ERR_RED = ERR_NIR. Kalibrace jen z DLS dává odrazivost v jednotlivých pásmech jinou o jednotky až desítky procent (poměr vypsal výpočet), přesto se NDVI změní jen o setiny. Proč? Pro které úlohy tedy stačí DLS bez panelu a pro které ne?
 
 ### 5. Termální pásmo a vegetace
 
@@ -59,7 +59,7 @@ Parametry, které student mění:
 - `EPS = 0.95`: emisivita povrchu pro opravu (kamera počítá s 1,0)
 - `T_SKY = -30.0`: jasová teplota oblohy (°C), předpoklad pro jasnou oblohu
 
-**Úkol 4.** Jak velký je termální pixel na zemi a kolik multispektrálních pixelů do něj padne? Jak teplé jsou silnice, suchá louka a sad a čím se dá vysvětlit, že je sad o tolik chladnější? Najdi v grafu a na mapách body s NDVI pod nulou a nízkou teplotou: co to je? Nastav EPS na 0,97 (vegetace) a 0,92 (suchá půda) a T_SKY na −10 °C (oblačno): o kolik se teplota změní a je to víc, nebo méně než přesnost kamery?
+**Úkol 4.** Jak velký je termální pixel na zemi a kolik multispektrálních pixelů do něj padne? Jak teplé jsou silnice, suchá louka a sad a čím se dá vysvětlit, že je sad o tolik chladnější? Najděte v grafu a na mapách body s NDVI pod nulou a nízkou teplotou: co to je? Nastavte EPS na 0,97 (vegetace) a 0,92 (suchá půda) a T_SKY na −10 °C (oblačno): o kolik se teplota změní a je to víc, nebo méně než přesnost kamery?
 
 ### 6. Zostření panchromatickým pásmem
 
@@ -69,9 +69,9 @@ Parametry, které student mění:
 
 - `CROP = (slice(1000, 1400), slice(1400, 1850))`: výřez v pixelech MS (řádky, sloupce)
 
-**Úkol 5.** Kolikrát jemnější je panchromatický pixel a o kolik se zvýšil podíl jemných detailů v červeném pásmu? Proč je NDVI ze zostřených pásem stejné jako z nezostřených (rozdíl je na úrovni zaokrouhlení)? Proč zostření nemění průměrnou odrazivost? Pan zahrnuje i část NIR: je zostřené červené pásmo u vegetace stejně věrohodné jako zostřené zelené? Uvaž, jak vegetace vypadá v pan a jak v červeném pásmu.
+**Úkol 5.** Kolikrát jemnější je panchromatický pixel a o kolik se zvýšil podíl jemných detailů v červeném pásmu? Proč je NDVI ze zostřených pásem stejné jako z nezostřených (rozdíl je na úrovni zaokrouhlení)? Proč zostření nemění průměrnou odrazivost? Pan zahrnuje i část NIR: je zostřené červené pásmo u vegetace stejně věrohodné jako zostřené zelené? Uvažte, jak vegetace vypadá v pan a jak v červeném pásmu.
 
-**Rozšíření (nepovinné).** Z tabulky GSD spočítej, v jaké výšce by měl termální pixel 10 cm a jaký by pak měly pixel multispektrální pásma. Kolikrát víc letových linií by to při stejném bočním překryvu znamenalo proti letu v 97 m? Ověř to v notebooku Plánovač letu dronu.
+**Rozšíření (nepovinné).** Z tabulky GSD spočítejte, v jaké výšce by bylo třeba letět, aby měl termální pixel 10 cm, a jaký pixel by pak měla multispektrální pásma. Kolikrát víc letových linií by to při stejném bočním překryvu znamenalo proti letu v 97 m? Ověřte to v notebooku Plánovač letu dronu.
 
 ## Co je potřeba
 

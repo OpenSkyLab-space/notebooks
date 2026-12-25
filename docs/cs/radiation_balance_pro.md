@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Kam zmizí záření](https://openskylab.space/ed
 
 ## O čem notebook je
 
-Pokročilá verze notebooku k radiační bilanci. Místo rovnováhy v jedné hodině tu povrch ohříváš a ochlazuješ hodinu po hodině při skutečném počasí několika dní. K pohlcenému záření a vyzařování přibude výpar a tok tepla do země, takže uvidíš, proč je les v poledne chladnější než pole a proč město v noci zůstává teplé.
+Pokročilá verze notebooku k radiační bilanci. Místo rovnováhy v jedné hodině tu povrch ohříváte a ochlazujete hodinu po hodině při skutečném počasí několika dní. K pohlcenému záření a vyzařování přibude výpar a tok tepla do země, takže uvidíte, proč je les v poledne chladnější než pole a proč město v noci zůstává teplé.
 
 ## Cíl
 
@@ -31,7 +31,7 @@ Parametry, které student mění:
 - `LAT, LON = 50.08, 14.42`: místo pro počasí (Praha)
 - `N_DAYS = 4`: kolik dní simulovat (nejslunečnější den je uprostřed)
 
-**Úkol 1.** Najdi v grafech noc s jasnou a noc se zataženou oblohou. O kolik se v nich liší L↓ a proč? Co to znamená pro ochlazování povrchu v noci?
+**Úkol 1.** Najděte v grafech noc s jasnou a noc se zataženou oblohou. O kolik se v nich liší L↓ a proč? Co to znamená pro ochlazování povrchu v noci?
 
 ### 3. Model povrchu
 
@@ -83,7 +83,7 @@ Načte knihovny a stáhne data.
 
 **Úkol 5.** O kolik stupňů je rovnovážná teplota bez výparu a toku do země vyšší než teplota z modelu? Které dva členy bilance rozdíl vysvětlují a u kterého povrchu je který důležitější? Proč termokamera z dronu v poledne ukáže mezi lesem a polem rozdíl, ze kterého lze usuzovat na vodní stres?
 
-**Rozšíření (nepovinné).** Změň `LAT, LON` na jiné místo (třeba horskou stanici) nebo `N_DAYS` na 10 a podívej se, jak se mění noční minima při jasné a zatažené obloze. Proč jsou mrazové kotliny nejchladnější za jasných a klidných nocí?
+**Rozšíření (nepovinné).** Změňte `LAT, LON` na jiné místo (třeba horskou stanici) nebo `N_DAYS` na 10 a podívejte se, jak se mění noční minima při jasné a zatažené obloze. Proč jsou mrazové kotliny nejchladnější za jasných a klidných nocí?
 
 ## Co je potřeba
 

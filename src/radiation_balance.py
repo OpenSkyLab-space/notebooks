@@ -34,7 +34,7 @@ def meta(P):
         "title": {"cs": "Kam zmizí sluneční záření: bilance povrchů ze Sentinelu-2 (" + P["title_cs"] + ")", "en": "Where sunlight goes: surface balance from Sentinel-2 (" + P["title_en"] + ")"},
         "visual": {"cs": "Kam zmizí záření", "en": "Where radiation goes"},
         "lead": {
-            "cs": "V laboratoři se dopadající záření dělí na odražené, pohlcené a prošlé, ρ + α + τ = 1, a podle Kirchhoffova zákona platí ε = α. Tady odrazivost změříš na skutečných pixelech Sentinelu-2 (les, louka, pole, zástavba, voda a sníh), spočítáš, kolik záření povrchy pohltí za skutečného počasí, a odhadneš, jak se ohřejí.",
+            "cs": "V laboratoři se dopadající záření dělí na odražené, pohlcené a prošlé, ρ + α + τ = 1, a podle Kirchhoffova zákona platí ε = α. Tady odrazivost změříte na skutečných pixelech Sentinelu-2 (les, louka, pole, zástavba, voda a sníh), spočítáte, kolik záření povrchy pohltí za skutečného počasí, a odhadnete, jak se ohřejí.",
             "en": "In the lab, incoming radiation splits into reflected, absorbed and transmitted parts, ρ + α + τ = 1, and Kirchhoff's law gives ε = α. Here you measure reflectance on real Sentinel-2 pixels (forest, meadow, field, built-up area, water and snow), compute how much radiation the surfaces absorb in real weather and estimate how warm they get.",
         },
         "goal": {
@@ -211,13 +211,13 @@ print(f"S = {S:.0f} W/m², air {Ta - 273.15:.1f} °C, L↓ = {L_sky:.0f} W/m², 
 tab.round(2)
 ''')),
         ("task", t(
-            "Seřaď povrchy podle pohlceného záření a podle rovnovážné teploty. Skutečný osluněný les nebo louka bývají jen o pár stupňů teplejší než vzduch. Který člen bilance v modelu chybí? Jak se toho využívá při hledání vodního stresu porostu termokamerou z dronu? Proč model u vody selže úplně?",
+            "Seřaďte povrchy podle pohlceného záření a podle rovnovážné teploty. Skutečný osluněný les nebo louka bývají jen o pár stupňů teplejší než vzduch. Který člen bilance v modelu chybí? Jak se toho využívá při hledání vodního stresu porostu termokamerou z dronu? Proč model u vody selže úplně?",
             "Rank the surfaces by absorbed radiation and by equilibrium temperature. A real sunlit forest or meadow is usually only a few degrees warmer than the air. Which term of the balance is missing from the model? How is this used when looking for water stress in crops with a thermal camera on a drone? Why does the model fail completely for water?")),
         ("task", t(
-            "Změň `u` na 0,5 a pak na 6 m/s. Jak se změní rovnovážná teplota zástavby? Proč vítr teplotní rozdíly mezi povrchy zmenšuje?",
+            "Změňte `u` na 0,5 a pak na 6 m/s. Jak se změní rovnovážná teplota zástavby? Proč vítr teplotní rozdíly mezi povrchy zmenšuje?",
             "Change `u` to 0.5 and then to 6 m/s. How does the equilibrium temperature of the built-up area change? Why does wind reduce the temperature differences between surfaces?")),
         ("md", t(
-            "## 6. Navrhni chladnou střechu\n\nMěníme albedo a emisivitu střechy při stejném skutečném počasí. Lesklý kov odráží hodně slunce, ale v termální oblasti skoro nevyzařuje (ε ≈ 0,1); bílý nátěr odráží slunce a zároveň vyzařuje (ε ≈ 0,9).",
+            "## 6. Navrhněte chladnou střechu\n\nMěníme albedo a emisivitu střechy při stejném skutečném počasí. Lesklý kov odráží hodně slunce, ale v termální oblasti skoro nevyzařuje (ε ≈ 0,1); bílý nátěr odráží slunce a zároveň vyzařuje (ε ≈ 0,9).",
             "## 6. Design a cool roof\n\nWe vary the albedo and emissivity of a roof under the same real weather. Polished metal reflects a lot of sunlight but hardly emits in the thermal range (ε ≈ 0.1); white paint reflects sunlight and emits as well (ε ≈ 0.9).")),
         ("code", t('''
 albedos = np.linspace(0.05, 0.9, 18)
@@ -235,13 +235,13 @@ ax.axhline(Ta - 273.15, color="gray", ls=":", label="air")
 ax.set(xlabel="roof albedo", ylabel="equilibrium temperature (°C)"); ax.legend(); plt.show()
 ''')),
         ("task", t(
-            "Jakou teplotu by měla střecha s albedem zástavby z tvého výřezu a jakou bílá střecha (albedo 0,8, ε 0,9)? Proč je lesklý plech s albedem 0,6 (ε 0,05) o tolik teplejší než nátěr se stejným albedem a emisivitou 0,9? Jaké vlastnosti má mít ideální nátěr v pásmu 0,3–2,5 µm a jaké v 8–13 µm?",
+            "Jakou teplotu by měla střecha s albedem zástavby z vašeho výřezu a jakou bílá střecha (albedo 0,8, ε 0,9)? Proč je lesklý plech s albedem 0,6 (ε 0,05) o tolik teplejší než nátěr se stejným albedem a emisivitou 0,9? Jaké vlastnosti má mít ideální nátěr v pásmu 0,3–2,5 µm a jaké v 8–13 µm?",
             "What temperature would a roof with the albedo of the built-up area in your window have, and a white roof (albedo 0.8, ε 0.9)? Why is polished sheet metal with albedo 0.6 (ε 0.05) so much warmer than a coating with the same albedo and emissivity 0.9? What properties should an ideal coating have at 0.3–2.5 µm and at 8–13 µm?")),
         ("task", t(
-            "Vyber z tabulky `met` jinou hodinu, třeba nejteplejší, a vlož ji místo `row` (např. `row = met.loc[met.temperature_2m.idxmax()]` pro nejteplejší hodinu). Jak se změní pořadí a teploty povrchů? Model dává sněhu teplotu nad 0 °C: proč to ve skutečnosti nejde a na co se přebytek energie spotřebuje? Proč na jaře sníh na slunci přesto neroztaje hned, i když S je vysoké?",
+            "Vyberte z tabulky `met` jinou hodinu, třeba nejteplejší, a vložte ji místo `row` (např. `row = met.loc[met.temperature_2m.idxmax()]` pro nejteplejší hodinu). Jak se změní pořadí a teploty povrchů? Model dává sněhu teplotu nad 0 °C: proč to ve skutečnosti nejde a na co se přebytek energie spotřebuje? Proč na jaře sníh na slunci přesto neroztaje hned, i když S je vysoké?",
             "Pick another hour from the `met` table, for instance the warmest one, and put it in place of `row` (e.g. `row = met.loc[met.temperature_2m.idxmax()]` for the warmest hour). How do the ranking and the temperatures of the surfaces change? The model gives snow a temperature above 0 °C: why is that impossible in reality, and what does the surplus energy go into? Why does snow still not melt immediately in spring sunshine even though S is high?")),
         ("task", t(
-        "+ Porovnej výsledky se spolužákem, který spustil notebook pro jiné místo: liší se albedo zástavby, pole a sněhu? Vyšla nejslunečnější hodina v jiný den a s jiným S?",
+        "+ Porovnejte výsledky se spolužákem, který spustil notebook pro jiné místo: liší se albedo zástavby, pole a sněhu? Vyšla nejslunečnější hodina v jiný den a s jiným S?",
         "+ Compare your results with a classmate who ran the notebook for another place: do the albedos of built-up land, fields and snow differ? Did the sunniest hour fall on another day and with another S?")),
     ]
     tokens = {"@ITEM@": P["item"], "@LON@": str(P["lon"]), "@LAT@": str(P["lat"]), "@SNOW_ITEM@": P["snow_item"], "@SNOW_LON@": str(P["snow_lon"]),

@@ -29,7 +29,7 @@ def meta(P):
         "title": {"cs": "Od DN k odrazivosti: Landsat 8 " + P["over_cs"], "en": "From DN to reflectance: Landsat 8 over " + P["over_en"]},
         "visual": {"cs": "Od DN k odrazivosti", "en": "From DN to reflectance"},
         "lead": {
-            "cs": "Laboratoř prochází řetězec od digitálního čísla přes zář k odrazivosti nad atmosférou (TOA) a na povrchu (BOA) a ukazuje, co opraví metoda tmavého objektu (DOS) a empirická přímka. Tady celý řetězec spočítáš na dvou skutečných snímcích Landsatu 8 " + P["over_cs"] + " a výsledek porovnáš s odrazivostí Sentinelu-2 L2A z téhož týdne.",
+            "cs": "Laboratoř prochází řetězec od digitálního čísla přes zář k odrazivosti nad atmosférou (TOA) a na povrchu (BOA) a ukazuje, co opraví metoda tmavého objektu (DOS) a empirická přímka. Tady celý řetězec spočítáte na dvou skutečných snímcích Landsatu 8 " + P["over_cs"] + " a výsledek porovnáte s odrazivostí Sentinelu-2 L2A z téhož týdne.",
             "en": "The lab walks through the chain from digital number to radiance to top-of-atmosphere (TOA) and surface (BOA) reflectance and shows what dark object subtraction (DOS) and the empirical line correct. Here you compute the whole chain on two real Landsat 8 images of " + P["over_en"] + " and compare the result with Sentinel-2 L2A reflectance from the same week.",
         },
         "goal": {
@@ -175,10 +175,10 @@ tab["ratio ρ summer/winter"] = tab["ρ TOA summer"] / tab["ρ TOA winter"]
 tab.round(3)
 ''')),
         ("task", t(
-            "O kolik se mediány DN mezi létem a zimou liší a o kolik mediány odrazivosti TOA? Kolik z rozdílu DN vysvětlí jen výška Slunce (porovnej poměr sinů výšek)? Proč se ani odrazivost TOA mezi daty úplně neshoduje (stav porostu, případný sníh, atmosféra)?",
+            "O kolik se mediány DN mezi létem a zimou liší a o kolik mediány odrazivosti TOA? Kolik z rozdílu DN vysvětlí jen výška Slunce (porovnejte poměr sinů výšek)? Proč se ani odrazivost TOA mezi daty úplně neshoduje (stav porostu, případný sníh, atmosféra)?",
             "How much do the median DN differ between summer and winter, and how much the median TOA reflectance? How much of the DN difference is explained by sun elevation alone (compare the ratio of the sines)? Why does even TOA reflectance not agree completely between the dates (state of vegetation, possible snow, atmosphere)?")),
         ("md", t(
-            "## 3. Odrazivost na povrchu ze Sentinelu-2 jako reference\n\nSentinel-2 L2A z @S2D_CS@ (@S2REL_CS@) má odrazivost BOA z modelu Sen2Cor. Převzorkujeme ho na mřížku Landsatu (průměr do pixelu 30 m) a přiřadíme si pásma s podobnou vlnovou délkou. Dokonalou shodu nečekej: jde o jiný senzor s trochu jinými pásmy, @S2REL2_CS@ z jiného úhlu pohledu.",
+            "## 3. Odrazivost na povrchu ze Sentinelu-2 jako reference\n\nSentinel-2 L2A z @S2D_CS@ (@S2REL_CS@) má odrazivost BOA z modelu Sen2Cor. Převzorkujeme ho na mřížku Landsatu (průměr do pixelu 30 m) a přiřadíme si pásma s podobnou vlnovou délkou. Dokonalou shodu nečekejte: jde o jiný senzor s trochu jinými pásmy, @S2REL2_CS@ z jiného úhlu pohledu.",
             "## 3. Surface reflectance from Sentinel-2 as a reference\n\nSentinel-2 L2A from @S2D_EN@ (@S2REL_EN@) has BOA reflectance from the Sen2Cor model. We resample it to the Landsat grid (average into 30 m pixels) and pair bands of similar wavelength. Do not expect a perfect match: it is a different sensor with slightly different bands, @S2REL2_EN@ from a different viewing angle.")),
         ("code", t('''
 item = requests.get("https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/@S2@", timeout=60).json()
@@ -232,7 +232,7 @@ for a in ax: a.axis("off")
 plt.show()
 ''')),
         ("task", t(
-            "Porovnej oba obrázky se stejným roztažením barev. Proč působí snímek s odrazivostí TOA světleji, modřeji a méně kontrastně? Které povrchy se mezi TOA a BOA mění nejvíc, tmavé, nebo světlé? Vysvětli to aditivním příspěvkem atmosféry.",
+            "Porovnejte oba obrázky se stejným roztažením barev. Proč působí snímek s odrazivostí TOA světleji, modřeji a méně kontrastně? Které povrchy se mezi TOA a BOA mění nejvíc, tmavé, nebo světlé? Vysvětlete to aditivním příspěvkem atmosféry.",
             "Compare the two images with the same colour stretch. Why does the TOA reflectance image look brighter, bluer and less contrasting? Which surfaces change most between TOA and BOA, dark or bright ones? Explain it with the additive contribution of the atmosphere.")),
         ("md", t(
             "## 4. Modrá voda nad atmosférou\n\n@WATER_CS@ jsou v NIR skoro černé. Porovnáme jejich odrazivost TOA a BOA ve všech pásmech: rozdíl je hlavně světlo rozptýlené atmosférou (zář dráhy).",
@@ -255,7 +255,7 @@ print(f"water pixels: {water.sum()}")
 w.round(4)
 ''')),
         ("task", t(
-            "Jak se rozdíl TOA − BOA nad vodou mění s vlnovou délkou? Porovnej poměr mezi pásmy B1 a B4 s Rayleighovým zákonem (rozptyl ∝ λ⁻⁴). Proč je voda nad atmosférou modrá, i když je na povrchu tmavá ve všech pásmech?",
+            "Jak se rozdíl TOA − BOA nad vodou mění s vlnovou délkou? Porovnejte poměr mezi pásmy B1 a B4 s Rayleighovým zákonem (rozptyl ∝ λ⁻⁴). Proč je voda nad atmosférou modrá, i když je na povrchu tmavá ve všech pásmech?",
             "How does TOA − BOA over water change with wavelength? Compare the ratio between bands B1 and B4 with Rayleigh's law (scattering ∝ λ⁻⁴). Why is water blue above the atmosphere although it is dark in all bands at the surface?")),
         ("md", t(
             "## 5. Metoda tmavého objektu (DOS)\n\nPředpokládáme, že nejtmavší pixely ve scéně mají na povrchu odrazivost skoro nulovou (běžně se bere 1 %, Chavez 1996). Co mají navíc, je zář dráhy, a tu odečteme od celé scény. DOS opraví jen aditivní část atmosféry.",
@@ -290,7 +290,7 @@ res = pd.DataFrame({
 res.round(4)
 ''')),
         ("task", t(
-            "Ve kterých pásmech DOS chybu proti BOA zmenší a ve kterých ji naopak zvětší? Proč je bias DOS ve všech pásmech záporný (co DOS dělá s násobnou složkou, propustností atmosféry)? Nastav `pct = 2` a pak `rho_dark = 0`: co se stane? Kdy DOS selže úplně (zimní scéna se sněhem bez tmavých objektů, opar jen nad částí scény)?",
+            "Ve kterých pásmech DOS chybu proti BOA zmenší a ve kterých ji naopak zvětší? Proč je bias DOS ve všech pásmech záporný (co DOS dělá s násobnou složkou, propustností atmosféry)? Nastavte `pct = 2` a pak `rho_dark = 0`: co se stane? Kdy DOS selže úplně (zimní scéna se sněhem bez tmavých objektů, opar jen nad částí scény)?",
             "In which bands does DOS reduce the error against BOA and in which does it make it larger? Why is the DOS bias negative in all bands (what does DOS do with the multiplicative part, the atmospheric transmittance)? Set `pct = 2` and then `rho_dark = 0`: what happens? When does DOS fail completely (a winter scene with snow and no dark objects, haze over only part of the scene)?")),
         ("md", t(r"""## 6. Empirická přímka
 
@@ -351,7 +351,7 @@ $$
 where $T$ is the atmospheric transmittance and $\rho_{\mathrm{path}}$ the contribution of
 atmospheric scattering expressed as reflectance. This physical reading is approximate:
 here we compare two different sensors, and the reference BOA is itself a product of processing.""")),
-        ("md", t(r"""### 6.1 Vyber referenční pixely a oprav snímek
+        ("md", t(r"""### 6.1 Vyberte referenční pixely a opravte snímek
 
 V každém pásmu vybereme podle Sentinelu-2 `n_reference` nejtmavších a stejný
 počet nejsvětlejších platných pixelů. Při `n_reference = 300` tedy přímku
@@ -363,7 +363,7 @@ ve stejném pořadí. `np.argsort` vrátí jejich indexy od nejtmavších po
 nejsvětlejší. `np.polyfit(..., deg=1)` z vybraných dvojic vypočítá sklon
 a posun přímky. Tu pak použijeme na celé pásmo Landsatu.
 
-**Po změně `n_reference` spusť znovu všechny tři buňky této části (6.1–6.3).**""", r"""### 6.1 Select reference pixels and correct the image
+**Po změně `n_reference` spusťte znovu všechny tři buňky této části (6.1–6.3).**""", r"""### 6.1 Select reference pixels and correct the image
 
 In each band we select, according to Sentinel-2, the `n_reference` darkest and the same
 number of brightest valid pixels. With `n_reference = 300` the line is therefore fitted
@@ -421,7 +421,7 @@ for band in BANDS:
     empirical[band] = slope * toa_image + offset
     coefficients[band] = (slope, offset)
 """)),
-        ("md", t(r"""### 6.2 Porovnej chyby všech tří postupů
+        ("md", t(r"""### 6.2 Porovnejte chyby všech tří postupů
 
 Tabulka ukáže sklon a posun v každém pásmu a RMSE původní odrazivosti TOA,
 korekce DOS a empirické přímky proti referenci Sentinel-2 BOA:
@@ -481,7 +481,7 @@ for band in BANDS:
 comparison = pd.DataFrame(rows).set_index("band")
 print(comparison.round(4))
 """)),
-        ("md", t(r"""### 6.3 Zobraz shodu se Sentinelem-2
+        ("md", t(r"""### 6.3 Zobrazte shodu se Sentinelem-2
 
 Na vodorovné ose je referenční BOA, na svislé ose odrazivost daného postupu.
 Černá přímka 1 : 1 označuje úplnou shodu. Barvy rozlišují modré pásmo B2,
@@ -554,10 +554,10 @@ plt.tight_layout()
 plt.show()
 """)),
         ("task", t(
-            "Proč má empirická přímka v modrých pásmech záporný posun a sklon jiný než 1? Co fyzikálně vyjadřují? Která metoda má nejmenší RMSE v jednotlivých pásmech a proč DOS nemůže opravit sklon? Nastav `n_reference = 20` a znovu spusť buňky 6.1–6.3: jak se změní sklon, posun a RMSE? Proč v terénu stačí k určení přímky dva kalibrační panely s různou známou odrazivostí, ale musí ležet ve stejném snímku a za stejného osvětlení?",
+            "Proč má empirická přímka v modrých pásmech záporný posun a sklon jiný než 1? Co fyzikálně vyjadřují? Která metoda má nejmenší RMSE v jednotlivých pásmech a proč DOS nemůže opravit sklon? Nastavte `n_reference = 20` a znovu spusťte buňky 6.1–6.3: jak se změní sklon, posun a RMSE? Proč v terénu stačí k určení přímky dva kalibrační panely s různou známou odrazivostí, ale musí ležet ve stejném snímku a za stejného osvětlení?",
             "Why does the empirical line have a negative offset and a slope different from 1 in the blue bands? What do they express physically? Which method has the smallest RMSE in each band, and why can DOS not correct the slope? Set `n_reference = 20` and run cells 6.1–6.3 again: how do the slope, offset and RMSE change? Why are two calibration panels with different known reflectance enough to determine the line in the field, but must they be in the same image and under the same illumination?")),
         ("task", t(
-        "+ Porovnej výsledky se spolužákem, který spustil notebook pro jiné místo: vyšel podobný rozdíl TOA − BOA nad vodou a podobný sklon empirické přímky? Čím se mohou lišit (jiný den, jiný opar, jiná výška Slunce)?",
+        "+ Porovnejte výsledky se spolužákem, který spustil notebook pro jiné místo: vyšel podobný rozdíl TOA − BOA nad vodou a podobný sklon empirické přímky? Čím se mohou lišit (jiný den, jiný opar, jiná výška Slunce)?",
         "+ Compare your results with a classmate who ran the notebook for another place: did you get a similar TOA − BOA difference over water and a similar empirical line slope? What could make them differ (another day, other haze, another sun elevation)?")),
     ]
     tokens = {"@PATH@": P["l8s"][10:13], "@ROW@": P["l8s"][13:16], "@L8S@": P["l8s"], "@L8W@": P["l8w"], "@X0@": str(P["x0"]), "@Y0@": str(P["y0"]),

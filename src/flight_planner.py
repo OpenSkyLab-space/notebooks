@@ -35,7 +35,7 @@ def meta(P):
         "title": {"cs": "Plán letu " + P["tit_cs"] + ": GSD, překryvy, terén a vítr", "en": "A flight plan " + P["tit_en"] + ": GSD, overlaps, terrain and wind"},
         "visual": {"cs": "Plánovač letu dronu", "en": "Drone flight planner"},
         "lead": {
-            "cs": "V laboratoři jsi plánoval let nad rovinou a nad modelovým kopcem. Tady stejné vzorce použiješ na skutečný terén: " + P["lead_cs"] + " z digitálního modelu reliéfu ČÚZK DMR 5G (lidar, buňka 2 m) a na aktuální předpověď větru ve výšce letu.",
+            "cs": "V laboratoři jste plánoval let nad rovinou a nad modelovým kopcem. Tady stejné vzorce použijete na skutečný terén: " + P["lead_cs"] + " z digitálního modelu reliéfu ČÚZK DMR 5G (lidar, buňka 2 m) a na aktuální předpověď větru ve výšce letu.",
             "en": "In the lab you planned a flight over flat ground and over a model hill. Here you apply the same formulas to real terrain: " + P["lead_en"] + " from the ČÚZK DMR 5G digital terrain model (lidar, 2 m cells), and to the current wind forecast at flight height.",
         },
         "goal": {
@@ -115,7 +115,7 @@ cam_tab = pd.DataFrame(rows).set_index("camera")
 cam_tab.round(1)
 ''')),
         ("task", t(
-            "Proč musí Mavic 3M pro stejné GSD letět mnohem níž než P1? Nastav `gsd_target` na 2 a pak na 4 cm/px. Pro které kamery a GSD by výška překročila 120 m, a tedy limit otevřené kategorie? Jaké má nízký let důsledky (počet snímků, čas, bezpečnost)?",
+            "Proč musí Mavic 3M pro stejné GSD letět mnohem níž než P1? Nastavte `gsd_target` na 2 a pak na 4 cm/px. Pro které kamery a GSD by výška překročila 120 m, a tedy limit otevřené kategorie? Jaké má nízký let důsledky (počet snímků, čas, bezpečnost)?",
             "Why does the Mavic 3M have to fly much lower than the P1 for the same GSD? Set `gsd_target` to 2 and then 4 cm/px. For which cameras and GSDs would the height exceed 120 m, the open-category limit? What are the consequences of flying low (number of images, time, safety)?")),
         ("md", t(
             "## 3. Skutečný terén a plán linek\n\nNačteme DMR 5G pro @AREA_CS@. Linky vedou ve směru východ–západ, tedy po spádnici dolů a zpět nahoru. Místo vzletu je @TAKEOFF_CS@.",
@@ -183,7 +183,7 @@ if interval < cam["tmin"]:
     print(f"WARNING: the camera cannot keep up; the highest speed is {base / cam['tmin']:.1f} m/s")
 ''')),
         ("task", t(
-            "Zvyšuj `v_air`, dokud se neobjeví upozornění, že kamera nestihne. Jaká je nejvyšší rychlost? Přepni `long_across = False`: jak se změní báze, nejvyšší rychlost, počet linek a čas letu? Proč otočený snímek dovolí rychlejší let, a přesto může let trvat déle? Nastav podélný překryv 0,85 jako pro vegetaci.",
+            "Zvyšujte `v_air`, dokud se neobjeví upozornění, že kamera nestihne. Jaká je nejvyšší rychlost? Přepněte `long_across = False`: jak se změní báze, nejvyšší rychlost, počet linek a čas letu? Proč otočený snímek dovolí rychlejší let, a přesto může let trvat déle? Nastavte podélný překryv 0,85 jako pro vegetaci.",
             "Increase `v_air` until the warning that the camera cannot keep up appears. What is the highest speed? Switch `long_across = False`: how do base, maximum speed, number of lines and flight time change? Why does a rotated image allow faster flight and yet the flight may take longer? Set the forward overlap to 0.85 as for vegetation.")),
         ("md", t(
             "## 4. Stálá výška, nebo sledování terénu?\n\nPři stálé výšce nad místem vzletu se výška nad zemí mění s terénem:\n\n$$\nH_\\mathrm{AGL} = H_0 + z_\\mathrm{vzlet} - z,\n$$\n\nkde $H_0$ je nastavená výška nad místem vzletu, $z_\\mathrm{vzlet}$ jeho nadmořská výška a $z$ nadmořská výška terénu pod dronem. S ní se mění GSD i záběr, ale báze a rozestup linek zůstávají, takže se mění skutečný překryv.",
@@ -216,7 +216,7 @@ for a, (arr, lbl, cm) in zip(ax, [(agl, "height above ground (m)", "viridis"), (
 ax[0].set_title("terrain following" if follow else f"constant {H0} m above take-off"); plt.show()
 ''')),
         ("task", t(
-            "Při stálé výšce 80 m nad místem vzletu: jaký je rozsah GSD a překryvů? Kde je překryv nejmenší, nahoře u místa vzletu, nebo v nejnižších místech, a proč? Kolik území je výš než 120 m nad terénem? Přepni `follow = True`: co se zlepší a co k sledování terénu potřebuješ (model terénu, jeho přesnost, překážky)?",
+            "Při stálé výšce 80 m nad místem vzletu: jaký je rozsah GSD a překryvů? Kde je překryv nejmenší, nahoře u místa vzletu, nebo v nejnižších místech, a proč? Kolik území je výš než 120 m nad terénem? Přepněte `follow = True`: co se zlepší a co k sledování terénu potřebujete (model terénu, jeho přesnost, překážky)?",
             "At a constant 80 m above the take-off point: what is the range of GSD and overlaps? Where is the overlap smallest, at the top near the take-off point or in the lowest places, and why? How much of the area is more than 120 m above the terrain? Switch to `follow = True`: what improves and what do you need for terrain following (terrain model, its accuracy, obstacles)?")),
         ("md", t(
             "## 5. Skutečný vítr, rozmazání a postupná závěrka\n\nZ Open-Meteo vezmeme předpověď větru pro toto území na dnešek. Rozmazání a zkosení postupnou závěrkou vyjádříme v pixelech:\n\n$$\n\\text{rozmazání} = \\frac{v_g\\, t_\\mathrm{exp}}{\\mathrm{GSD}}, \\qquad \\text{zkosení} = \\frac{v_g\\, t_\\mathrm{read}}{\\mathrm{GSD}},\n$$\n\nkde $v_g$ je rychlost vůči zemi, $t_\\mathrm{exp}$ expozice a $t_\\mathrm{read}$ doba vyčtení čipu. Zenmuse P1 a Mavic 3E mají mechanickou závěrku, takže u nich zkosení prakticky odpadá ($t_\\mathrm{read} = 0$); výchozích 30 ms je řádová hodnota pro elektronickou postupnou závěrku.",
@@ -233,7 +233,7 @@ met = pd.DataFrame(w["hourly"]).set_index("time")
 print(met.iloc[6:20].to_string())
 ''')),
         ("code", t('''
-hour = 6 + int(met.wind_speed_80m.values[6:21].argmax())   # ◀ parametr: hodina letu (místní čas); výchozí je největrnější hodina mezi 6 a 20 h
+hour = 6 + int(met.wind_speed_80m.values[6:21].argmax())   # ◀ parametr: hodina letu (místní čas); výchozí je hodina s nejsilnějším větrem mezi 6 a 20 h
 t_exp = z_viz("t_exp", 1 / 1000)   # ◀ parametr: expoziční čas (s)
 t_read = z_viz("t_read", 0.030)    # ◀ parametr: doba vyčtení čipu u postupné závěrky (s); 0 = globální závěrka
 wind = met.wind_speed_80m.iloc[hour]
@@ -258,7 +258,7 @@ for leg, sign in [("eastbound line", -1), ("westbound line", +1)]:
 print(f"{met.index[hour]}: wind at 80 m: {wind:.1f} m/s from {wdir:.0f}°; eastward component {-along:+.1f} m/s, northward {cross:+.1f} m/s")
 ''')),
         ("task", t(
-            "Jaký vítr hlásí předpověď ve 10, 80 a 120 m a proč se liší? Jak se liší rozmazání a zkosení na lince po větru a proti větru? Proč zkosení nezmenší kratší expozice? Kdy bys linky raději otočil podél větru, nebo napříč?",
+            "Jaký vítr hlásí předpověď ve 10, 80 a 120 m a proč se liší? Jak se liší rozmazání a zkosení na lince po větru a proti větru? Proč zkosení nezmenší kratší expozice? Kdy byste linky raději otočil podél větru, nebo napříč?",
             "What wind does the forecast give at 10, 80 and 120 m and why do they differ? How do blur and skew differ on the downwind and upwind legs? Why does a shorter exposure not reduce the skew? When would you rather orient the lines along or across the wind?")),
         ("md", t(
             "## 6. Baterie a návrat domů\n\nMavic 3E má baterii 77 Wh a výrobce udává až 45 min letu bez větru, tedy průměrně asi 100 W. Spočítáme, kolik energie potřebuje návrat z nejvzdálenějšího bodu, když vítr fouká od místa vzletu.",
@@ -275,7 +275,7 @@ E_mission = P * t_flight / 3600
 E_return = P * d_home / max(gs_home, 0.1) / 3600
 E_use = E_bat * temp_factor * (1 - reserve)
 print(f"mise {E_mission:.1f} Wh + návrat {E_return:.1f} Wh (proti větru {headwind:.1f} m/s, vůči zemi {gs_home:.1f} m/s) = {E_mission + E_return:.1f} Wh")
-print(f"využitelná energie {E_use:.1f} Wh → {'stačí' if E_mission + E_return <= E_use else 'NESTAČÍ, rozděl misi'}")
+print(f"využitelná energie {E_use:.1f} Wh → {'stačí' if E_mission + E_return <= E_use else 'NESTAČÍ, rozdělte misi'}")
 ''', '''
 E_bat = 77.0                  # ◀ parameter: battery energy (Wh)
 P = 77.0 / (45 / 60)          # average power (W) from the stated endurance
@@ -291,7 +291,7 @@ print(f"mission {E_mission:.1f} Wh + return {E_return:.1f} Wh (headwind {headwin
 print(f"usable energy {E_use:.1f} Wh → {'enough' if E_mission + E_return <= E_use else 'NOT ENOUGH, split the mission'}")
 ''')),
         ("task", t(
-            "Stačí jedna baterie? Nastav `temp_factor = 0.75` a pak zvyš vítr (`headwind = 8`). Proč je „tam po větru, zpátky proti větru“ past? Zkus také vyšší `v_air`: proč při silném větru pomáhá letět rychleji, i když výkon roste?",
+            "Stačí jedna baterie? Nastavte `temp_factor = 0.75` a pak zvyšte vítr (`headwind = 8`). Proč je „tam po větru, zpátky proti větru“ past? Zkuste také vyšší `v_air`: proč při silném větru pomáhá letět rychleji, i když výkon roste?",
             "Is one battery enough? Set `temp_factor = 0.75` and then increase the wind (`headwind = 8`). Why is \"downwind out, upwind back\" a trap? Also try a higher `v_air`: why does flying faster help in strong wind even though power increases?")),
         ("task", t(
             "+ Spolužáci mohou mít notebook pro jiné území (Roztoky, Brno-Bystrc, Hosín u Hluboké). Porovnejte převýšení, rozsah výšky nad zemí při stálé výšce 80 m nad místem vzletu a podíl území nad 120 m. Kde by stálá výška byla nejméně vhodná a kolik baterií by na území potřeboval každý z vás?",

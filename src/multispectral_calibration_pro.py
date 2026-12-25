@@ -6,7 +6,7 @@ META = {
               "en": "Calibrating a multispectral camera, advanced: band geometry, NDVI errors, thermal and panchromatic bands"},
     "visual": {"cs": "Kalibrace multispektrální kamery", "en": "Calibrating a multispectral camera"},
     "lead": {
-        "cs": "Pokročilá verze notebooku o kalibraci multispektrální kamery. Kamera MicaSense Altum-PT má sedm samostatných objektivů: pět multispektrálních, jeden panchromatický a jeden termální. Na skutečném snímku z letu zjistíš, jak se pásma vůči sobě posouvají, otáčejí a liší měřítkem a co to dělá s NDVI, jak se chyba kalibrace jednoho pásma přenáší do indexů, jak souvisí teplota povrchu s vegetací a co umí a neumí zostření panchromatickým pásmem.",
+        "cs": "Pokročilá verze notebooku o kalibraci multispektrální kamery. Kamera MicaSense Altum-PT má sedm samostatných objektivů: pět multispektrálních, jeden panchromatický a jeden termální. Na skutečném snímku z letu zjistíte, jak se pásma vůči sobě posouvají, otáčejí a liší měřítkem a co to dělá s NDVI, jak se chyba kalibrace jednoho pásma přenáší do indexů, jak souvisí teplota povrchu s vegetací a co umí a neumí zostření panchromatickým pásmem.",
         "en": "The advanced version of the multispectral calibration notebook. The MicaSense Altum-PT camera has seven separate lenses: five multispectral, one panchromatic and one thermal. On a real flight image you find out how the bands shift, rotate and differ in scale against each other and what this does to NDVI, how a calibration error in one band propagates into indices, how surface temperature relates to vegetation, and what sharpening with the panchromatic band can and cannot do.",
     },
     "goal": {
@@ -253,7 +253,7 @@ ax.set_xlabel("−lens offset from band 2 (mm, x and y)"); ax.set_ylabel("image 
 ax.legend(); ax.grid(alpha=0.3); plt.show()
 ''')),
         ("task", t(
-            "Proč se posun pásem na snímku panelu liší od posunu na snímku z letu o desítky pixelů, když jde o stejnou kameru? Z jaké vzdálenosti byl panel vyfocen a jak tomu odpovídá výška letu nad terénem? Spočítej paralaxu modrého pásma vůči zelenému při letu ve 30 m a při letu ve 40 m nad lesem s korunami vysokými 20 m (pro koruny i pro zem). Proč pak k sesazení pásem nestačí jeden posun pro celý snímek?",
+            "Proč se posun pásem na snímku panelu liší od posunu na snímku z letu o desítky pixelů, když jde o stejnou kameru? Z jaké vzdálenosti byl panel vyfocen a jak tomu odpovídá výška letu nad terénem? Spočítejte paralaxu modrého pásma vůči zelenému při letu ve 30 m a při letu ve 40 m nad lesem s korunami vysokými 20 m (pro koruny i pro zem). Proč pak k sesazení pásem nestačí jeden posun pro celý snímek?",
             "Why does the band shift in the panel image differ from the shift in the flight image by tens of pixels, although it is the same camera? From what distance was the panel photographed, and what flight height above ground does this give? Compute the parallax of the blue band against the green one for a flight at 30 m and for a flight at 40 m over a forest with 20 m tall crowns (for the crowns and for the ground). Why is one shift for the whole image then not enough to register the bands?")),
         ("md", t(
             "## 3. Měřítko a otočení pásem\n\nPosun změříme zvlášť v každé dlaždici 256 × 256 pixelů a proložíme ho afinní transformací $\\mathbf{d} = \\mathbf{t} + A\\,(x, y)^\\mathsf{T}$: $\\mathbf{t}$ je posun ve středu, z matice $A$ plyne rozdíl měřítka a otočení. Rozdíl měřítka by měl odpovídat poměru ohniskových vzdáleností, otočení třetímu úhlu RigRelatives (v metadatech ve stupních).",
@@ -399,7 +399,7 @@ for a in ax: a.axis("off")
 plt.show()
 ''')),
         ("task", t(
-            "Proč se posun pásem mění po snímku (podívej se na šipky pro červené pásmo a pak pro NIR)? Souhlasí měřítko s poměrem ohniskových vzdáleností a otočení s RigRelatives? O kolik pixelů se v rohu snímku liší skutečný posun od posunu ve středu? Kde ve snímku a na kterých objektech se NDVI z celopixelového posunu (jako v základní verzi) liší od afinního sesazení nejvíc a proč právě tam?",
+            "Proč se posun pásem mění po snímku (podívejte se na šipky pro červené pásmo a pak pro NIR)? Souhlasí měřítko s poměrem ohniskových vzdáleností a otočení s RigRelatives? O kolik pixelů se v rohu snímku liší skutečný posun od posunu ve středu? Kde ve snímku a na kterých objektech se NDVI z celopixelového posunu (jako v základní verzi) liší od afinního sesazení nejvíc a proč právě tam?",
             "Why does the band shift change across the image (look at the arrows for the red band and then for NIR)? Does the scale agree with the ratio of the focal lengths and the rotation with RigRelatives? By how many pixels does the real shift in the corner of the image differ from the shift at the centre? Where in the image and on which objects does NDVI from a whole-pixel shift (as in the basic version) differ most from the affine registration, and why there?")),
         ("md", t(
             "## 4. Jak se chyba kalibrace přenáší do NDVI\n\nKdyž má NIR relativní chybu e_NIR a červené pásmo e_Red, změní se NDVI přibližně o ΔNDVI ≈ (1 − NDVI²) / 2 · (e_NIR − e_Red). Společná chyba obou pásem se vyruší. Porovnáme vzorec s výpočtem na snímku a podíváme se, co s indexy udělá kalibrace jen z DLS bez panelu.",
@@ -458,7 +458,7 @@ ax.set_xlabel("NDVI"); ax.set_ylabel("ΔNDVI"); ax.legend(); ax.grid(alpha=0.3);
 plt.show()
 ''')),
         ("task", t(
-            "Nastav ERR_NIR = 0,05 a ERR_RED = 0: proč se NDVI silnice a louky posune víc než NDVI sadu? Ověř vzorec pro ERR_RED = 0,05 a pro ERR_RED = ERR_NIR. Kalibrace jen z DLS dává odrazivost v jednotlivých pásmech jinou o jednotky až desítky procent (poměr vypsal výpočet), přesto se NDVI změní jen o setiny. Proč? Pro které úlohy tedy stačí DLS bez panelu a pro které ne?",
+            "Nastavte ERR_NIR = 0,05 a ERR_RED = 0: proč se NDVI silnice a louky posune víc než NDVI sadu? Ověřte vzorec pro ERR_RED = 0,05 a pro ERR_RED = ERR_NIR. Kalibrace jen z DLS dává odrazivost v jednotlivých pásmech jinou o jednotky až desítky procent (poměr vypsal výpočet), přesto se NDVI změní jen o setiny. Proč? Pro které úlohy tedy stačí DLS bez panelu a pro které ne?",
             "Set ERR_NIR = 0.05 and ERR_RED = 0: why does NDVI of the road and the meadow shift more than NDVI of the orchard? Check the formula for ERR_RED = 0.05 and for ERR_RED = ERR_NIR. Calibration from the DLS alone gives reflectance in the individual bands that differs by several to tens of percent (the ratio was printed), yet NDVI changes only by hundredths. Why? For which tasks is the DLS without a panel enough, and for which is it not?")),
         ("md", t(
             "## 5. Termální pásmo a vegetace\n\nTermální pásmo ukládá teplotu v setinách kelvinu, vypočtenou s emisivitou 1,0. Skutečný povrch má emisivitu nižší a část záření, které kamera vidí, je odražená obloha. V přiblížení šedého tělesa σT_b⁴ = ε σT⁴ + (1 − ε) σT_obl⁴. Termokamera má hrubší pixel i jinou ohniskovou vzdálenost, proto NDVI zprůměrujeme na velikost termálního pixelu, přepočteme přes hlavní body objektivů a zbývající posun najdeme tak, aby korelace NDVI a teploty byla co nejsilnější.",
@@ -557,7 +557,7 @@ for x in ax[:2]: x.axis("off")
 plt.show()
 ''')),
         ("task", t(
-            "Jak velký je termální pixel na zemi a kolik multispektrálních pixelů do něj padne? Jak teplé jsou silnice, suchá louka a sad a čím se dá vysvětlit, že je sad o tolik chladnější? Najdi v grafu a na mapách body s NDVI pod nulou a nízkou teplotou: co to je? Nastav EPS na 0,97 (vegetace) a 0,92 (suchá půda) a T_SKY na −10 °C (oblačno): o kolik se teplota změní a je to víc, nebo méně než přesnost kamery?",
+            "Jak velký je termální pixel na zemi a kolik multispektrálních pixelů do něj padne? Jak teplé jsou silnice, suchá louka a sad a čím se dá vysvětlit, že je sad o tolik chladnější? Najděte v grafu a na mapách body s NDVI pod nulou a nízkou teplotou: co to je? Nastavte EPS na 0,97 (vegetace) a 0,92 (suchá půda) a T_SKY na −10 °C (oblačno): o kolik se teplota změní a je to víc, nebo méně než přesnost kamery?",
             "How large is a thermal pixel on the ground, and how many multispectral pixels fall into it? How warm are the road, the dry meadow and the orchard, and what explains that the orchard is so much cooler? Find the points with NDVI below zero and low temperature in the plot and on the maps: what are they? Set EPS to 0.97 (vegetation) and 0.92 (dry soil) and T_SKY to −10 °C (cloudy): by how much does the temperature change, and is that more or less than the accuracy of the camera?")),
         ("md", t(
             "## 6. Zostření panchromatickým pásmem\n\nPanchromatické pásmo zachycuje široký rozsah vlnových délek (střed a šířka jsou v tabulce v kroku 1) s dvakrát jemnějším pixelem. Metoda HPM (high-pass modulation) vynásobí každé převzorkované pásmo poměrem pan / pan rozmazané na rozlišení MS. Pan nejdřív sesadíme s průměrem pásem 1–4 stejně jako v kroku 3.",
@@ -672,9 +672,9 @@ for a in ax: a.axis("off")
 plt.show()
 ''')),
         ("task", t(
-            "Kolikrát jemnější je panchromatický pixel a o kolik se zvýšil podíl jemných detailů v červeném pásmu? Proč je NDVI ze zostřených pásem stejné jako z nezostřených (rozdíl je na úrovni zaokrouhlení)? Proč zostření nemění průměrnou odrazivost? Pan zahrnuje i část NIR: je zostřené červené pásmo u vegetace stejně věrohodné jako zostřené zelené? Uvaž, jak vegetace vypadá v pan a jak v červeném pásmu.",
+            "Kolikrát jemnější je panchromatický pixel a o kolik se zvýšil podíl jemných detailů v červeném pásmu? Proč je NDVI ze zostřených pásem stejné jako z nezostřených (rozdíl je na úrovni zaokrouhlení)? Proč zostření nemění průměrnou odrazivost? Pan zahrnuje i část NIR: je zostřené červené pásmo u vegetace stejně věrohodné jako zostřené zelené? Uvažte, jak vegetace vypadá v pan a jak v červeném pásmu.",
             "How many times finer is the panchromatic pixel, and by how much did the share of fine detail in the red band increase? Why is NDVI from the sharpened bands the same as from the unsharpened ones (the difference is at the level of rounding)? Why does sharpening not change the mean reflectance? Pan also covers part of NIR: is the sharpened red band as trustworthy for vegetation as the sharpened green one? Consider how vegetation looks in pan and how in the red band.")),
         ("task", t(
-            "+ Z tabulky GSD spočítej, v jaké výšce by měl termální pixel 10 cm a jaký by pak měly pixel multispektrální pásma. Kolikrát víc letových linií by to při stejném bočním překryvu znamenalo proti letu v 97 m? Ověř to v notebooku Plánovač letu dronu.",
+            "+ Z tabulky GSD spočítejte, v jaké výšce by bylo třeba letět, aby měl termální pixel 10 cm, a jaký pixel by pak měla multispektrální pásma. Kolikrát víc letových linií by to při stejném bočním překryvu znamenalo proti letu v 97 m? Ověřte to v notebooku Plánovač letu dronu.",
             "+ From the GSD table compute at what height a thermal pixel would be 10 cm and what pixel the multispectral bands would then have. How many times more flight lines would that mean, with the same side overlap, compared with the flight at 97 m? Check it in the Drone flight planner notebook.")),
     ]

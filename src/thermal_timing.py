@@ -20,7 +20,7 @@ def meta(P):
         "title": {"cs": "Kdy letět s termokamerou: teplota povrchů ze skutečného počasí", "en": "When to fly a thermal camera: surface temperatures from real weather"},
         "visual": {"cs": "Kdy letět s termokamerou", "en": "When to fly a thermal camera"},
         "lead": {
-            "cs": "Laboratoř ukazuje, jak se voda, louka, asfalt, les a fotovoltaika během dne ohřívají a chladnou a kdy se dva povrchy v termosnímku slijí. Tady stejný typ modelu (energetická bilance povrchu s vedením tepla do hloubky) poženeš skutečným hodinovým počasím za poslední měsíce " + P["loc_cs"] + " a hledáš nejlepší čas letu podle úlohy.",
+            "cs": "Laboratoř ukazuje, jak se voda, louka, asfalt, les a fotovoltaika během dne ohřívají a chladnou a kdy se dva povrchy v termosnímku slijí. Tady stejný typ modelu (energetická bilance povrchu s vedením tepla do hloubky) poženete skutečným hodinovým počasím za poslední měsíce " + P["loc_cs"] + " a hledáte nejlepší čas letu podle úlohy.",
             "en": "The lab shows how water, meadow, asphalt, forest and photovoltaics warm up and cool down during the day, and when two surfaces merge in a thermal image. Here you drive the same kind of model (surface energy balance with heat conduction into the ground) with real hourly weather from the last months " + P["at_en"] + " and look for the best flight time for a given task.",
         },
         "goal": {
@@ -101,8 +101,8 @@ w[["temperature_2m", "shortwave_radiation", "cloud_cover", "wind_speed_10m"]].pl
         ("md", t(
             "## 2. Model povrchu a jeden jasný den\n\n"
             "Pro každý povrch se každou minutu řeší energetická bilance $R_n = H + LE + G$:\n\n"
-            "- $R_n$: pohlcené sluneční záření $(1 - \\alpha)\\,S$ plus dlouhovlnná bilance $\\varepsilon\\,(L_\\downarrow - \\sigma T^4)$. L↓ z oblohy je z teploty a vlhkosti vzduchu (Brutsaert 1975) a z oblačnosti (Crawford a Duchon 1999).\n"
-            "- $H$: citelné teplo do vzduchu $h\\,(T - T_a)$, $h = 5{,}7 + 3{,}8\\,U$ (W·m⁻²·K⁻¹), kde $U$ je vítr ve 2 m (m/s) (z větru v 10 m logaritmickým profilem, ×0,75).\n"
+            "- $R_n$: pohlcené sluneční záření $(1 - \\alpha)\\,S$ plus dlouhovlnná bilance $\\varepsilon\\,(L_\\downarrow - \\sigma T^4)$. L↓ (dlouhovlnné záření oblohy) se počítá z teploty a vlhkosti vzduchu (Brutsaert 1975) a z oblačnosti (Crawford a Duchon 1999).\n"
+            "- $H$: citelné teplo do vzduchu $h\\,(T - T_a)$, $h = 5{,}7 + 3{,}8\\,U$ (W·m⁻²·K⁻¹), kde $U$ je rychlost větru ve 2 m (m/s; z větru v 10 m podle logaritmického profilu, ×0,75).\n"
             "- $LE$: výpar $\\rho L\\,(q^*(T) - q_a) / (r_a + r_s)$; odpor průduchů $r_s$ je u louky 70 s/m, u lesa 100 s/m, voda se vypařuje volně, asfalt a panel vůbec.\n"
             "- $G$: teplo do hloubky. Asfalt a půda mají 12 vrstev do 1 m, rybník je promíchaná vrstva vody 1 m, koruny lesa a FV panel jsou tenká vrstva bez vedení do země.\n\n"
             "Sluneční záření, teplota, vlhkost, oblačnost a vítr jsou skutečné hodinové hodnoty z Open-Meteo. Model běží od začátku období, prvních 14 dní slouží k rozběhu.",
@@ -267,13 +267,13 @@ ax.set_ylabel("surface temperature (°C)"); ax.set_xlabel(""); ax.set_title(f"{D
 print(d.resample("h").mean().iloc[[2, 5, 8, 11, 13, 16, 19, 22]].round(1))
 ''')),
         ("task", t(
-            "Odečti časy obou překřížení vody a louky. Proč je voda v noci teplejší než louka a v poledne chladnější? Porovnej modelovanou louku s teplotou povrchu půdy z Open-Meteo (tečkovaně): kde se liší nejvíc a čím to může být (je to taky model, ne měření)? Zkus dvojici asfalt × les.",
+            "Odečtěte časy obou překřížení vody a louky. Proč je voda v noci teplejší než louka a v poledne chladnější? Porovnejte modelovanou louku s teplotou povrchu půdy z Open-Meteo (tečkovaně): kde se liší nejvíc a čím to může být (je to taky model, ne měření)? Zkuste dvojici asfalt × les.",
             "Read off the times of both crossovers of water and meadow. Why is water warmer than the meadow at night and colder at noon? Compare the modelled meadow with the soil surface temperature from Open-Meteo (dotted): where do they differ most and why might that be (it is a model too, not a measurement)? Try the pair asphalt × forest.")),
         ("md", t(
             "## 3. Jasno, nebo zataženo?\n\nPorovnáme nejslunečnější a nejzataženější den ze stažených dat. Amplituda je rozdíl mezi denním maximem a minimem teploty povrchu.",
             "## 3. Clear or overcast?\n\nWe compare the sunniest and the most overcast day in the downloaded data. The amplitude is the difference between the daily maximum and minimum of surface temperature.")),
         ("code", t('''
-DAYS = [SUNNY, CLOUDY]        # ◀ parametr: dny k porovnání (můžeš přidat třetí, např. "2026-09-20")
+DAYS = [SUNNY, CLOUDY]        # ◀ parametr: dny k porovnání (můžete přidat třetí, např. "2026-09-20")
 rows = {}
 for day in DAYS:
     d = T.loc[str(day)]
@@ -302,14 +302,14 @@ for a, day in zip(np.atleast_1d(ax), DAYS):
 np.atleast_1d(ax)[0].set_ylabel("°C"); np.atleast_1d(ax)[-1].legend(fontsize=8); plt.show()
 ''')),
         ("task", t(
-            "O kolik se v zatažený den zmenšila amplituda asfaltu a vody? Co se stalo s rozdílem voda − louka v noci? Vysvětli roli slunečního záření ve dne a dlouhovlnného záření oblačnosti v noci.",
+            "O kolik se v zatažený den zmenšila amplituda asfaltu a vody? Co se stalo s rozdílem voda − louka v noci? Vysvětlete roli slunečního záření ve dne a dlouhovlnného záření oblačnosti v noci.",
             "By how much did the amplitude of asphalt and water shrink on the overcast day? What happened to the water − meadow difference at night? Explain the role of solar radiation during the day and of long-wave radiation from clouds at night.")),
         ("md", t(
             "## 4. Kalendář kontrastu: kdy letět\n\nPro každý den a hodinu spočítáme rozdíl teplot dvojice povrchů. Bílá místa jsou překřížení, kdy se povrchy v termosnímku slijí.",
             "## 4. Contrast calendar: when to fly\n\nFor every day and hour we compute the temperature difference of a pair of surfaces. White areas are crossovers, when the surfaces merge in a thermal image.")),
         ("code", t('''
 A, B = z_viz("A", "voda", {"water": "voda", "meadow": "louka", "asphalt": "asfalt", "forest": "les", "pv": "FV panel"}), z_viz("B", "louka", {"water": "voda", "meadow": "louka", "asphalt": "asfalt", "forest": "les", "pv": "FV panel"})   # ◀ parametr: dvojice povrchů
-MIN_DT = 3                    # ◀ parametr: kontrast, který ještě v termosnímku spolehlivě rozlišíš (K)
+MIN_DT = 3                    # ◀ parametr: kontrast, který ještě v termosnímku spolehlivě rozlišíte (K)
 h = (T[A] - T[B]).iloc[14 * 1440:].resample("h").mean()
 grid = h.to_frame("d").assign(den=h.index.date, hod=h.index.hour).pivot(index="hod", columns="den", values="d")
 lim = np.nanpercentile(np.abs(grid.values), 98)
@@ -335,7 +335,7 @@ ok = (grid.abs() >= MIN_DT).mean(axis=1) * 100
 print(f"share of days with |{A} − {B}| ≥ {MIN_DT} K, by hour (%):"); print(ok.round(0).to_frame("%").T.to_string())
 ''')),
         ("task", t(
-            "Ve kterých hodinách je kontrast vody a louky spolehlivě velký a ve kterých se povrchy slévají? Jak se překřížení posouvají od léta k podzimu a proč? Hledáš vlhká místa v louce (dvojice louka × voda): kdy bys letěl a proč spíš ráno než v poledne?",
+            "Ve kterých hodinách je kontrast vody a louky spolehlivě velký a ve kterých se povrchy slévají? Jak se překřížení posouvají od léta k podzimu a proč? Hledáte vlhká místa v louce (dvojice louka × voda): kdy byste letěl a proč spíš ráno než v poledne?",
             "In which hours is the contrast between water and meadow reliably large, and in which do the surfaces merge? How do the crossovers shift from summer to autumn and why? You are looking for wet spots in a meadow (pair meadow × water): when would you fly and why rather in the morning than at noon?")),
         ("md", t(
             "## 5. Vítr\n\nStejné počasí spočítáme ještě jednou se slabším a silnějším větrem (vítr vynásobíme). Ostatní veličiny zůstanou skutečné.",
@@ -360,17 +360,17 @@ print(f"{DAY_W}: real wind at 10 m averaged {w.wind_speed_10m.loc[str(DAY_W)].me
 pd.DataFrame(tab).round(1)
 ''')),
         ("task", t(
-            "Jak se se silnějším větrem změní polední maximum asfaltu, ranní minimum louky a kontrast asfalt − louka? Proč vítr kontrasty v termosnímku zmenšuje? Jaký limit větru bys pro termální let doporučil?",
+            "Jak se se silnějším větrem změní polední maximum asfaltu, ranní minimum louky a kontrast asfalt − louka? Proč vítr kontrasty v termosnímku zmenšuje? Jaký limit větru byste pro termální let doporučil?",
             "How do the noon maximum of asphalt, the morning minimum of the meadow and the asphalt − meadow contrast change with stronger wind? Why does wind reduce contrasts in a thermal image? What wind limit would you recommend for a thermal flight?")),
         ("md", t(
             "## 6. Emisivita v kameře a fotovoltaika\n\n"
-            "Kamera měří vyzařování\n\n$$\nW = \\varepsilon \\sigma T^4 + (1 - \\varepsilon)\\, \\sigma T_\\mathrm{odr}^4,\n$$\n\nkde druhý člen je odražené okolí. Teplotu z něj počítá s emisivitou $\\varepsilon_k$ a odraženou teplotou $T_\\mathrm{odr}$, které nastavíš v kameře. Zjednodušení: počítáme v celém spektru, ne jen v pásmu 8–14 µm, a odražené okolí bereme jako oblohu.\n\n"
+            "Kamera měří vyzařování\n\n$$\nW = \\varepsilon \\sigma T^4 + (1 - \\varepsilon)\\, \\sigma T_\\mathrm{odr}^4,\n$$\n\nkde druhý člen je odražené okolí. Teplotu z něj počítá s emisivitou $\\varepsilon_k$ a odraženou teplotou $T_\\mathrm{odr}$, které nastavíte v kameře. Zjednodušení: počítáme v celém spektru, ne jen v pásmu 8–14 µm, a odražené okolí bereme jako oblohu.\n\n"
             "Pro kontrolu FV elektráren se doporučuje ozáření panelu aspoň 600 W/m² (IEA PVPS). Ozáření skloněné plochy máme z Open-Meteo.",
             "## 6. Emissivity in the camera and photovoltaics\n\n"
             "The camera measures the exitance\n\n$$\nW = \\varepsilon \\sigma T^4 + (1 - \\varepsilon)\\, \\sigma T_\\mathrm{refl}^4,\n$$\n\nwhere the second term is the reflected surroundings. It computes temperature using the emissivity $\\varepsilon_c$ and the reflected temperature $T_\\mathrm{refl}$ set in the camera. Simplification: we compute over the whole spectrum, not only the 8–14 µm band, and take the reflected surroundings to be the sky.\n\n"
             "For inspecting PV plants an irradiance of at least 600 W/m² on the panel is recommended (IEA PVPS). The irradiance of the tilted surface comes from Open-Meteo.")),
         ("code", t('''
-EPS_CAM = z_viz("EPS_CAM", 1.00)   # ◀ parametr: emisivita nastavená v kameře (zkus 0,95 a 0,85)
+EPS_CAM = z_viz("EPS_CAM", 1.00)   # ◀ parametr: emisivita nastavená v kameře (zkuste 0,95 a 0,85)
 T_REFL = 20.0                 # ◀ parametr: odražená teplota nastavená v kameře (°C)
 HOURS = ["05:00", "13:00"]    # ◀ parametr: časy snímků
 DAY_E = SUNNY                 # ◀ parametr: den
@@ -413,10 +413,10 @@ print(f"\\nNumber of hours with panel irradiance (tilt {TILT}°, azimuth {AZ}°)
 print(ok.loc[:, ok.sum() > 0].to_string())
 ''')),
         ("task", t(
-            "S emisivitou 1,00 v kameře: který povrch se od své skutečné teploty liší nejvíc a proč FV panel vypadá chladnější, než je? Nastav 0,95 a pak 0,85: který povrch je teď správně a které ne? Proč je chyba v noci jiná než v poledne (uvaž odraženou oblohu)?",
+            "S emisivitou 1,00 v kameře: který povrch se od své skutečné teploty liší nejvíc a proč FV panel vypadá chladnější, než je? Nastavte 0,95 a pak 0,85: který povrch je teď správně a které ne? Proč je chyba v noci jiná než v poledne (uvažte odraženou oblohu)?",
             "With emissivity 1.00 in the camera: which surface differs most from its true temperature and why does the PV panel look colder than it is? Set 0.95 and then 0.85: which surface is now right and which are not? Why is the error at night different from the one at noon (think of the reflected sky)?")),
         ("task", t(
-            "Ve kterých měsících a hodinách bylo ozáření panelů aspoň 600 W/m²? Změň v kroku 1 sklon na 60° a azimut na −90° (východ) a buňky spusť znovu: jak se okno pro kontrolu posune? Proč je kontrast vadného nebo odpojeného modulu při slabém slunci malý?",
+            "Ve kterých měsících a hodinách bylo ozáření panelů aspoň 600 W/m²? Změňte v kroku 1 sklon na 60° a azimut na −90° (východ) a buňky spusťte znovu: jak se okno pro kontrolu posune? Proč je kontrast vadného nebo odpojeného modulu při slabém slunci malý?",
             "In which months and hours was the panel irradiance at least 600 W/m²? In step 1 change the tilt to 60° and the azimuth to −90° (east) and run the cells again: how does the inspection window shift? Why is the contrast of a faulty or disconnected module small in weak sunlight?")),
         ("task", t(
             "+ Spolužáci mohou mít notebook pro jiné místo (Suchdol, Brno, Hluboká nad Vltavou). Porovnejte pro stejné datum amplitudu teploty asfaltu a louky a čas překřížení. Liší se víc kvůli počasí toho dne, nebo kvůli místu?",

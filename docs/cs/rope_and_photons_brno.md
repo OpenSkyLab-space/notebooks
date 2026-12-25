@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Švihadlo a fotony](https://openskylab.space/edu_
 
 ## O čem notebook je
 
-V laboratoři jsi sledoval vlnu na laně. Její rychlost $v$, vlnovou délku
+V laboratoři jste sledoval vlnu na laně. Její rychlost $v$, vlnovou délku
 $\lambda$ (vzdálenost mezi sousedními vrcholy) a frekvenci $f$ (počet kmitů
 za sekundu) spojuje vztah
 
@@ -24,7 +24,7 @@ $h$ je Planckova konstanta; energii budeme vyjadřovat v elektronvoltech (eV),
 jednotce energie. **Kratší vlnová délka znamená vyšší frekvenci a větší energii
 fotonu.** Při stejné frekvenci znamená více fotonů dopadajících na stejnou
 plochu za sekundu více přenesené energie; energie jednotlivého fotonu se nemění.
-Tady to spočítáš pro skutečná pásma družice Sentinel-2C.
+Tady to spočítáte pro skutečná pásma družice Sentinel-2C.
 
 ## Cíl
 
@@ -63,7 +63,7 @@ Protože $1\ \mathrm{eV} = 1{,}602\,176\,634\times10^{-19}\ \mathrm{J}$,
 převedeme energii na eV vydělením touto hodnotou. V kódu ji poskytuje
 číselná hodnota `e`, elementárního náboje v coulombech, ze `scipy.constants`.
 
-**Úkol 2.** Ověř poměr energií modrého a červeného fotonu jen z vlnových délek, bez konstant. Proč stačí poměr λ? Jak se změní energie jednoho fotonu, když je modré světlo dvakrát jasnější?
+**Úkol 2.** Ověřte poměr energií modrého a červeného fotonu jen z vlnových délek, bez konstant. Proč stačí poměr λ? Jak se změní energie jednoho fotonu, když je modré světlo dvakrát jasnější?
 
 ### 4. Od energie záření k toku fotonů
 
@@ -79,7 +79,7 @@ $$
 $\Phi_\lambda$ má jednotku $\mathrm{s^{-1}\,m^{-2}\,\mu m^{-1}}$.
 Jde o spektrální hustotu toku fotonů, nikoli o celkový počet fotonů v pásmu.
 
-**Úkol 3.** Spektrální ozářenost E0 klesá od modré (B2) k SWIR 2 (B12) více než dvacetkrát. Klesá stejně i spektrální hustota toku fotonů? Vysvětli rozdíl. V kterém pásmu dopadá na metr čtvereční nejvíc fotonů na mikrometr spektra a proč to není pásmo s nejvyšším E0?
+**Úkol 3.** Spektrální ozářenost E0 klesá od modré (B2) k SWIR 2 (B12) více než dvacetkrát. Klesá stejně i spektrální hustota toku fotonů? Vysvětlete rozdíl. V kterém pásmu dopadá na metr čtvereční nejvíc fotonů na mikrometr spektra a proč to není pásmo s nejvyšším E0?
 
 ### 5. Které pásmo uvidí křemíkový čip
 
@@ -89,7 +89,7 @@ Parametry, které student mění:
 
 - `Eg = 1.12`: šířka zakázaného pásu v eV (křemík 1,12; InGaAs asi 0,75; HgCdTe podle složení 0,1–0,5)
 
-**Úkol 4.** Která pásma Sentinelu-2 by křemíkový detektor zachytil celá, která jen zčásti a která vůbec? Nastav `Eg = 0.75` (InGaAs) a spusť buňku znovu. Co se změnilo? Sentinel-2 má pro pásma B10 až B12 detektory z HgCdTe: proč?
+**Úkol 4.** Která pásma Sentinelu-2 by křemíkový detektor zachytil celá, která jen zčásti a která vůbec? Nastavte `Eg = 0.75` (InGaAs) a spusťte buňku znovu. Co se změnilo? Sentinel-2 má pro pásma B10 až B12 detektory z HgCdTe: proč?
 
 ### 6. Termální záření a radar
 
@@ -99,9 +99,9 @@ Parametry, které student mění:
 
 - `T = 300`: teplota detektoru v kelvinech
 
-**Úkol 5.** Termální foton má energii jen asi čtyřikrát větší než k · T, radarový foton je víc než tisíckrát slabší než k · T. Proč proto termální kamery s fotonovými detektory chladí a proč mikrobolometr a radarová anténa neměří jednotlivé fotony, ale ohřev, resp. elektrické pole vlny? Nastav `T = 77` (kapalný dusík) a porovnej.
+**Úkol 5.** Termální foton má energii jen asi čtyřikrát větší než k · T, radarový foton je víc než tisíckrát slabší než k · T. Proč proto termální kamery s fotonovými detektory chladí a proč mikrobolometr a radarová anténa neměří jednotlivé fotony, ale ohřev, resp. elektrické pole vlny? Nastavte `T = 77` (kapalný dusík) a porovnejte.
 
-**Úkol 6.** Na jaké vlnové délce má foton energii 10 eV (přibližná hranice ionizace)? Do které oblasti spektra patří? Chemické vazby v molekulách mají energii v řádu několika eV. Vysvětli, proč jediný foton UV záření může poškodit DNA, zatímco silný radarový signál nese celkem víc energie, a přesto žádnou vazbu nerozbije ani nic neionizuje.
+**Úkol 6.** Na jaké vlnové délce má foton energii 10 eV (přibližná hranice ionizace)? Do které oblasti spektra patří? Chemické vazby v molekulách mají energii v řádu několika eV. Vysvětlete, proč jediný foton UV záření může poškodit DNA, zatímco silný radarový signál nese celkem víc energie, a přesto žádnou vazbu nerozbije ani nic neionizuje.
 
 **Rozšíření (nepovinné).** Spolužáci mohou mít notebook pro jinou družici řady Sentinel-2 (2A, 2B nebo 2C). Porovnejte střední vlnové délky pásem a hodnoty E0: o kolik nanometrů se pásma stejného jména liší a proč s tím musí počítat, kdo skládá časovou řadu ze snímků více družic?
 
