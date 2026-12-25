@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Kde a jak smím létat](https://openskylab.space/
 
 ## O čem notebook je
 
-Pokročilá verze notebooku o zeměpisných zónách UAS. Na aktuálních datech ŘLP zjistíš, které zóny se dronu podle svislých hranic vůbec týkají, sestavíš mapu povolené výšky letu kolem Brna z gridových sítí, spočítáš ze zpráv METAR, jak vysoko ve skutečnosti leží letové hladiny, zkontroluješ data platnosti zón proti cyklu AIRAC a nakreslíš svislý řez zónami z Bystrce na letiště Tuřany nad skutečným terénem. Je to výuková pomůcka, ne právní posouzení: před letem vždy ověř zóny v aplikaci DroneMap a podmínky v opatřeních obecné povahy ÚCL.
+Pokročilá verze notebooku o zeměpisných zónách UAS. Na aktuálních datech ŘLP zjistíte, které zóny se dronu podle svislých hranic vůbec týkají, sestavíte mapu povolené výšky letu kolem Brna z gridových sítí, spočítáte ze zpráv METAR, jak vysoko ve skutečnosti leží letové hladiny, zkontrolujete data platnosti zón proti cyklu AIRAC a nakreslíte svislý řez zónami z Bystrce na letiště Tuřany nad skutečným terénem. Je to výuková pomůcka, ne právní posouzení: před letem vždy ověřte zóny v aplikaci DroneMap a podmínky v opatřeních obecné povahy ÚCL.
 
 ## Cíl
 
@@ -34,17 +34,17 @@ Parametry, které student mění:
 
 - `DRONE_AGL = 120`: výška letu nad terénem (m)
 
-**Úkol 1.** Kolik prvků začíná u země a kolik až ve výšce? Které vrstvy začínají vysoko a proč se dronu ve 120 m v nížině netýkají? Najdi zóny, které dron zasáhnou jen na horách, a urči, nad jakou nadmořskou výškou terénu. Nastav DRONE_AGL na 50 m a 150 m: co se změní? Proč nestačí znát jen vodorovnou hranici zóny?
+**Úkol 1.** Kolik prvků začíná u země a kolik až ve výšce? Které vrstvy začínají vysoko a proč se dronu ve 120 m v nížině netýkají? Najděte zóny, které dron zasáhnou jen na horách, a určete, nad jakou nadmořskou výškou terénu. Nastavte DRONE_AGL na 50 m a 150 m: co se změní? Proč nestačí znát jen vodorovnou hranici zóny?
 
 ### 3. Mapa povolené výšky kolem Brna
 
-Gridové sítě GRID_CTR (kolem řízených letišť, buňky 30″) a GRID_ATZ (prostory neřízeného letového provozu, buňky 15″) udávají v každé buňce, do jaké výšky nad terénem je let povolen bez dalšího souhlasu. Území vzorkujeme po 7,5″, takže každý bod leží uvnitř jedné buňky. Vedle toho spočítáme, kolik zón od země (GND) se v bodě překrývá.
+Gridové sítě GRID_CTR (kolem řízených letišť, buňky 30″) a GRID_ATZ (letištní provozní zóny neřízených letišť, buňky 15″) udávají v každé buňce, do jaké výšky nad terénem je let povolen bez dalšího souhlasu. Území vzorkujeme po 7,5″, takže každý bod leží uvnitř jedné buňky. Vedle toho spočítáme, kolik zón od země (GND) se v bodě překrývá.
 
 Parametry, které student mění:
 
 - `BBOX = (16.45, 49.10, 16.80, 49.30)`: území (zem. délka a šířka: západ, jih, východ, sever)
 
-**Úkol 2.** Jaký podíl území smíš podle sítí přeletět ve 120 m, jaký jen do 30 m a kde nesmíš vůbec? Kde je povolená výška 0 m a proč právě tam (porovnej s polohou letiště Tuřany, letiště Medlánky a heliportů v pravé mapě)? Znamená šedé území mimo síť, že tam smíš letět bez omezení? Vzpomeň na velké vrstvy, které jsme nestáhli.
+**Úkol 2.** Jaký podíl území smíte podle sítí přeletět ve 120 m, jaký jen do 30 m a kde nesmíte vůbec? Kde je povolená výška 0 m a proč právě tam (porovnejte s polohou letiště Tuřany, letiště Medlánky a heliportů v pravé mapě)? Znamená šedé území mimo síť, že tam smíte letět bez omezení? Vzpomeňte na velké vrstvy, které jsme nestáhli.
 
 ### 4. Jak vysoko je letová hladina?
 
@@ -55,13 +55,13 @@ Parametry, které student mění:
 - `STATION = "LKTB"`: letiště, ze kterého vezmeme QNH a teplotu (zprávy METAR)
 - `FLS = [65, 95]`: letové hladiny (např. dolní hranice prostorů LKR320A)
 
-**Úkol 3.** O kolik metrů se během týdne měnila skutečná výška FL65 a FL95? Co ji ovlivňuje víc, QNH, nebo teplota? Spočítej, kolik metrů výšky odpovídá změně QNH o 1 hPa. Jak vysoko nad Děvínem (asi 550 m n. m.) začíná prostor LKTB4 (FL65) v nejnižším a nejvyšším případě? Proč se v letectví vyšší hranice udávají letovými hladinami, i když jejich skutečná výška kolísá?
+**Úkol 3.** O kolik metrů se během týdne měnila skutečná výška FL65 a FL95? Co ji ovlivňuje víc, QNH, nebo teplota? Spočítejte, kolik metrů výšky odpovídá změně QNH o 1 hPa. Jak vysoko nad Děvínem (asi 550 m n. m.) začíná prostor LKTB4 (FL65) v nejnižším a nejvyšším případě? Proč se v letectví vyšší hranice udávají letovými hladinami, i když jejich skutečná výška kolísá?
 
 ### 5. Kdy zóny platí: cyklus AIRAC
 
-Změny leteckých informací se zveřejňují k pevným datům cyklu AIRAC, která jdou po 28 dnech, a ŘLP aktualizuje data zón v návaznosti na tento cyklus. Každý prvek zóny má datum platnosti (effective_date). Zjistíme, která data platnosti jsou data AIRAC.
+Změny leteckých informací nabývají účinnosti v pevných dnech cyklu AIRAC, které se opakují po 28 dnech, a ŘLP aktualizuje data zón v návaznosti na tento cyklus. Každý prvek zóny má datum platnosti (effective_date). Zjistíme, která data platnosti jsou data AIRAC.
 
-**Úkol 4.** Která data platnosti odpovídají cyklu AIRAC a která ne? Které vrstvy se měnily nejčastěji a proč právě ty? Zóna OOPUAS-0055 má datum mimo cyklus: najdi na stránce ŘLP nebo v DroneMap, o jakou zónu jde, a vysvětli, proč může vzniknout mimo cyklus. Kdy je příští datum AIRAC a co uděláš před letem po tomto datu?
+**Úkol 4.** Která data platnosti odpovídají cyklu AIRAC a která ne? Které vrstvy se měnily nejčastěji a proč právě ty? Zóna OOPUAS-0055 má datum mimo cyklus: najděte na stránce ŘLP nebo v DroneMap, o jakou zónu jde, a vysvětlete, proč může vzniknout mimo cyklus. Kdy je příští datum AIRAC a co uděláte před letem po tomto datu?
 
 ### 6. Svislý řez zónami
 
@@ -73,9 +73,9 @@ Parametry, které student mění:
 - `B = (49.1510, 16.6940)`: konec profilu (letiště Brno-Tuřany)
 - `FLIGHT_AGL = z_viz("FLIGHT_AGL", 120)`: plánovaná výška letu nad terénem (m)
 
-**Úkol 5.** Na kolika procentech délky profilu smíš podle sítí letět ve 120 m nad terénem a kde povolená výška klesá k nule? Které zóny profil protíná od země a které začínají vysoko nad dronem? Nastav FLIGHT_AGL na 50 m: jak se výsledek změní? Proč pro let dronu nestačí znát jen zóny, do kterých padá místo startu?
+**Úkol 5.** Na kolika procentech délky profilu smíte podle sítí letět ve 120 m nad terénem a kde povolená výška klesá k nule? Které zóny profil protíná od země a které začínají vysoko nad dronem? Nastavte FLIGHT_AGL na 50 m: jak se výsledek změní? Proč pro let dronu nestačí znát jen zóny, do kterých padá místo startu?
 
-**Rozšíření (nepovinné).** Nastav BBOX, A, B a STATION na okolí letiště Václava Havla (STATION = "LKPR", konec profilu 50,10° s. š., 14,26° v. d.) a porovnej mapu povolené výšky a svislý řez s Brnem.
+**Rozšíření (nepovinné).** Nastavte BBOX, A, B a STATION na okolí letiště Václava Havla (STATION = "LKPR", konec profilu 50,10° s. š., 14,26° v. d.) a porovnejte mapu povolené výšky a svislý řez s Brnem.
 
 ## Co je potřeba
 

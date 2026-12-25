@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Můžu letět? Počasí pro drony](https://opensk
 
 ## O čem notebook je
 
-Pokročilá verze notebooku o počasí pro drony. Modelovou předpověď Open-Meteo porovnáš s týdnem skutečných zpráv METAR ze čtyř českých letišť a spočítáš, jak moc se model plete ve větru, teplotě a rosném bodu. Pak z tří měsíců modelových dat pro Roztoky zjistíš, jak se mění profil větru se stabilitou ovzduší během dne a ve kterých hodinách se dalo létat nejčastěji.
+Pokročilá verze notebooku o počasí pro drony. Modelovou předpověď Open-Meteo porovnáte s týdnem skutečných zpráv METAR ze čtyř českých letišť a spočítáte, jak moc se model plete ve větru, teplotě a rosném bodu. Pak z tří měsíců modelových dat pro Roztoky zjistíte, jak se mění profil větru se stabilitou ovzduší během dne a ve kterých hodinách se dalo létat nejčastěji.
 
 ## Cíl
 
@@ -12,7 +12,7 @@ Dekódovat týden zpráv METAR, ověřit proti nim model (odchylka, RMSE, korela
 
 ## Data
 
-Zprávy METAR za posledních 7 dní z letišť Praha (LKPR), Brno (LKTB), Ostrava (LKMT) a Karlovy Vary (LKKV) ze služby NOAA Aviation Weather Center; hodinová data Open-Meteo za stejných 7 dní pro souřadnice letišť a za 92 dní pro Roztoky (vítr v 10, 80 a 120 m, nárazy, teplota ve 2 a 120 m, rosný bod, srážky, dohlednost). Hodnoty Open-Meteo pro minulé dny jsou uložené krátkodobé předpovědi modelů, ne měření. Data se průběžně mění, tvoje čísla budou jiná než v uloženém notebooku.
+Zprávy METAR za posledních 7 dní z letišť Praha (LKPR), Brno (LKTB), Ostrava (LKMT) a Karlovy Vary (LKKV) ze služby NOAA Aviation Weather Center; hodinová data Open-Meteo za stejných 7 dní pro souřadnice letišť a za 92 dní pro Roztoky (vítr v 10, 80 a 120 m, nárazy, teplota ve 2 a 120 m, rosný bod, srážky, dohlednost). Hodnoty Open-Meteo pro minulé dny jsou uložené krátkodobé předpovědi modelů, ne měření. Data se průběžně mění, vaše čísla budou jiná než v uloženém notebooku.
 
 Všechna data jsou otevřená a stahují se přímo v notebooku při spuštění, bez registrace a bez klíčů. Notebook je uložený bez výstupů; čísla a grafy vzniknou až při spuštění a u průběžně aktualizovaných dat se mohou mezi běhy lišit.
 
@@ -46,7 +46,7 @@ Parametry, které student mění:
 
 - `LAT, LON = 50.152, 14.392`: místo letu (Roztoky)
 
-**Úkol 3.** Proč je α v noci a ráno velké a přes den malé? Proč je při inverzi u země téměř bezvětří, zatímco ve 120 m fouká? Co to znamená, když ráno před vzletem změříš vítr ručním anemometrem a podle něj odhaduješ vítr ve výšce letu? V kolik hodin se inverze typicky rozpouští?
+**Úkol 3.** Proč je α v noci a ráno velké a přes den malé? Proč je při inverzi u země téměř bezvětří, zatímco ve 120 m fouká? Co to znamená, když ráno před vzletem změříte vítr ručním anemometrem a podle něj odhadujete vítr ve výšce letu? V kolik hodin se inverze typicky rozpouští?
 
 ### 5. Létavé hodiny za poslední tři měsíce
 
@@ -58,11 +58,11 @@ Parametry, které student mění:
 - `LIM_VIS = 5000`: nejmenší dohlednost (m)
 - `GUSTS = "poměr"`: odhad nárazů ve 120 m: "poměr" (stejný poměr nárazy/vítr jako v 10 m) nebo "přírůstek" (stejný rozdíl)
 
-**Úkol 4.** Která podmínka v posledních třech měsících omezovala létání nejčastěji a ve kterou denní dobu byla šance na let nejlepší? Přepni `GUSTS` na druhý způsob odhadu nárazů: o kolik se změní podíl létavých hodin? Který odhad je podle tebe bližší skutečnosti a proč (jak se poryvy mění s výškou)?
+**Úkol 4.** Která podmínka v posledních třech měsících omezovala létání nejčastěji a ve kterou denní dobu byla šance na let nejlepší? Přepněte `GUSTS` na druhý způsob odhadu nárazů: o kolik se změní podíl létavých hodin? Který odhad je podle vás bližší skutečnosti a proč (jak se poryvy mění s výškou)?
 
-**Úkol 5.** Nastav limity pro menší dron (`LIM_WIND = 8`, `LIM_GUST = 10.7` jako odolnost DJI Mini 4 Pro) a pak pro přísnější provoz se snímkováním (dohlednost 8 km). Jak se změní podíl létavých hodin a jejich denní chod? Proč by tento výpočet pro zimní měsíce vyšel jinak?
+**Úkol 5.** Nastavte limity pro menší dron (`LIM_WIND = 8`, `LIM_GUST = 10.7` jako odolnost DJI Mini 4 Pro) a pak pro přísnější provoz se snímkováním (dohlednost 8 km). Jak se změní podíl létavých hodin a jejich denní chod? Proč by tento výpočet pro zimní měsíce vyšel jinak?
 
-**Rozšíření (nepovinné).** Přidej do `AIRPORTS` letiště Linec (`"LOWL": (48.2332, 14.1875)`) nebo jiné a porovnej přesnost modelu. Změň `LAT, LON` na jiné místo letu (třeba Brno-Bystrc 49.2467, 16.4798) a porovnej profil větru a létavé hodiny.
+**Rozšíření (nepovinné).** Přidejte do `AIRPORTS` letiště Linec (`"LOWL": (48.2332, 14.1875)`) nebo jiné a porovnejte přesnost modelu. Změňte `LAT, LON` na jiné místo letu (třeba Brno-Bystrc 49.2467, 16.4798) a porovnejte profil větru a létavé hodiny.
 
 ## Co je potřeba
 

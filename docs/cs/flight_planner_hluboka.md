@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Plánovač letu dronu](https://openskylab.space/e
 
 ## O čem notebook je
 
-V laboratoři jsi plánoval let nad rovinou a nad modelovým kopcem. Tady stejné vzorce použiješ na skutečný terén: zalesněné údolí s železniční tratí u Hosína, asi 3 km východně od Hluboké nad Vltavou z digitálního modelu reliéfu ČÚZK DMR 5G (lidar, buňka 2 m) a na aktuální předpověď větru ve výšce letu.
+V laboratoři jste plánoval let nad rovinou a nad modelovým kopcem. Tady stejné vzorce použijete na skutečný terén: zalesněné údolí s železniční tratí u Hosína, asi 3 km východně od Hluboké nad Vltavou z digitálního modelu reliéfu ČÚZK DMR 5G (lidar, buňka 2 m) a na aktuální předpověď větru ve výšce letu.
 
 ## Cíl
 
@@ -36,7 +36,7 @@ Parametry, které student mění:
 
 - `gsd_target = 1.5`: cílové GSD v cm/px
 
-**Úkol 1.** Proč musí Mavic 3M pro stejné GSD letět mnohem níž než P1? Nastav `gsd_target` na 2 a pak na 4 cm/px. Pro které kamery a GSD by výška překročila 120 m, a tedy limit otevřené kategorie? Jaké má nízký let důsledky (počet snímků, čas, bezpečnost)?
+**Úkol 1.** Proč musí Mavic 3M pro stejné GSD letět mnohem níž než P1? Nastavte `gsd_target` na 2 a pak na 4 cm/px. Pro které kamery a GSD by výška překročila 120 m, a tedy limit otevřené kategorie? Jaké má nízký let důsledky (počet snímků, čas, bezpečnost)?
 
 ### 3. Skutečný terén a plán linek
 
@@ -50,7 +50,7 @@ Parametry, které student mění:
 - `v_air = z_viz("v_air", 10.0)`: rychlost vůči vzduchu (m/s)
 - `long_across = True`: delší strana snímku napříč letem?
 
-**Úkol 2.** Zvyšuj `v_air`, dokud se neobjeví upozornění, že kamera nestihne. Jaká je nejvyšší rychlost? Přepni `long_across = False`: jak se změní báze, nejvyšší rychlost, počet linek a čas letu? Proč otočený snímek dovolí rychlejší let, a přesto může let trvat déle? Nastav podélný překryv 0,85 jako pro vegetaci.
+**Úkol 2.** Zvyšujte `v_air`, dokud se neobjeví upozornění, že kamera nestihne. Jaká je nejvyšší rychlost? Přepněte `long_across = False`: jak se změní báze, nejvyšší rychlost, počet linek a čas letu? Proč otočený snímek dovolí rychlejší let, a přesto může let trvat déle? Nastavte podélný překryv 0,85 jako pro vegetaci.
 
 ### 4. Stálá výška, nebo sledování terénu?
 
@@ -66,7 +66,7 @@ Parametry, které student mění:
 
 - `follow = False`: True = sledování terénu (stálá výška nad zemí H0)
 
-**Úkol 3.** Při stálé výšce 80 m nad místem vzletu: jaký je rozsah GSD a překryvů? Kde je překryv nejmenší, nahoře u místa vzletu, nebo v nejnižších místech, a proč? Kolik území je výš než 120 m nad terénem? Přepni `follow = True`: co se zlepší a co k sledování terénu potřebuješ (model terénu, jeho přesnost, překážky)?
+**Úkol 3.** Při stálé výšce 80 m nad místem vzletu: jaký je rozsah GSD a překryvů? Kde je překryv nejmenší, nahoře u místa vzletu, nebo v nejnižších místech, a proč? Kolik území je výš než 120 m nad terénem? Přepněte `follow = True`: co se zlepší a co k sledování terénu potřebujete (model terénu, jeho přesnost, překážky)?
 
 ### 5. Skutečný vítr, rozmazání a postupná závěrka
 
@@ -80,11 +80,11 @@ kde $v_g$ je rychlost vůči zemi, $t_\mathrm{exp}$ expozice a $t_\mathrm{read}$
 
 Parametry, které student mění:
 
-- `hour = 6 + int(met.wind_speed_80m.values[6:21].argmax())`: hodina letu (místní čas); výchozí je největrnější hodina mezi 6 a 20 h
+- `hour = 6 + int(met.wind_speed_80m.values[6:21].argmax())`: hodina letu (místní čas); výchozí je hodina s nejsilnějším větrem mezi 6 a 20 h
 - `t_exp = z_viz("t_exp", 1 / 1000)`: expoziční čas (s)
 - `t_read = z_viz("t_read", 0.030)`: doba vyčtení čipu u postupné závěrky (s); 0 = globální závěrka
 
-**Úkol 4.** Jaký vítr hlásí předpověď ve 10, 80 a 120 m a proč se liší? Jak se liší rozmazání a zkosení na lince po větru a proti větru? Proč zkosení nezmenší kratší expozice? Kdy bys linky raději otočil podél větru, nebo napříč?
+**Úkol 4.** Jaký vítr hlásí předpověď ve 10, 80 a 120 m a proč se liší? Jak se liší rozmazání a zkosení na lince po větru a proti větru? Proč zkosení nezmenší kratší expozice? Kdy byste linky raději otočil podél větru, nebo napříč?
 
 ### 6. Baterie a návrat domů
 
@@ -96,7 +96,7 @@ Parametry, které student mění:
 - `temp_factor = 1.0`: využitelná kapacita (1,0 při 20 °C; v mrazu zhruba 0,7–0,8)
 - `reserve = 0.20`: rezerva při přistání
 
-**Úkol 5.** Stačí jedna baterie? Nastav `temp_factor = 0.75` a pak zvyš vítr (`headwind = 8`). Proč je „tam po větru, zpátky proti větru“ past? Zkus také vyšší `v_air`: proč při silném větru pomáhá letět rychleji, i když výkon roste?
+**Úkol 5.** Stačí jedna baterie? Nastavte `temp_factor = 0.75` a pak zvyšte vítr (`headwind = 8`). Proč je „tam po větru, zpátky proti větru“ past? Zkuste také vyšší `v_air`: proč při silném větru pomáhá letět rychleji, i když výkon roste?
 
 **Rozšíření (nepovinné).** Spolužáci mohou mít notebook pro jiné území (Roztoky, Brno-Bystrc, Hosín u Hluboké). Porovnejte převýšení, rozsah výšky nad zemí při stálé výšce 80 m nad místem vzletu a podíl území nad 120 m. Kde by stálá výška byla nejméně vhodná a kolik baterií by na území potřeboval každý z vás?
 

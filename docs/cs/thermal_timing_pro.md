@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Kdy letět s termokamerou](https://openskylab.spa
 
 ## O čem notebook je
 
-Pokročilá verze notebooku o načasování termálního snímkování. Model povrchu ze základní verze tu běží pro každou čtyřmetrovou buňku skutečného svahu údolí Vltavy u Roztok: se sklonem a orientací z DMR 5G, se stíny terénu, s rozlišením lesa a louky z DMP 1G a se skutečným přímým a rozptýleným zářením z Open-Meteo. Zjistíš, kdy samotný terén vytváří v termosnímku největší a nejmenší rozdíly a kdy se les a louka teplotně překříží.
+Pokročilá verze notebooku o načasování termálního snímkování. Model povrchu ze základní verze tu běží pro každou čtyřmetrovou buňku skutečného svahu údolí Vltavy u Roztok: se sklonem a orientací z DMR 5G, se stíny terénu, s rozlišením lesa a louky z DMP 1G a se skutečným přímým a rozptýleným zářením z Open-Meteo. Zjistíte, kdy samotný terén vytváří v termosnímku největší a nejmenší rozdíly a kdy se les a louka teplotně překříží.
 
 ## Cíl
 
@@ -59,11 +59,11 @@ Parametry, které student mění:
 
 Rozptyl teploty mezi buňkami stejného povrchu (rozdíl 95. a 5. percentilu) ukazuje, jak velké rozdíly v termosnímku vytváří samotný terén, ne rozdíly v povrchu. Porovnáme nejslunečnější a nejzataženější den a sledujeme i rozdíl lesa a louky.
 
-**Úkol 3.** Ve kterou denní dobu je rozptyl teploty louky nejmenší a jak dlouho po západu Slunce trvá, než rozdíly mezi svahy zmizí? Proč nezmizí hned? Změň v `MEADOW` tepelnou vodivost `k` na 0,6 (suchá půda) a sleduj, jak se to změní. Jak velký je rozptyl v zataženém dni a proč?
+**Úkol 3.** Ve kterou denní dobu je rozptyl teploty louky nejmenší a jak dlouho po západu Slunce trvá, než rozdíly mezi svahy zmizí? Proč nezmizí hned? Změňte v `MEADOW` tepelnou vodivost `k` na 0,6 (suchá půda) a sledujte, jak se to změní. Jak velký je rozptyl v zataženém dni a proč?
 
 **Úkol 4.** Kdy se les a louka ve slunečném dni teplotně překříží a jak se to liší od zataženého dne? Model nepočítá se stékáním studeného vzduchu do údolí. Jak by skutečný termosnímek údolí před svítáním vypadal jinak než model a proč by pak nejmenší rozptyl nemusel být právě před svítáním?
 
-**Rozšíření (nepovinné).** Nastav `LAT, LON` na svah nad Brněnskou přehradou (49.2467, 16.4798) nebo na údolí u Hosína u Hluboké nad Vltavou (49.0452, 14.4769) a porovnej stíny, rozdíly podle orientace svahů a čas nejmenšího rozptylu.
+**Rozšíření (nepovinné).** Nastavte `LAT, LON` na svah nad Brněnskou přehradou (49.2467, 16.4798) nebo na údolí u Hosína u Hluboké nad Vltavou (49.0452, 14.4769) a porovnejte stíny, rozdíly podle orientace svahů a čas nejmenšího rozptylu.
 
 ## Co je potřeba
 

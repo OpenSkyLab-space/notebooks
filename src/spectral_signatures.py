@@ -37,7 +37,7 @@ def meta(P):
         "title": {"cs": "Spektrální signatury ze Sentinelu-2: les, pole, voda a sníh (" + P["title_cs"] + ")", "en": "Spectral signatures from Sentinel-2: forest, fields, water and snow (" + P["title_en"] + ")"},
         "visual": {"cs": "Spektrální signatury", "en": "Spectral signatures"},
         "lead": {
-            "cs": "Laboratoř ukazuje, jak chlorofyl, voda v listech, sušina a LAI mění spektrální křivku vegetace a proč NDVI v hustém porostu přestává růst. Tady to ověříš na skutečných pixelech Sentinelu-2 " + P["near_cs"] + " a na časové řadě jednoho pole během sezóny " + str(P["year"]) + ".",
+            "cs": "Laboratoř ukazuje, jak chlorofyl, voda v listech, sušina a LAI mění spektrální křivku vegetace a proč NDVI v hustém porostu přestává růst. Tady to ověříte na skutečných pixelech Sentinelu-2 " + P["near_cs"] + " a na časové řadě jednoho pole během sezóny " + str(P["year"]) + ".",
             "en": "The lab shows how chlorophyll, leaf water, dry matter and LAI shape the spectral curve of vegetation and why NDVI stops growing in dense canopies. Here you check it on real Sentinel-2 pixels " + P["near_en"] + " and on a time series of one field over the " + str(P["year"]) + " season.",
         },
         "goal": {
@@ -117,7 +117,7 @@ ax.set(xlabel="wavelength (µm)", ylabel="reflectance", title="Median and interq
 ax.legend(); plt.show()
 ''')),
         ("task", t(
-            "Popiš křivku lesa: proč je v modré a červené nízko, v zelené malé maximum a mezi 0,70 a 0,78 µm prudký nárůst? Proč má pole (@FSTATE_CS@) v červené víc a v NIR méně než les? Který povrch má v kterých pásmech největší rozptyl (šíři pásu kolem křivky) a proč?",
+            "Popište křivku lesa: proč je v modré a červené nízko, v zelené malé maximum a mezi 0,70 a 0,78 µm prudký nárůst? Proč má pole (@FSTATE_CS@) v červené víc a v NIR méně než les? Který povrch má v kterých pásmech největší rozptyl (šíři pásu kolem křivky) a proč?",
             "Describe the forest curve: why is it low in blue and red, with a small peak in green and a steep rise between 0.70 and 0.78 µm? Why does the field (@FSTATE_EN@) have more red and less NIR than the forest? Which surface has the largest spread (width of the band around the curve) in which bands, and why?")),
         ("md", t(
             "## 3. Poloha červené hrany\n\nČervená hrana je strmý nárůst odrazivosti mezi červenou a NIR. Její polohu (REP) odhadneme lineární interpolací z pásem B4, B5, B6 a B7 (Guyot a Baret 1988). Víc chlorofylu posouvá hranu k delším vlnovým délkám.",
@@ -142,13 +142,13 @@ for code, name in classes.items():
     print(f"{name:9s}: REP median {np.nanmedian(REP[m]):.1f} nm")
 ''')),
         ("task", t(
-            "Který vegetační povrch má červenou hranu nejdál a proč? Má smysl počítat REP u vody nebo zástavby? Podívej se, jaké hodnoty vyjdou, a vysvětli, proč index bez vegetace nedává fyzikální smysl, i když vrátí číslo.",
+            "Který vegetační povrch má červenou hranu nejdál a proč? Má smysl počítat REP u vody nebo zástavby? Podívejte se, jaké hodnoty vyjdou, a vysvětlete, proč index bez vegetace nedává fyzikální smysl, i když vrátí číslo.",
             "Which vegetated surface has the red edge furthest and why? Does it make sense to compute REP for water or built-up areas? Look at the values and explain why the index has no physical meaning without vegetation even though it returns a number.")),
         ("md", t(
             "## 4. Nasycení NDVI během sezóny\n\nVezmeme jeden pixel pole @FIELD_CS@ a všechny bezoblačné snímky z roku @YEAR@. Porovnáme tři normalizované rozdíly odrazivostí:\n\n$$\n\\mathrm{NDVI} = \\frac{\\mathrm{NIR} - R}{\\mathrm{NIR} + R}, \\quad\n\\mathrm{NDRE} = \\frac{\\mathrm{NIR} - \\mathrm{RE1}}{\\mathrm{NIR} + \\mathrm{RE1}}, \\quad\n\\mathrm{NDMI} = \\frac{\\mathrm{NIR} - \\mathrm{SWIR1}}{\\mathrm{NIR} + \\mathrm{SWIR1}}.\n$$",
             "## 4. NDVI saturation during the season\n\nWe take one field pixel @FIELD_EN@ and all cloud-free images from @YEAR@. We compare three normalised reflectance differences:\n\n$$\n\\mathrm{NDVI} = \\frac{\\mathrm{NIR} - R}{\\mathrm{NIR} + R}, \\quad\n\\mathrm{NDRE} = \\frac{\\mathrm{NIR} - \\mathrm{RE1}}{\\mathrm{NIR} + \\mathrm{RE1}}, \\quad\n\\mathrm{NDMI} = \\frac{\\mathrm{NIR} - \\mathrm{SWIR1}}{\\mathrm{NIR} + \\mathrm{SWIR1}}.\n$$")),
         ("code", t('''
-lon, lat = @FLON@, @FLAT@          # ◀ parametr: bod (pole @FIELD_CS@); zkus i les, např. @FOREST@
+lon, lat = @FLON@, @FLAT@          # ◀ parametr: bod (pole @FIELD_CS@); zkuste i les, např. @FOREST@
 search = requests.post("https://earth-search.aws.element84.com/v1/search", json={
     "collections": ["sentinel-2-l2a"], "intersects": {"type": "Point", "coordinates": [lon, lat]},
     "datetime": "@YEAR@-03-01T00:00:00Z/@YEAR@-10-31T23:59:59Z", "limit": 100,
@@ -222,10 +222,10 @@ for d, r in ts.iterrows(): ax.annotate(d[5:], (r.NDRE, r.NDVI), fontsize=7)
 ax.set(xlabel="NDRE", ylabel="NDVI", title="Same date, two indices"); plt.show()
 ''')),
         ("task", t(
-            "Kdy pole dosáhlo maxima a kdy byla sklizeň? V jakém rozsahu NDVI se graf NDVI–NDRE ohýbá, tj. NDVI už skoro neroste, ale NDRE ano? Vysvětli nasycení: proč červená při vysokém LAI už nemůže klesnout níž, ale červená hrana se ještě posouvá?",
+            "Kdy pole dosáhlo maxima a kdy byla sklizeň? V jakém rozsahu NDVI se graf NDVI–NDRE ohýbá, tj. NDVI už skoro neroste, ale NDRE ano? Vysvětlete nasycení: proč červená při vysokém LAI už nemůže klesnout níž, ale červená hrana se ještě posouvá?",
             "When did the field reach its peak and when was it harvested? In what NDVI range does the NDVI–NDRE plot bend, i.e. NDVI hardly grows but NDRE still does? Explain the saturation: why can red not drop any lower at high LAI while the red edge still moves?")),
         ("task", t(
-            "Jak se během sezóny chová NDMI a proč klesá dřív nebo rychleji než NDVI, když porost dozrává? Změň bod na les (`@FOREST@`) a porovnej: proč je u lesa řada mnohem plošší?",
+            "Jak se během sezóny chová NDMI a proč klesá dřív nebo rychleji než NDVI, když porost dozrává? Změňte bod na les (`@FOREST@`) a porovnejte: proč je u lesa řada mnohem plošší?",
             "How does NDMI behave during the season and why does it drop earlier or faster than NDVI as the crop ripens? Change the point to forest (`@FOREST@`) and compare: why is the forest series much flatter?")),
         ("md", t(
             "## 5. Voda a sníh\n\nNDWI (zelená a NIR, McFeeters 1996) zvýrazní vodu, NDSI (zelená a SWIR 1,6 µm) sníh. Sníh je ve viditelném jasný, ale v SWIR pohlcuje; oblaka odrážejí v obou.",
@@ -256,7 +256,7 @@ plt.show()
 print(f"agreement with the SCL snow mask: {np.mean((ndsi > thr) == (snow_scl == 11)):.1%} of pixels")
 ''')),
         ("task", t(
-            "Proč NDSI odliší sníh od oblaků, i když jsou ve viditelném oba bílé? Změň práh na 0,2 a 0,6: kde se maska mění nejvíc (zasněžený les, stíny, otevřené plochy)? Proč je voda (@WATER_CS@) v NDWI kladná a vegetace záporná?",
+            "Proč NDSI odliší sníh od oblaků, i když jsou ve viditelném oba bílé? Změňte práh na 0,2 a 0,6: kde se maska mění nejvíc (zasněžený les, stíny, otevřené plochy)? Proč je voda (@WATER_CS@) v NDWI kladná a vegetace záporná?",
             "Why does NDSI separate snow from clouds although both are white in the visible? Change the threshold to 0.2 and 0.6: where does the mask change most (snowy forest, shadows, open ground)? Why is the water (@WATER_EN@) positive in NDWI and vegetation negative?")),
         ("md", t(
             "## 6. Stejný index, jiné číslo\n\nNDVI lze ze Sentinelu-2 spočítat s širokým pásmem B8 (střed kolem 833 nm, šířka přes 100 nm, pixel 10 m) nebo s úzkým B8A (865 nm, šířka asi 21 nm, pixel 20 m). Dron s multispektrální kamerou nebo Landsat mají zase jiná pásma. Porovnáme obě varianty na stejných pixelech.",
@@ -281,10 +281,10 @@ ax.hexbin(ndvi_b8[m], ndvi_b8a[m], gridsize=60, bins="log", cmap="viridis"); ax.
 ax.set(xlabel="NDVI with B8 (10 m)", ylabel="NDVI with B8A (20 m)"); plt.show()
 ''')),
         ("task", t(
-            "O kolik se obě NDVI liší a kterým směrem? Navrhni dvě příčiny (poloha a šířka pásma, rozlišení 10 vs. 20 m). Co z toho plyne, když chceš porovnat NDVI z dronu s NDVI ze Sentinelu-2 nebo staré a nové mapy NDVI?",
+            "O kolik se obě NDVI liší a kterým směrem? Navrhněte dvě příčiny (poloha a šířka pásma, rozlišení 10 vs. 20 m). Co z toho plyne, když chcete porovnat NDVI z dronu s NDVI ze Sentinelu-2 nebo staré a nové mapy NDVI?",
             "How much do the two NDVIs differ and in which direction? Suggest two causes (band position and width, 10 vs 20 m resolution). What follows when you want to compare drone NDVI with Sentinel-2 NDVI, or old and new NDVI maps?")),
         ("task", t(
-        "+ Porovnej výsledky se spolužákem, který spustil notebook pro jiné místo: liší se červená hrana lesa, nasycení NDVI na poli nebo rozdíl NDVI(B8A) − NDVI(B8)? Čím to může být (plodina, druh lesa, datum snímku)?",
+        "+ Porovnejte výsledky se spolužákem, který spustil notebook pro jiné místo: liší se červená hrana lesa, nasycení NDVI na poli nebo rozdíl NDVI(B8A) − NDVI(B8)? Čím to může být (plodina, druh lesa, datum snímku)?",
         "+ Compare your results with a classmate who ran the notebook for another place: do the forest red edge, the NDVI saturation on the field or the NDVI(B8A) − NDVI(B8) difference differ? What could cause it (crop, forest type, image date)?")),
     ]
     tokens = {"@ITEM@": P["item"], "@LON@": str(P["lon"]), "@LAT@": str(P["lat"]), "@DATE_CS@": P["date_cs"], "@DATE_EN@": P["date_en"],

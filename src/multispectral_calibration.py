@@ -33,7 +33,7 @@ def meta(P):
         "title": {"cs": "Kalibrace multispektrální kamery: od DN k odrazivosti na skutečných snímcích", "en": "Calibrating a multispectral camera: from DN to reflectance on real images"},
         "visual": {"cs": "Kalibrace multispektrální kamery", "en": "Calibrating a multispectral camera"},
         "lead": {
-            "cs": "Laboratoř ukazuje, co s odrazivostí udělá mrak, náklon dronu, vinětace a malý panel. Tady projdeš celý řetězec na skutečných snímcích kamery " + P["cam"] + ": snímek kalibračního panelu před letem a snímek z letu " + P["scene_cs"] + ". Všechny potřebné údaje (černá úroveň, vinětace, kalibrační koeficienty, odrazivost panelu, údaje senzoru osvětlení DLS 2) jsou uložené přímo v souborech TIFF.",
+            "cs": "Laboratoř ukazuje, co s odrazivostí udělá mrak, náklon dronu, vinětace a malý panel. Tady projdete celý řetězec na skutečných snímcích kamery " + P["cam"] + ": snímek kalibračního panelu před letem a snímek z letu " + P["scene_cs"] + ". Všechny potřebné údaje (černá úroveň, vinětace, kalibrační koeficienty, odrazivost panelu, údaje senzoru osvětlení DLS 2) jsou uložené přímo v souborech TIFF.",
             "en": "The lab shows what a cloud, drone tilt, vignetting and a small panel do to reflectance. Here you go through the whole chain on real images from a " + P["cam"] + " camera: an image of the calibration panel before the flight and an image from the flight " + P["scene_en"] + ". Everything you need (black level, vignetting, calibration coefficients, panel reflectance, readings of the DLS 2 light sensor) is stored directly in the TIFF files.",
         },
         "goal": {
@@ -268,7 +268,7 @@ print(f"{m['band']}: black level {m['black']:.0f} DN, exposure {m['exposure'] * 
 print(f"vignetting: centre ×{V.min():.2f}, corner ×{V[0, 0]:.2f};  saturated pixels {sat:.2f} %")
 ''')),
         ("task", t(
-            "Projdi pásma 1 až 5. O kolik procent zesiluje korekce vinětace signál v rohu snímku a ve kterém pásmu nejvíc? Kolik procent pixelů je saturovaných a kde ve snímku jsou? Proč saturovaný pixel nejde opravit žádnou kalibrací a co s tím při letu uděláš?",
+            "Projděte pásma 1 až 5. O kolik procent zesiluje korekce vinětace signál v rohu snímku a ve kterém pásmu nejvíc? Kolik procent pixelů je saturovaných a kde ve snímku jsou? Proč saturovaný pixel nejde opravit žádnou kalibrací a co s tím při letu uděláte?",
             "Go through bands 1 to 5. By what percentage does the vignetting correction boost the signal in the corner of the image, and in which band most? What percentage of pixels is saturated and where in the image are they? Why can no calibration fix a saturated pixel, and what do you do about it during the flight?")),
         ("md", t(
             "## 3. Kalibrační panel\n\nV metadatech snímku panelu je oblast uprostřed panelu, kterou na snímku našel software kamery (ReflectArea, čtyři rohy v pixelech), a jeho odrazivost v daném pásmu (Albedo) z kalibračního listu. Z průměrné radiance panelu $L_p$ plyne koeficient a odrazivost každého pixelu:\n\n$$\nk = \\frac{\\rho_\\mathrm{panel}}{L_p}, \\qquad \\rho = k\\, L.\n$$",
@@ -323,7 +323,7 @@ ax[1].set_xlim(xy[:, 0].min() - 60, xy[:, 0].max() + 60); ax[1].set_ylim(xy[:, 1
 plt.show()
 ''')),
         ("task", t(
-            "Nastav GROW_PX na 30, 60 a 90 (podívej se na detail, kam oblast sahá): jak se změní průměrná radiance panelu a koeficient k? O kolik procent by se tím posunula odrazivost celé mapy? Pak nastav SHRINK = 0,2: co se stane s variabilitou a proč? Proč se do průměru berou jen pixely ze středu panelu a proč musí být panel na snímku dost velký (kolik pixelů tu má)?",
+            "Nastavte GROW_PX na 30, 60 a 90 (podívejte se na detail, kam oblast sahá): jak se změní průměrná radiance panelu a koeficient k? O kolik procent by se tím posunula odrazivost celé mapy? Pak nastavte SHRINK = 0,2: co se stane s variabilitou a proč? Proč se do průměru berou jen pixely ze středu panelu a proč musí být panel na snímku dost velký (kolik pixelů tu má)?",
             "Set GROW_PX to 30, 60 and 90 (look at the detail to see how far the area reaches): how do the mean panel radiance and the coefficient k change? By what percentage would that shift the reflectance of the whole map? Then set SHRINK = 0.2: what happens to the variability and why? Why are only pixels from the centre of the panel averaged, and why must the panel be large enough in the image (how many pixels does it have here)?")),
         ("md", t(
             "## 4. Senzor osvětlení DLS a jeho náklon\n\n"
@@ -429,7 +429,7 @@ for reg, (r, c) in REGIONS.items():
 ax.set_title("flight image (co-registered bands), regions for comparison"); ax.axis("off"); plt.show()
 ''')),
         ("task", t(
-            "Jakou odrazivost panelu dá metoda „jen DLS“ a o kolik procent se liší od kalibračního listu? Která metoda je tu nejspolehlivější a proč? O kolik se liší „jen panel“ a „panel + DLS“ a čím to je (vrať se ke kroku 4)? Odpovídají křivky @REGS_CS@ tomu, co znáš ze spektrálních signatur?",
+            "Jakou odrazivost panelu dá metoda „jen DLS“ a o kolik procent se liší od kalibračního listu? Která metoda je tu nejspolehlivější a proč? O kolik se liší „jen panel“ a „panel + DLS“ a čím to je (vraťte se ke kroku 4)? Odpovídají křivky @REGS_CS@ tomu, co znáte ze spektrálních signatur?",
             "What panel reflectance does the “DLS only” method give, and by what percentage does it differ from the calibration sheet? Which method is the most reliable here and why? How much do “panel only” and “panel + DLS” differ, and why (go back to step 4)? Do the curves of the @REGS_EN@ match what you know from spectral signatures?")),
         ("md", t(
             "## 6. NDVI a co s ním dělá kalibrace\n\n$$\n\\mathrm{NDVI} = \\frac{\\rho_\\mathrm{NIR} - \\rho_R}{\\rho_\\mathrm{NIR} + \\rho_R}.\n$$\n\nPorovnáme NDVI z radiance (bez kalibrace), z kalibrace „panel + DLS“ a z kalibrace bez korekce vinětace.",
@@ -468,7 +468,7 @@ print(pd.DataFrame({name: {**{reg: np.median(v[r, c]) for reg, (r, c) in REGIONS
                     for name, v in variants.items()}).round(3))
 ''')),
         ("task", t(
-            "Proč se NDVI z radiance tolik liší od NDVI z odrazivosti, i když jde o stejný snímek? Proč vynechání korekce vinětace NDVI skoro nezmění, ale odrazivost v rozích ano (srovnej s krokem 2)? Jak by se změnil podíl vegetace, kdyby někdo prahoval NDVI z radiance?",
+            "Proč se NDVI z radiance tolik liší od NDVI z odrazivosti, i když jde o stejný snímek? Proč vynechání korekce vinětace NDVI skoro nezmění, ale odrazivost v rozích ano (srovnejte s krokem 2)? Jak by se změnil podíl vegetace, kdyby někdo prahoval NDVI z radiance?",
             "Why does NDVI from radiance differ so much from NDVI from reflectance even though it is the same image? Why does skipping the vignetting correction hardly change NDVI while it does change reflectance in the corners (compare with step 2)? How would the vegetation share change if someone thresholded NDVI from radiance?")),
         ("task", t(
             "+ Spolužáci mohou mít notebook pro jinou kameru (RedEdge-MX, Altum, Altum-PT). Porovnejte koeficient k z panelu, změnu ozáření mezi panelem a letem a rozdíl metod „jen DLS“ a „panel + DLS“. Liší se víc kamery, nebo podmínky osvětlení při letu?",

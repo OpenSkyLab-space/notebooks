@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Od DN k odrazivosti](https://openskylab.space/edu
 
 ## O čem notebook je
 
-Laboratoř prochází řetězec od digitálního čísla přes zář k odrazivosti nad atmosférou (TOA) a na povrchu (BOA) a ukazuje, co opraví metoda tmavého objektu (DOS) a empirická přímka. Tady celý řetězec spočítáš na dvou skutečných snímcích Landsatu 8 nad Brnem a výsledek porovnáš s odrazivostí Sentinelu-2 L2A z téhož týdne.
+Laboratoř prochází řetězec od digitálního čísla přes zář k odrazivosti nad atmosférou (TOA) a na povrchu (BOA) a ukazuje, co opraví metoda tmavého objektu (DOS) a empirická přímka. Tady celý řetězec spočítáte na dvou skutečných snímcích Landsatu 8 nad Brnem a výsledek porovnáte s odrazivostí Sentinelu-2 L2A z téhož týdne.
 
 ## Cíl
 
@@ -26,19 +26,19 @@ Nainstaluje knihovny, které Colab nemá předem (`rasterio`), a stáhne data.
 
 Zář: L = M_L · DN + A_L. Odrazivost TOA: ρ = (M_ρ · DN + A_ρ) / sin(výška Slunce). Koeficienty jsou v souboru MTL; v M_ρ je už započtena vzdálenost Země–Slunce i sluneční ozáření pásma.
 
-**Úkol 1.** O kolik se mediány DN mezi létem a zimou liší a o kolik mediány odrazivosti TOA? Kolik z rozdílu DN vysvětlí jen výška Slunce (porovnej poměr sinů výšek)? Proč se ani odrazivost TOA mezi daty úplně neshoduje (stav porostu, případný sníh, atmosféra)?
+**Úkol 1.** O kolik se mediány DN mezi létem a zimou liší a o kolik mediány odrazivosti TOA? Kolik z rozdílu DN vysvětlí jen výška Slunce (porovnejte poměr sinů výšek)? Proč se ani odrazivost TOA mezi daty úplně neshoduje (stav porostu, případný sníh, atmosféra)?
 
 ### 3. Odrazivost na povrchu ze Sentinelu-2 jako reference
 
-Sentinel-2 L2A z 8. 8. 2020 (týž den) má odrazivost BOA z modelu Sen2Cor. Převzorkujeme ho na mřížku Landsatu (průměr do pixelu 30 m) a přiřadíme si pásma s podobnou vlnovou délkou. Dokonalou shodu nečekej: jde o jiný senzor s trochu jinými pásmy, snímek pořízený asi o 20 minut později a z jiného úhlu pohledu.
+Sentinel-2 L2A z 8. 8. 2020 (týž den) má odrazivost BOA z modelu Sen2Cor. Převzorkujeme ho na mřížku Landsatu (průměr do pixelu 30 m) a přiřadíme si pásma s podobnou vlnovou délkou. Dokonalou shodu nečekejte: jde o jiný senzor s trochu jinými pásmy, snímek pořízený asi o 20 minut později a z jiného úhlu pohledu.
 
-**Úkol 2.** Porovnej oba obrázky se stejným roztažením barev. Proč působí snímek s odrazivostí TOA světleji, modřeji a méně kontrastně? Které povrchy se mezi TOA a BOA mění nejvíc, tmavé, nebo světlé? Vysvětli to aditivním příspěvkem atmosféry.
+**Úkol 2.** Porovnejte oba obrázky se stejným roztažením barev. Proč působí snímek s odrazivostí TOA světleji, modřeji a méně kontrastně? Které povrchy se mezi TOA a BOA mění nejvíc, tmavé, nebo světlé? Vysvětlete to aditivním příspěvkem atmosféry.
 
 ### 4. Modrá voda nad atmosférou
 
 Brněnská přehrada a Svratka jsou v NIR skoro černé. Porovnáme jejich odrazivost TOA a BOA ve všech pásmech: rozdíl je hlavně světlo rozptýlené atmosférou (zář dráhy).
 
-**Úkol 3.** Jak se rozdíl TOA − BOA nad vodou mění s vlnovou délkou? Porovnej poměr mezi pásmy B1 a B4 s Rayleighovým zákonem (rozptyl ∝ λ⁻⁴). Proč je voda nad atmosférou modrá, i když je na povrchu tmavá ve všech pásmech?
+**Úkol 3.** Jak se rozdíl TOA − BOA nad vodou mění s vlnovou délkou? Porovnejte poměr mezi pásmy B1 a B4 s Rayleighovým zákonem (rozptyl ∝ λ⁻⁴). Proč je voda nad atmosférou modrá, i když je na povrchu tmavá ve všech pásmech?
 
 ### 5. Metoda tmavého objektu (DOS)
 
@@ -49,7 +49,7 @@ Parametry, které student mění:
 - `pct = 0.1`: percentil, který považujeme za tmavý objekt (%)
 - `rho_dark = 0.01`: předpokládaná skutečná odrazivost tmavého objektu
 
-**Úkol 4.** Ve kterých pásmech DOS chybu proti BOA zmenší a ve kterých ji naopak zvětší? Proč je bias DOS ve všech pásmech záporný (co DOS dělá s násobnou složkou, propustností atmosféry)? Nastav `pct = 2` a pak `rho_dark = 0`: co se stane? Kdy DOS selže úplně (zimní scéna se sněhem bez tmavých objektů, opar jen nad částí scény)?
+**Úkol 4.** Ve kterých pásmech DOS chybu proti BOA zmenší a ve kterých ji naopak zvětší? Proč je bias DOS ve všech pásmech záporný (co DOS dělá s násobnou složkou, propustností atmosféry)? Nastavte `pct = 2` a pak `rho_dark = 0`: co se stane? Kdy DOS selže úplně (zimní scéna se sněhem bez tmavých objektů, opar jen nad částí scény)?
 
 ### 6. Empirická přímka
 
@@ -82,7 +82,7 @@ kde $T$ je propustnost atmosféry a $\rho_{\mathrm{dráhy}}$ příspěvek rozpty
 v atmosféře vyjádřený jako odrazivost. Tento fyzikální výklad je přibližný:
 zde srovnáváme dva různé senzory a referenční BOA je sama výsledkem zpracování.
 
-### 6.1 Vyber referenční pixely a oprav snímek
+### 6.1 Vyberte referenční pixely a opravte snímek
 
 V každém pásmu vybereme podle Sentinelu-2 `n_reference` nejtmavších a stejný
 počet nejsvětlejších platných pixelů. Při `n_reference = 300` tedy přímku
@@ -94,9 +94,9 @@ ve stejném pořadí. `np.argsort` vrátí jejich indexy od nejtmavších po
 nejsvětlejší. `np.polyfit(..., deg=1)` z vybraných dvojic vypočítá sklon
 a posun přímky. Tu pak použijeme na celé pásmo Landsatu.
 
-**Po změně `n_reference` spusť znovu všechny tři buňky této části (6.1–6.3).**
+**Po změně `n_reference` spusťte znovu všechny tři buňky této části (6.1–6.3).**
 
-### 6.2 Porovnej chyby všech tří postupů
+### 6.2 Porovnejte chyby všech tří postupů
 
 Tabulka ukáže sklon a posun v každém pásmu a RMSE původní odrazivosti TOA,
 korekce DOS a empirické přímky proti referenci Sentinel-2 BOA:
@@ -110,7 +110,7 @@ $N$ je počet všech platných pixelů a $i$ označuje jeden z nich. Menší RMS
 znamená lepší shodu s referencí. Všechny metody hodnotíme na stejných pixelech,
 včetně těch použitých k proložení přímky; nejde tedy o nezávislé ověření přesnosti.
 
-### 6.3 Zobraz shodu se Sentinelem-2
+### 6.3 Zobrazte shodu se Sentinelem-2
 
 Na vodorovné ose je referenční BOA, na svislé ose odrazivost daného postupu.
 Černá přímka 1 : 1 označuje úplnou shodu. Barvy rozlišují modré pásmo B2,
@@ -124,9 +124,9 @@ Parametry, které student mění:
 
 - `n_reference = 300`: pixelů v každé skupině
 
-**Úkol 5.** Proč má empirická přímka v modrých pásmech záporný posun a sklon jiný než 1? Co fyzikálně vyjadřují? Která metoda má nejmenší RMSE v jednotlivých pásmech a proč DOS nemůže opravit sklon? Nastav `n_reference = 20` a znovu spusť buňky 6.1–6.3: jak se změní sklon, posun a RMSE? Proč v terénu stačí k určení přímky dva kalibrační panely s různou známou odrazivostí, ale musí ležet ve stejném snímku a za stejného osvětlení?
+**Úkol 5.** Proč má empirická přímka v modrých pásmech záporný posun a sklon jiný než 1? Co fyzikálně vyjadřují? Která metoda má nejmenší RMSE v jednotlivých pásmech a proč DOS nemůže opravit sklon? Nastavte `n_reference = 20` a znovu spusťte buňky 6.1–6.3: jak se změní sklon, posun a RMSE? Proč v terénu stačí k určení přímky dva kalibrační panely s různou známou odrazivostí, ale musí ležet ve stejném snímku a za stejného osvětlení?
 
-**Rozšíření (nepovinné).** Porovnej výsledky se spolužákem, který spustil notebook pro jiné místo: vyšel podobný rozdíl TOA − BOA nad vodou a podobný sklon empirické přímky? Čím se mohou lišit (jiný den, jiný opar, jiná výška Slunce)?
+**Rozšíření (nepovinné).** Porovnejte výsledky se spolužákem, který spustil notebook pro jiné místo: vyšel podobný rozdíl TOA − BOA nad vodou a podobný sklon empirické přímky? Čím se mohou lišit (jiný den, jiný opar, jiná výška Slunce)?
 
 ## Co je potřeba
 

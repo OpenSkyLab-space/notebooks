@@ -8,7 +8,7 @@ META = {
               "en": "When to fly a thermal camera, advanced: slopes, shadows and forest on real terrain"},
     "visual": {"cs": "Kdy letět s termokamerou", "en": "When to fly a thermal camera"},
     "lead": {
-        "cs": "Pokročilá verze notebooku o načasování termálního snímkování. Model povrchu ze základní verze tu běží pro každou čtyřmetrovou buňku skutečného svahu údolí Vltavy u Roztok: se sklonem a orientací z DMR 5G, se stíny terénu, s rozlišením lesa a louky z DMP 1G a se skutečným přímým a rozptýleným zářením z Open-Meteo. Zjistíš, kdy samotný terén vytváří v termosnímku největší a nejmenší rozdíly a kdy se les a louka teplotně překříží.",
+        "cs": "Pokročilá verze notebooku o načasování termálního snímkování. Model povrchu ze základní verze tu běží pro každou čtyřmetrovou buňku skutečného svahu údolí Vltavy u Roztok: se sklonem a orientací z DMR 5G, se stíny terénu, s rozlišením lesa a louky z DMP 1G a se skutečným přímým a rozptýleným zářením z Open-Meteo. Zjistíte, kdy samotný terén vytváří v termosnímku největší a nejmenší rozdíly a kdy se les a louka teplotně překříží.",
         "en": "The advanced version of the thermal timing notebook. The surface model from the basic version runs here for every four-metre cell of the real slope of the Vltava valley at Roztoky: with slope and aspect from DMR 5G, terrain shadows, forest and meadow from DMP 1G and the real direct and diffuse radiation from Open-Meteo. You find out when the terrain alone creates the largest and smallest differences in a thermal image and when forest and meadow cross over in temperature.",
     },
     "goal": {
@@ -384,12 +384,12 @@ d = sun_day["forest − meadow (°C)"].values
 print("forest and meadow cross over on the sunny day at about:", [sun_day.index[i] for i in range(len(d) - 1) if np.sign(d[i]) != np.sign(d[i + 1])])
 ''')),
         ("task", t(
-            "Ve kterou denní dobu je rozptyl teploty louky nejmenší a jak dlouho po západu Slunce trvá, než rozdíly mezi svahy zmizí? Proč nezmizí hned? Změň v `MEADOW` tepelnou vodivost `k` na 0,6 (suchá půda) a sleduj, jak se to změní. Jak velký je rozptyl v zataženém dni a proč?",
+            "Ve kterou denní dobu je rozptyl teploty louky nejmenší a jak dlouho po západu Slunce trvá, než rozdíly mezi svahy zmizí? Proč nezmizí hned? Změňte v `MEADOW` tepelnou vodivost `k` na 0,6 (suchá půda) a sledujte, jak se to změní. Jak velký je rozptyl v zataženém dni a proč?",
             "At what time of day is the meadow temperature spread smallest, and how long after sunset does it take for the differences between slopes to disappear? Why do they not disappear immediately? Change the thermal conductivity `k` in `MEADOW` to 0.6 (dry soil) and watch how this changes. How large is the spread on the overcast day, and why?")),
         ("task", t(
             "Kdy se les a louka ve slunečném dni teplotně překříží a jak se to liší od zataženého dne? Model nepočítá se stékáním studeného vzduchu do údolí. Jak by skutečný termosnímek údolí před svítáním vypadal jinak než model a proč by pak nejmenší rozptyl nemusel být právě před svítáním?",
             "When do forest and meadow cross over in temperature on the sunny day, and how does this differ from the overcast day? The model ignores cold air draining into the valley. How would a real pre-dawn thermal image of the valley look different from the model, and why might the smallest spread then not be just before dawn?")),
         ("task", t(
-            "+ Nastav `LAT, LON` na svah nad Brněnskou přehradou (49.2467, 16.4798) nebo na údolí u Hosína u Hluboké nad Vltavou (49.0452, 14.4769) a porovnej stíny, rozdíly podle orientace svahů a čas nejmenšího rozptylu.",
+            "+ Nastavte `LAT, LON` na svah nad Brněnskou přehradou (49.2467, 16.4798) nebo na údolí u Hosína u Hluboké nad Vltavou (49.0452, 14.4769) a porovnejte stíny, rozdíly podle orientace svahů a čas nejmenšího rozptylu.",
             "+ Set `LAT, LON` to the slope above the Brno reservoir (49.2467, 16.4798) or to the valley near Hosín by Hluboká nad Vltavou (49.0452, 14.4769) and compare shadows, differences by slope aspect and the time of the smallest spread.")),
     ]

@@ -6,7 +6,7 @@ META = {
     "title": {"cs": "GNSS pod oblohou: skutečné družice, DOP, terén a výška v Bpv", "en": "GNSS under the sky: real satellites, DOP, terrain and Bpv heights"},
     "visual": {"cs": "GNSS pod oblohou", "en": "GNSS under the sky"},
     "lead": {
-        "cs": "Laboratoř ukazuje, jak počet a rozložení družic určují DOP, co udělají překážky a elevační maska a proč je výška z GNSS méně přesná než poloha. Tady spočítáš polohy skutečných družic GPS, Galileo, GLONASS a BeiDou z vysílaných efemerid, skutečný horizont v údolí Vltavy z modelu terénu ČÚZK a převod elipsoidické výšky na výšku v Bpv z bodů bodového pole.",
+        "cs": "Laboratoř ukazuje, jak počet a rozložení družic určují DOP, co udělají překážky a elevační maska a proč je výška z GNSS méně přesná než poloha. Tady spočítáte polohy skutečných družic GPS, Galileo, GLONASS a BeiDou z vysílaných efemerid, skutečný horizont v údolí Vltavy z modelu terénu ČÚZK a převod elipsoidické výšky na výšku v Bpv z bodů bodového pole.",
         "en": "The lab shows how the number and layout of satellites set the DOP, what obstacles and the elevation mask do and why GNSS height is less accurate than position. Here you compute the positions of real GPS, Galileo, GLONASS and BeiDou satellites from broadcast ephemerides, the real horizon in the Vltava valley from the ČÚZK terrain model, and the conversion from ellipsoidal height to Bpv height from survey control points.",
     },
     "goal": {
@@ -57,7 +57,7 @@ import matplotlib.pyplot as plt
 import rasterio
 from pyproj import Transformer
 ''') + t(CUZK_HELPER["cs"], CUZK_HELPER["en"]) + t('''
-DAY = (datetime.now(timezone.utc) - timedelta(days=1)).date()   # ◀ parametr: den (UTC), výchozí je včerejšek; zkus třeba date(2026, 9, 1)
+DAY = (datetime.now(timezone.utc) - timedelta(days=1)).date()   # ◀ parametr: den (UTC), výchozí je včerejšek; zkuste třeba date(2026, 9, 1)
 doy = DAY.timetuple().tm_yday
 NAV_FILE = f"BRDC00IGS_R_{DAY.year}{doy:03d}0000_01D_MN.rnx.gz"
 if not os.path.exists(NAV_FILE):
@@ -72,7 +72,7 @@ if not os.path.exists(NAV_FILE):
             print("BKG:", type(e).__name__, "– zkusím znovu")
         time.sleep(5 * (attempt + 1))
     else:
-        raise RuntimeError(f"Soubor {NAV_FILE} nejde stáhnout. Denní soubor vzniká až po konci dne (UTC); zkus o den starší DAY.")
+        raise RuntimeError(f"Soubor {NAV_FILE} nejde stáhnout. Denní soubor vzniká až po konci dne (UTC); zkuste o den starší DAY.")
 
 SYSTEMS = {"G": "GPS", "E": "Galileo", "R": "GLONASS", "C": "BeiDou"}
 def num(s):
@@ -302,7 +302,7 @@ chk.groupby("system").agg(satellites=("satellite", "size"), **{"distance from Ea
                           "position difference (m), max": ("m", "max")}).round(1)
 ''')),
         ("task", t(
-            "Jak daleko od středu Země obíhají družice jednotlivých systémů? Proč má BeiDou v tabulce i družice daleko výš (geostacionární a na šikmých geosynchronních drahách)? O kolik metrů se liší poloha téže družice ze dvou sousedních efemerid? Nastav `RANK = 3` a pak 6 a sleduj stáří porovnávané efemeridy i rozdíl polohy. Proč je u GPS při stejném `RANK` porovnávaná efemerida mnohem starší než u Galilea? Jak roste rozdíl se stářím a proč roste u GLONASS rychleji než u GPS (vysílaný stav a integrace, nebo dráhové prvky s opravami)? Proč se efemeridy musí vysílat stále znovu?",
+            "Jak daleko od středu Země obíhají družice jednotlivých systémů? Proč má BeiDou v tabulce i družice daleko výš (geostacionární a na šikmých geosynchronních drahách)? O kolik metrů se liší poloha téže družice ze dvou sousedních efemerid? Nastavte `RANK = 3` a pak 6 a sledujte stáří porovnávané efemeridy i rozdíl polohy. Proč je u GPS při stejném `RANK` porovnávaná efemerida mnohem starší než u Galilea? Jak roste rozdíl se stářím a proč roste u GLONASS rychleji než u GPS (vysílaný stav a integrace, nebo dráhové prvky s opravami)? Proč se efemeridy musí vysílat stále znovu?",
             "How far from Earth's centre do the satellites of each system orbit? Why does BeiDou also have satellites much higher (geostationary and on inclined geosynchronous orbits)? By how many metres does the position of the same satellite differ between two neighbouring ephemerides? Set `RANK = 3` and then 6 and watch the age of the compared ephemeris and the position difference. Why is the compared ephemeris much older for GPS than for Galileo at the same `RANK`? How does the difference grow with age, and why does it grow faster for GLONASS than for GPS (a broadcast state and integration, or orbital elements with corrections)? Why must ephemerides be broadcast again and again?")),
         ("code", t('''
 A, F = 6378137.0, 1 / 298.257223563
@@ -434,7 +434,7 @@ ax[0].set_ylabel("DOP"); ax[1].set_ylabel("number of satellites"); plt.show()
 print(open_sky.describe().loc[["min", "50%", "max"]].round(2))
 ''')),
         ("task", t(
-            "Proč je VDOP po celý den větší než HDOP? Vysvětli to tím, kde družice na obloze jsou a kde být nemohou. Kolik družic vidí přijímač se čtyřmi systémy a kolik jen s GPS, a jak se to projeví na PDOP? Nastav masku 20° a pak 5°.",
+            "Proč je VDOP po celý den větší než HDOP? Vysvětlete to tím, kde družice na obloze jsou a kde být nemohou. Kolik družic vidí přijímač se čtyřmi systémy a kolik jen s GPS, a jak se to projeví na PDOP? Nastavte masku 20° a pak 5°.",
             "Why is VDOP larger than HDOP all day? Explain it by where the satellites are in the sky and where they cannot be. How many satellites does a four-system receiver see and how many with GPS only, and how does that affect PDOP? Set the mask to 20° and then 5°.")),
         ("md", t(
             "## 4. Les na jihu, nebo na severu?\n\nOkraj lesa zakryje oblohu do výšky asi 35° na jedné straně. Dráhy GPS (sklon 55°) a Galilea (56°) nevystoupí nad 55–56° zeměpisné šířky, a proto ve střední Evropě zůstává na severní obloze ve středních výškách místo bez družic. Nízko nad severním obzorem ale vidíme družice, které letí „za pólem“. Která strana lesa vadí víc, proto není samozřejmé a záleží na výšce lesa.",
@@ -457,7 +457,7 @@ res = pd.DataFrame({name: day_series(h, step=20).median() for name, h in [("open
 res.round(2)
 ''')),
         ("task", t(
-            "Kde je na obloze z kroku 2 „díra“ bez družic a proč? Vyzkoušej forest_el 20°, 35° a 60°: vadí víc les na severu, nebo na jihu? Platí tedy častá rada „na severu je díra, takže les na severu nevadí“? Vysvětli výsledek podle toho, ve kterých výškách nad obzorem je na severu díra a ve kterých družice „za pólem“ (pomůže obrázek z kroku 2 v jiných hodinách, změň `T_SKY`). Kde bys postavil základnovou stanici nebo měřil vlícovací bod?",
+            "Kde je na obloze z kroku 2 „díra“ bez družic a proč? Vyzkoušejte forest_el 20°, 35° a 60°: vadí víc les na severu, nebo na jihu? Platí tedy častá rada „na severu je díra, takže les na severu nevadí“? Vysvětlete výsledek podle toho, ve kterých výškách nad obzorem je na severu díra a ve kterých družice „za pólem“ (pomůže obrázek z kroku 2 v jiných hodinách, změňte `T_SKY`). Kde byste postavil základnovou stanici nebo měřil vlícovací bod?",
             "Where is the “hole” without satellites in the sky from step 2, and why? Try forest_el 20°, 35° and 60°: does a forest to the north or to the south hurt more? Does the common advice “there is a hole in the north, so a forest to the north does not matter” hold? Explain the result by the elevations at which the northern sky has the hole and those at which it has satellites “beyond the pole” (the sky plot from step 2 at other hours helps; change `T_SKY`). Where would you set up a base station or survey a ground control point?")),
         ("md", t(
             "## 5. Hluboké údolí: skutečný horizont z DMR 5G\n\nPro bod u Vltavy v Roztokách spočítáme z modelu terénu výšku horizontu v každém azimutu a podle ní vybereme viditelné družice.",
@@ -512,7 +512,7 @@ good = v_day[(v_day.PDOP < 3) & (v_day.satellites >= 10)]
 print(f"in the valley PDOP < 3 with at least 10 satellites for {len(good) * 10 / 60:.1f} h out of 24 h")
 ''')),
         ("task", t(
-            "Které směry údolí zakrývá nejvíc a proč? Jak vysoko horizont sahá a je údolí z pohledu GNSS se čtyřmi systémy opravdu „hluboké“? Zkus `mask = 20` nebo bod pod skalní stěnou. Ve kterých hodinách vybraného dne (UTC) bys v údolí měřil vlícovací body? Proč model terénu nezachytí všechno, co signál ve skutečnosti blokuje nebo odráží (stromy, budovy, skalní stěny)?",
+            "Které směry údolí zakrývá nejvíc a proč? Jak vysoko horizont sahá a je údolí z pohledu GNSS se čtyřmi systémy opravdu „hluboké“? Zkuste `mask = 20` nebo bod pod skalní stěnou. Ve kterých hodinách vybraného dne (UTC) byste v údolí měřil vlícovací body? Proč model terénu nezachytí všechno, co signál ve skutečnosti blokuje nebo odráží (stromy, budovy, skalní stěny)?",
             "Which directions does the valley block most and why? How high does the horizon reach, and is the valley really “deep” for a four-system GNSS receiver? Try `mask = 20` or a point below a rock face. At which hours of the selected day (UTC) would you survey ground control points in the valley? Why does the terrain model not capture everything that actually blocks or reflects the signal (trees, buildings, rock faces)?")),
         ("md", t(
             "## 6. Referenční stanice CZEPOS\n\nPřesnost RTK klesá se vzdáleností od referenční stanice, protože se rozcházejí vlivy ionosféry, troposféry a drah. Výrobci obvykle udávají přesnost ve tvaru 1 cm + 1 ppm (1 mm na každý km).",
@@ -567,6 +567,6 @@ sc = ax.scatter(pts.L, pts.B, c=pts.zeta, cmap="viridis"); fig.colorbar(sc, labe
 ax.plot(LON, LAT, "r*", ms=12); ax.set(xlabel="longitude (°)", ylabel="latitude (°)"); plt.show()
 ''')),
         ("task", t(
-            "Jaká je výšková anomálie v okolí Suchdola a o kolik se mění na 30 km? Co se stane s modelem terénu nebo s vlícovacími body, když výšky z RTK zapíšeš jako Bpv bez převodu? Proč nestačí odečíst jednu konstantu pro celou republiku a co k převodu použít (model kvazigeoidu, transformační služba ČÚZK)? Jak daleko je nejbližší stanice CZEPOS a jak velkou chybu RTK z toho čekáš?",
+            "Jaká je výšková anomálie v okolí Suchdola a o kolik se mění na 30 km? Co se stane s modelem terénu nebo s vlícovacími body, když výšky z RTK zapíšete jako Bpv bez převodu? Proč nestačí odečíst jednu konstantu pro celou republiku a co k převodu použít (model kvazigeoidu, transformační služba ČÚZK)? Jak daleko je nejbližší stanice CZEPOS a jak velkou chybu RTK z toho čekáte?",
             "What is the height anomaly around Suchdol and how much does it change over 30 km? What happens to a terrain model or to ground control points if you store RTK heights as Bpv without conversion? Why is subtracting one constant for the whole country not enough, and what should you use (quasigeoid model, ČÚZK transformation service)? How far is the nearest CZEPOS station and what RTK error do you expect from that?")),
     ]

@@ -23,7 +23,7 @@ def meta(P):
         "title": {"cs": "Proč dron letí: vztlak, hybnost a skutečná hustota vzduchu", "en": "Why a drone flies: lift, momentum and real air density"},
         "visual": {"cs": "Proč dron letí", "en": "Why a drone flies"},
         "lead": {
-            "cs": "Laboratoř vysvětluje vztlak profilu, pádový úhel, teorii hybnosti rotoru a nebezpečné režimy klesání. Tady teorii hybnosti použiješ na skutečné drony (DJI Mavic 3 Enterprise a Matrice 350 RTK) a na skutečnou hustotu vzduchu, kterou spočítáš z měřeného a modelovaného počasí na horách i v nížině.",
+            "cs": "Laboratoř vysvětluje vztlak profilu, pádový úhel, teorii hybnosti rotoru a nebezpečné režimy klesání. Tady teorii hybnosti použijete na skutečné drony (DJI Mavic 3 Enterprise a Matrice 350 RTK) a na skutečnou hustotu vzduchu, kterou spočítáte z měřeného a modelovaného počasí na horách i v nížině.",
             "en": "The lab explains airfoil lift, the stall angle, rotor momentum theory and dangerous descent regimes. Here you apply momentum theory to real drones (DJI Mavic 3 Enterprise and Matrice 350 RTK) and to real air density computed from weather in the mountains and in the lowlands.",
         },
         "goal": {
@@ -108,7 +108,7 @@ for a in (0, 5, 10):
     print(f"α = {a:2d}°: c_L = {cl:.2f}, lift {0.5 * rho * v**2 * S * cl:5.1f} N (carries {0.5 * rho * v**2 * S * cl / g:.2f} kg)")
 ''')),
         ("task", t(
-            "Proč prohnutý profil nese i při úhlu náběhu 0° a souměrný ne? Nastav `camber = 0`. Při jakém úhlu by křídlo uneslo 2,5 kg? Proč teorie tenkého profilu nad pádovým úhlem neplatí a co se v tu chvíli děje s prouděním na horní straně? (Průběh za pádem je v grafu jen schematický.)",
+            "Proč prohnutý profil nese i při úhlu náběhu 0° a souměrný ne? Nastavte `camber = 0`. Při jakém úhlu by křídlo uneslo 2,5 kg? Proč teorie tenkého profilu nad pádovým úhlem neplatí a co se v tu chvíli děje s prouděním na horní straně? (Průběh za pádem je v grafu jen schematický.)",
             "Why does a cambered airfoil lift even at 0° angle of attack and a symmetric one does not? Set `camber = 0`. At what angle would the wing carry 2.5 kg? Why does thin airfoil theory fail beyond the stall angle and what happens to the flow on the upper surface? (The curve beyond stall is only schematic.)")),
         ("md", t(
             "## 3. Dva pohledy na jednu sílu\n\nRotor při visení vrhá vzduch dolů. Podle teorie hybnosti je tah\n\n$$\nT = \\dot m\\, w, \\qquad w = 2 v_i, \\qquad \\dot m = \\rho A v_i\n\\quad\\Rightarrow\\quad v_i = \\sqrt{\\frac{T}{2 \\rho A}},\n$$\n\nkde $v_i$ je indukovaná rychlost v disku rotoru, $w$ rychlost vzduchu daleko pod rotorem, $\\dot m$ hmotnostní tok diskem a $A$ plocha disku. Tentýž tah je i rozdíl tlaků nad a pod diskem: $\\Delta p = T / A$.",
@@ -141,7 +141,7 @@ for name, d in DRONES.items():
 pd.DataFrame(rows).set_index("drone").round(2)
 ''')),
         ("task", t(
-            "Ověř, že sloupec ṁ · 2 v_i dává stejné číslo jako tah rotoru. Proč jsou rozdíl tlaků a hybnost vrženého vzduchu dva popisy téže síly, ne dvě síly, které se sčítají? Proč má Matrice 350 větší zatížení disku a vyšší indukovanou rychlost, i když má mnohem větší vrtule?",
+            "Ověřte, že sloupec ṁ · 2 v_i dává stejné číslo jako tah rotoru. Proč jsou rozdíl tlaků a hybnost vrženého vzduchu dva popisy téže síly, ne dvě síly, které se sčítají? Proč má Matrice 350 větší zatížení disku a vyšší indukovanou rychlost, i když má mnohem větší vrtule?",
             "Check that the ṁ · 2 v_i column gives the same number as the rotor thrust. Why are the pressure difference and the momentum of the air thrown down two descriptions of one force, not two forces that add up? Why does the Matrice 350 have a higher disc loading and induced velocity even though its propellers are much larger?")),
         ("md", t(
             "## 4. Skutečná hustota vzduchu: nížina, hory, teplo a chlad\n\nIdeální výkon při visení je $P = T^{3/2} / \\sqrt{2 \\rho A}$, tedy roste s $1/\\sqrt{\\rho}$. Hustotu spočítáme z tlaku, teploty a vlhkosti za posledních 92 dní. Vypsaná nadmořská výška je výška bodu modelu Open-Meteo; u štítů je nižší než skutečný vrchol (@PEAK@ má @PEAK_M@ m n. m.).",
@@ -193,7 +193,7 @@ for name in dens:
 print(f"the manufacturer states a max. hover time of {d['hover_min']} min")
 ''')),
         ("task", t(
-            "O kolik procent je vzduch @PEAK_LOC_CS@ řidší než @LOW_LOC_CS@ a o kolik procent víc výkonu potřebuje dron k visení? Ověř, že poměr výkonů je √(ρ_@LOW_CS@ / ρ_vrchol). Jaké FM a η by musely platit, aby odhad doby visení odpovídal údaji výrobce? Proč výrobce udává výdrž za ideálních podmínek?",
+            "O kolik procent je vzduch @PEAK_LOC_CS@ řidší než @LOW_LOC_CS@ a o kolik procent víc výkonu potřebuje dron k visení? Ověřte, že poměr výkonů je √(ρ_@LOW_CS@ / ρ_vrchol). Jaké FM a η by musely platit, aby odhad doby visení odpovídal údaji výrobce? Proč výrobce udává výdrž za ideálních podmínek?",
             "By what percentage is the air on @PEAK@ thinner than in @LOW_EN@, and how many per cent more power does the drone need to hover? Check that the power ratio is √(ρ_@LOW_EN@ / ρ_peak). What FM and η would make the hover-time estimate match the manufacturer's figure? Why do manufacturers state endurance under ideal conditions?")),
         ("code", t('''
 D_list = np.linspace(0.15, 0.6, 40)
@@ -207,7 +207,7 @@ plt.figure(figsize=(7, 3.3)); plt.plot(D_list * 100, P_D); plt.axvline(DRONES["M
 plt.xlabel("propeller diameter (cm)"); plt.ylabel("hover power (W)"); plt.title("Mavic 3E with the same mass and other propellers"); plt.show()
 ''')),
         ("task", t(
-            "Proč velké pomalé vrtule potřebují k visení méně výkonu než malé rychlé? Vysvětli to z P = T · v_i: kterou ze dvou veličin větší disk mění? Proč přesto nemá malý dron obří vrtule?",
+            "Proč velké pomalé vrtule potřebují k visení méně výkonu než malé rychlé? Vysvětlete to z P = T · v_i: kterou ze dvou veličin větší disk mění? Proč přesto nemá malý dron obří vrtule?",
             "Why do large slow propellers need less power to hover than small fast ones? Explain it from P = T · v_i: which of the two quantities does a larger disc change? Why then does a small drone not have huge propellers?")),
         ("md", t(
             "## 5. Klesání a vírový prstenec\n\nKdyž dron klesá svisle rychlostí srovnatelnou s indukovanou rychlostí při visení v_h, vzduch, který rotor tlačí dolů, se mu vrací shora skrz disk. Podle Leishmana (2006) je oblast vírového prstence zhruba mezi 0,5 v_h a 1,5 v_h (přesná mez závisí na měření).",

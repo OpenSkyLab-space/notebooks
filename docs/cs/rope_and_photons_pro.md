@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Švihadlo a fotony](https://openskylab.space/edu_
 
 ## O čem notebook je
 
-Pokročilá verze notebooku o fotonech. Ze skutečné scény Sentinel-2 nad Roztoky spočítáš, kolik fotonů dopadne za dobu přeletu jednoho pixelu na detektor v pásmech B02, B04, B08 a B11, jaký z toho plyne odstup signálu od šumu a jak ho mění velikost dalekohledu. Pak stejný výpočet uděláš pro kameru na dronu a zjistíš, proč malý objektiv nízko nad zemí sbírá podobně mnoho fotonů jako dalekohled na dráze.
+Pokročilá verze notebooku o fotonech. Ze skutečné scény Sentinel-2 nad Roztoky spočítáte, kolik fotonů dopadne za dobu přeletu jednoho pixelu na detektor v pásmech B02, B04, B08 a B11, jaký z toho plyne odstup signálu od šumu a jak ho mění velikost dalekohledu. Pak stejný výpočet uděláte pro kameru na dronu a zjistíte, proč malý objektiv nízko nad zemí sbírá podobně mnoho fotonů jako dalekohled na dráze.
 
 ## Cíl
 
@@ -48,9 +48,9 @@ Parametry, které student mění:
 - `H_ORBIT = 786e3`: výška dráhy (m)
 - `ETA = 0.3`: podíl fotonů, které se změní v elektron (propustnost optiky × kvantová účinnost), odhad
 
-**Úkol 1.** Proč má B11 nejvíc fotoelektronů, i když je zář v krátkovlnném infračerveném pásmu nižší než v blízkém infračerveném? Rozlož rozdíl mezi B04 a B11 na příspěvky šířky pásma, vlnové délky (energie fotonu), velikosti pixelu a doby přeletu.
+**Úkol 1.** Proč má B11 nejvíc fotoelektronů, i když je zář v krátkovlnném infračerveném pásmu nižší než v blízkém infračerveném? Rozložte rozdíl mezi B04 a B11 na příspěvky šířky pásma, vlnové délky (energie fotonu), velikosti pixelu a doby přeletu.
 
-**Úkol 2.** Porovnej SNR tmavých (2 %) a světlých (98 %) pixelů v B04. Které povrchy ve výřezu to jsou? Změň `ETA` na 0,6 a pak na 0,15: jak se změní SNR a proč jen s odmocninou?
+**Úkol 2.** Porovnejte SNR tmavých (2 %) a světlých (98 %) pixelů v B04. Které povrchy ve výřezu to jsou? Změňte `ETA` na 0,6 a pak na 0,15: jak se změní SNR a proč jen s odmocninou?
 
 ### 3. Jak vypadá fotonový šum
 
@@ -60,7 +60,7 @@ Parametry, které student mění:
 
 - `DIAMETERS = [0.150, 0.050, 0.015]`: průměry pupily k porovnání (m)
 
-**Úkol 3.** Pupila se zmenší třikrát (150 → 50 mm). Kolikrát klesne N a kolikrát SNR? Při jakém průměru pupily by SNR mediánu v B04 kleslo pod 10? Ověř změnou `DIAMETERS`.
+**Úkol 3.** Pupila se zmenší třikrát (150 → 50 mm). Kolikrát klesne N a kolikrát SNR? Při jakém průměru pupily by SNR mediánu v B04 kleslo pod 10? Ověřte změnou `DIAMETERS`.
 
 ### 4. Dron proti družici
 
@@ -70,15 +70,15 @@ Parametry, které student mění:
 
 - `DRONE = dict(D=0.003, H=100.0, gsd=0.05, speed=8.0)`: dron: pupila (m), výška letu (m), pixel na zemi (m), rychlost (m/s), orientačně
 
-**Úkol 4.** Pupila dronu má asi 2500krát menší plochu než pupila MSI, a přesto je počet fotoelektronů srovnatelný, dokonce vyšší. Vysvětli to pomocí součinu A·Ω a doby expozice. Co se stane s N, když dron poletí dvakrát výš se stejnou kamerou (pixel se zvětší dvakrát)?
+**Úkol 4.** Pupila dronu má asi 2500krát menší plochu než pupila MSI, a přesto je počet fotoelektronů srovnatelný, dokonce vyšší. Vysvětlete to pomocí součinu A·Ω a doby expozice. Co se stane s N, když dron poletí dvakrát výš se stejnou kamerou (pixel se zvětší dvakrát)?
 
 ### 5. Slučování pixelů a kvantování
 
 Sloučením n × n pixelů se sečtou fotoelektrony, signál roste s n², šum s n, SNR tedy s n. Na konci porovnáme fotonový šum s krokem kvantování: hodnota v L1C je celé číslo (DN) a jeden krok DN odpovídá určitému počtu elektronů.
 
-**Úkol 5.** Kolikrát vzroste SNR, když 10m pixely sloučíš do 60 m? Co tím ztratíš? Je kvantování L1C pro přesnost hodnot důležité, nebo převládá fotonový šum? Co by se stalo, kdyby se odrazivost ukládala jen s 8 bity (krok 1/255)?
+**Úkol 5.** Kolikrát vzroste SNR, když 10m pixely sloučíte do 60 m? Co tím ztratíte? Je kvantování L1C pro přesnost hodnot důležité, nebo převládá fotonový šum? Co by se stalo, kdyby se odrazivost ukládala jen s 8 bity (krok 1/255)?
 
-**Rozšíření (nepovinné).** Změň `H_ORBIT` na 500 km a `D_PUPIL` tak, aby SNR zůstalo stejné. Porovnej výsledek s menšími družicemi pro pozorování Země, o kterých něco víš.
+**Rozšíření (nepovinné).** Změňte `H_ORBIT` na 500 km a `D_PUPIL` tak, aby SNR zůstalo stejné. Porovnejte výsledek s menšími družicemi pro pozorování Země, o kterých něco víte.
 
 ## Co je potřeba
 

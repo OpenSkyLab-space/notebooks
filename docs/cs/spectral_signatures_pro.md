@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Spektrální signatury](https://openskylab.space/
 
 ## O čem notebook je
 
-Pokročilá verze notebooku ke spektrálním signaturám. Křivky z laboratoře tu počítá skutečný model přenosu záření PROSAIL, který spojuje optiku listu (PROSPECT) s porostem (SAIL). Ukážeš v něm, proč se NDVI nasycuje, sestavíš tabulku simulací a z ní odhadneš LAI pro každý pixel dvou snímků Sentinel-2 u Roztok, včetně nejistoty a míst, kde model selhává.
+Pokročilá verze notebooku ke spektrálním signaturám. Křivky z laboratoře tu počítá skutečný model přenosu záření PROSAIL, který spojuje optiku listu (PROSPECT) s porostem (SAIL). Ukážete v něm, proč se NDVI nasycuje, sestavíte tabulku simulací a z ní odhadnete LAI pro každý pixel dvou snímků Sentinel-2 u Roztok, včetně nejistoty a míst, kde model selhává.
 
 ## Cíl
 
@@ -35,7 +35,7 @@ Parametry, které student mění:
 
 - `VAR, VALUES = "cab", [10, 30, 50, 70]`: proměnná (cab, cw, cm, lai, ala) a její hodnoty
 
-**Úkol 1.** Spusť buňku pro `cab`, `cw`, `cm`, `lai` a `ala`. Podle grafů a tabulky citlivosti řekni, která pásma Sentinelu-2 nesou informaci o chlorofylu, o vodě v listech a o LAI. Které dvě proměnné mění red edge a NIR skoro stejně, jen s opačným znaménkem, a co to znamená pro odhad LAI z jednoho snímku?
+**Úkol 1.** Spusťte buňku pro `cab`, `cw`, `cm`, `lai` a `ala`. Podle grafů a tabulky citlivosti řekněte, která pásma Sentinelu-2 nesou informaci o chlorofylu, o vodě v listech a o LAI. Které dvě proměnné mění red edge a NIR skoro stejně, jen s opačným znaménkem, a co to znamená pro odhad LAI z jednoho snímku?
 
 ### 3. Nasycení indexů v modelu
 
@@ -43,9 +43,9 @@ Necháme LAI růst od 0 do 7 pro tři obsahy chlorofylu a sledujeme NDVI, NDRE a
 
 Parametry, které student mění:
 
-- `INDICES = {`: indexy; přidej vlastní, např. MTCI
+- `INDICES = {`: indexy; přidejte vlastní, např. MTCI
 
-**Úkol 2.** Při jakém LAI se nasytí NDVI a při jakém NDRE a CIre? Proč se indexy s červenou hranou nasycují později? Jakou cenu za to platí (poslední sloupec)? Přidej do `INDICES` vlastní index, např. MTCI = (B6 − B5)/(B5 − B4), tj. `(b["rededge2"] - b["rededge1"]) / (b["rededge1"] - b["red"])`, a zařaď ho mezi ostatní.
+**Úkol 2.** Při jakém LAI se nasytí NDVI a při jakém NDRE a CIre? Proč se indexy s červenou hranou nasycují později? Jakou cenu za to platí (poslední sloupec)? Přidejte do `INDICES` vlastní index, např. MTCI = (B6 − B5)/(B5 − B4), tj. `(b["rededge2"] - b["rededge1"]) / (b["rededge1"] - b["red"])`, a zařaďte ho mezi ostatní.
 
 ### 4. Tabulka simulací a jeden pixel
 
@@ -56,9 +56,9 @@ Parametry, které student mění:
 - `N_LUT = 20000`: počet simulací v tabulce
 - `"lai": (0, 7), "ala": (30, 80), "psoil": (0, 1), "rsoil": (0.5, 1.5)}`: rozsahy proměnných (apriorní znalost)
 - `K = 50`: kolik nejlepších řešení z tabulky vzít
-- `PLON, PLAT = 14.3516, 50.1632`: bod (pole u Únětic); zkus les 14.366, 50.148
+- `PLON, PLAT = 14.3516, 50.1632`: bod (pole u Únětic); zkuste les 14.366, 50.148
 
-**Úkol 3.** Jak široké je rozpětí LAI mezi nejlepšími řešeními a jak souvisí s úhlem listů a chlorofylem (grafy vpravo)? Porovnej variační koeficient `lai`, `cab` a jejich součinu `ccc` (chlorofyl v porostu, µg na cm² půdy). Proč je součin určen lépe než každá složka zvlášť? Zkus `K = 10` a `K = 200` a bod v lese.
+**Úkol 3.** Jak široké je rozpětí LAI mezi nejlepšími řešeními a jak souvisí s úhlem listů a chlorofylem (grafy vpravo)? Porovnejte variační koeficient `lai`, `cab` a jejich součinu `ccc` (chlorofyl v porostu, µg na cm² půdy). Proč je součin určen lépe než každá složka zvlášť? Zkuste `K = 10` a `K = 200` a bod v lese.
 
 ### 5. Mapa LAI a kde model nesedí
 
@@ -72,7 +72,7 @@ Načte knihovny a stáhne data.
 
 **Úkol 5.** Od jakého NDVI roste nejistota LAI nejrychleji a jak to souvisí s nasycením z kroku 3? Jak se mezi květnem a červencem změnilo NDVI a LAI na polích, loukách a v lese? Proč by samotné NDVI podcenilo rozdíl mezi dvěma hustými porosty?
 
-**Rozšíření (nepovinné).** Zužte rozsahy v `RANGES` podle toho, co o porostu víš (např. `ala` 50–65, `cab` 30–60), a spusť kroky 4 až 6 znovu. Jak se změní nejistota LAI? Co se stane, když apriorní znalost neplatí, třeba pro les s jiným úhlem listů?
+**Rozšíření (nepovinné).** Zužte rozsahy v `RANGES` podle toho, co o porostu víte (např. `ala` 50–65, `cab` 30–60), a spusťte kroky 4 až 6 znovu. Jak se změní nejistota LAI? Co se stane, když apriorní znalost neplatí, třeba pro les s jiným úhlem listů?
 
 ## Co je potřeba
 

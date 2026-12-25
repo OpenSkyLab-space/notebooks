@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Kdy letět s termokamerou](https://openskylab.spa
 
 ## O čem notebook je
 
-Laboratoř ukazuje, jak se voda, louka, asfalt, les a fotovoltaika během dne ohřívají a chladnou a kdy se dva povrchy v termosnímku slijí. Tady stejný typ modelu (energetická bilance povrchu s vedením tepla do hloubky) poženeš skutečným hodinovým počasím za poslední měsíce v Hluboké nad Vltavou a hledáš nejlepší čas letu podle úlohy.
+Laboratoř ukazuje, jak se voda, louka, asfalt, les a fotovoltaika během dne ohřívají a chladnou a kdy se dva povrchy v termosnímku slijí. Tady stejný typ modelu (energetická bilance povrchu s vedením tepla do hloubky) poženete skutečným hodinovým počasím za poslední měsíce v Hluboké nad Vltavou a hledáte nejlepší čas letu podle úlohy.
 
 ## Cíl
 
@@ -31,8 +31,8 @@ Parametry, které student mění:
 
 Pro každý povrch se každou minutu řeší energetická bilance $R_n = H + LE + G$:
 
-- $R_n$: pohlcené sluneční záření $(1 - \alpha)\,S$ plus dlouhovlnná bilance $\varepsilon\,(L_\downarrow - \sigma T^4)$. L↓ z oblohy je z teploty a vlhkosti vzduchu (Brutsaert 1975) a z oblačnosti (Crawford a Duchon 1999).
-- $H$: citelné teplo do vzduchu $h\,(T - T_a)$, $h = 5{,}7 + 3{,}8\,U$ (W·m⁻²·K⁻¹), kde $U$ je vítr ve 2 m (m/s) (z větru v 10 m logaritmickým profilem, ×0,75).
+- $R_n$: pohlcené sluneční záření $(1 - \alpha)\,S$ plus dlouhovlnná bilance $\varepsilon\,(L_\downarrow - \sigma T^4)$. L↓ (dlouhovlnné záření oblohy) se počítá z teploty a vlhkosti vzduchu (Brutsaert 1975) a z oblačnosti (Crawford a Duchon 1999).
+- $H$: citelné teplo do vzduchu $h\,(T - T_a)$, $h = 5{,}7 + 3{,}8\,U$ (W·m⁻²·K⁻¹), kde $U$ je rychlost větru ve 2 m (m/s; z větru v 10 m podle logaritmického profilu, ×0,75).
 - $LE$: výpar $\rho L\,(q^*(T) - q_a) / (r_a + r_s)$; odpor průduchů $r_s$ je u louky 70 s/m, u lesa 100 s/m, voda se vypařuje volně, asfalt a panel vůbec.
 - $G$: teplo do hloubky. Asfalt a půda mají 12 vrstev do 1 m, rybník je promíchaná vrstva vody 1 m, koruny lesa a FV panel jsou tenká vrstva bez vedení do země.
 
@@ -43,7 +43,7 @@ Parametry, které student mění:
 - `DAY = SUNNY`: den, např. "2026-09-10"; výchozí je nejslunečnější den
 - `A, B = z_viz("A", "voda", {"water": "voda", "meadow": "louka", "asphalt": "asfalt", "forest": "les", "pv": "FV panel"}), z_viz("B", "louka", {"water": "voda", "meadow": "louka", "asphalt": "asfalt", "forest": "les", "pv": "FV panel"})`: dvojice povrchů
 
-**Úkol 1.** Odečti časy obou překřížení vody a louky. Proč je voda v noci teplejší než louka a v poledne chladnější? Porovnej modelovanou louku s teplotou povrchu půdy z Open-Meteo (tečkovaně): kde se liší nejvíc a čím to může být (je to taky model, ne měření)? Zkus dvojici asfalt × les.
+**Úkol 1.** Odečtěte časy obou překřížení vody a louky. Proč je voda v noci teplejší než louka a v poledne chladnější? Porovnejte modelovanou louku s teplotou povrchu půdy z Open-Meteo (tečkovaně): kde se liší nejvíc a čím to může být (je to taky model, ne měření)? Zkuste dvojici asfalt × les.
 
 ### 3. Jasno, nebo zataženo?
 
@@ -51,9 +51,9 @@ Porovnáme nejslunečnější a nejzataženější den ze stažených dat. Ampli
 
 Parametry, které student mění:
 
-- `DAYS = [SUNNY, CLOUDY]`: dny k porovnání (můžeš přidat třetí, např. "2026-09-20")
+- `DAYS = [SUNNY, CLOUDY]`: dny k porovnání (můžete přidat třetí, např. "2026-09-20")
 
-**Úkol 2.** O kolik se v zatažený den zmenšila amplituda asfaltu a vody? Co se stalo s rozdílem voda − louka v noci? Vysvětli roli slunečního záření ve dne a dlouhovlnného záření oblačnosti v noci.
+**Úkol 2.** O kolik se v zatažený den zmenšila amplituda asfaltu a vody? Co se stalo s rozdílem voda − louka v noci? Vysvětlete roli slunečního záření ve dne a dlouhovlnného záření oblačnosti v noci.
 
 ### 4. Kalendář kontrastu: kdy letět
 
@@ -62,9 +62,9 @@ Pro každý den a hodinu spočítáme rozdíl teplot dvojice povrchů. Bílá m�
 Parametry, které student mění:
 
 - `A, B = z_viz("A", "voda", {"water": "voda", "meadow": "louka", "asphalt": "asfalt", "forest": "les", "pv": "FV panel"}), z_viz("B", "louka", {"water": "voda", "meadow": "louka", "asphalt": "asfalt", "forest": "les", "pv": "FV panel"})`: dvojice povrchů
-- `MIN_DT = 3`: kontrast, který ještě v termosnímku spolehlivě rozlišíš (K)
+- `MIN_DT = 3`: kontrast, který ještě v termosnímku spolehlivě rozlišíte (K)
 
-**Úkol 3.** Ve kterých hodinách je kontrast vody a louky spolehlivě velký a ve kterých se povrchy slévají? Jak se překřížení posouvají od léta k podzimu a proč? Hledáš vlhká místa v louce (dvojice louka × voda): kdy bys letěl a proč spíš ráno než v poledne?
+**Úkol 3.** Ve kterých hodinách je kontrast vody a louky spolehlivě velký a ve kterých se povrchy slévají? Jak se překřížení posouvají od léta k podzimu a proč? Hledáte vlhká místa v louce (dvojice louka × voda): kdy byste letěl a proč spíš ráno než v poledne?
 
 ### 5. Vítr
 
@@ -75,7 +75,7 @@ Parametry, které student mění:
 - `FACTORS = [0.5, 1, 2, 4]`: násobky skutečného větru
 - `DAY_W = SUNNY`: den
 
-**Úkol 4.** Jak se se silnějším větrem změní polední maximum asfaltu, ranní minimum louky a kontrast asfalt − louka? Proč vítr kontrasty v termosnímku zmenšuje? Jaký limit větru bys pro termální let doporučil?
+**Úkol 4.** Jak se se silnějším větrem změní polední maximum asfaltu, ranní minimum louky a kontrast asfalt − louka? Proč vítr kontrasty v termosnímku zmenšuje? Jaký limit větru byste pro termální let doporučil?
 
 ### 6. Emisivita v kameře a fotovoltaika
 
@@ -85,21 +85,21 @@ $$
 W = \varepsilon \sigma T^4 + (1 - \varepsilon)\, \sigma T_\mathrm{odr}^4,
 $$
 
-kde druhý člen je odražené okolí. Teplotu z něj počítá s emisivitou $\varepsilon_k$ a odraženou teplotou $T_\mathrm{odr}$, které nastavíš v kameře. Zjednodušení: počítáme v celém spektru, ne jen v pásmu 8–14 µm, a odražené okolí bereme jako oblohu.
+kde druhý člen je odražené okolí. Teplotu z něj počítá s emisivitou $\varepsilon_k$ a odraženou teplotou $T_\mathrm{odr}$, které nastavíte v kameře. Zjednodušení: počítáme v celém spektru, ne jen v pásmu 8–14 µm, a odražené okolí bereme jako oblohu.
 
 Pro kontrolu FV elektráren se doporučuje ozáření panelu aspoň 600 W/m² (IEA PVPS). Ozáření skloněné plochy máme z Open-Meteo.
 
 Parametry, které student mění:
 
-- `EPS_CAM = z_viz("EPS_CAM", 1.00)`: emisivita nastavená v kameře (zkus 0,95 a 0,85)
+- `EPS_CAM = z_viz("EPS_CAM", 1.00)`: emisivita nastavená v kameře (zkuste 0,95 a 0,85)
 - `T_REFL = 20.0`: odražená teplota nastavená v kameře (°C)
 - `HOURS = ["05:00", "13:00"]`: časy snímků
 - `DAY_E = SUNNY`: den
 - `THRESH = 600`: minimální ozáření panelu pro kontrolu FV (W/m²)
 
-**Úkol 5.** S emisivitou 1,00 v kameře: který povrch se od své skutečné teploty liší nejvíc a proč FV panel vypadá chladnější, než je? Nastav 0,95 a pak 0,85: který povrch je teď správně a které ne? Proč je chyba v noci jiná než v poledne (uvaž odraženou oblohu)?
+**Úkol 5.** S emisivitou 1,00 v kameře: který povrch se od své skutečné teploty liší nejvíc a proč FV panel vypadá chladnější, než je? Nastavte 0,95 a pak 0,85: který povrch je teď správně a které ne? Proč je chyba v noci jiná než v poledne (uvažte odraženou oblohu)?
 
-**Úkol 6.** Ve kterých měsících a hodinách bylo ozáření panelů aspoň 600 W/m²? Změň v kroku 1 sklon na 60° a azimut na −90° (východ) a buňky spusť znovu: jak se okno pro kontrolu posune? Proč je kontrast vadného nebo odpojeného modulu při slabém slunci malý?
+**Úkol 6.** Ve kterých měsících a hodinách bylo ozáření panelů aspoň 600 W/m²? Změňte v kroku 1 sklon na 60° a azimut na −90° (východ) a buňky spusťte znovu: jak se okno pro kontrolu posune? Proč je kontrast vadného nebo odpojeného modulu při slabém slunci malý?
 
 **Rozšíření (nepovinné).** Spolužáci mohou mít notebook pro jiné místo (Suchdol, Brno, Hluboká nad Vltavou). Porovnejte pro stejné datum amplitudu teploty asfaltu a louky a čas překřížení. Liší se víc kvůli počasí toho dne, nebo kvůli místu?
 

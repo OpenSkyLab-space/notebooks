@@ -8,7 +8,7 @@ META = {
               "en": "Drone flight planner, advanced: image coverage, terrain following, wind and batteries"},
     "visual": {"cs": "Plánovač letu dronu", "en": "Drone flight planner"},
     "lead": {
-        "cs": "Pokročilá verze notebooku k plánování letu. Na zalesněném svahu údolí Vltavy u Roztok porovnáš tři způsoby, jak držet výšku: stálou nad místem vzletu, sledování terénu z DMR 5G a sledování povrchu korun z DMP 1G. Pro každý spočítáš, na kolika snímcích je každý bod vidět, jaký je odstup od stromů a jak rychle by dron musel stoupat. Pak podle dnešní předpovědi větru vybereš směr linek a rozdělíš misi na lety po jedné baterii.",
+        "cs": "Pokročilá verze notebooku k plánování letu. Na zalesněném svahu údolí Vltavy u Roztok porovnáte tři způsoby, jak držet výšku: stálou nad místem vzletu, sledování terénu z DMR 5G a sledování povrchu korun z DMP 1G. Pro každý spočítáte, na kolika snímcích je každý bod vidět, jaký je odstup od stromů a jak rychle by dron musel stoupat. Pak podle dnešní předpovědi větru vyberete směr linek a rozdělíte misi na lety po jedné baterii.",
         "en": "The advanced version of the flight planning notebook. On the wooded slope of the Vltava valley at Roztoky you compare three ways of holding height: constant above the take-off point, following the terrain from DMR 5G, and following the canopy surface from DMP 1G. For each you compute how many images see every point, the clearance above the trees and how fast the drone would have to climb. Then you choose the line direction from today's wind forecast and split the mission into flights of one battery each.",
     },
     "goal": {
@@ -223,10 +223,10 @@ fig.colorbar(im, ax=ax, label="number of images in which the point is visible");
 pd.DataFrame(rows).T.round(2)
 ''')),
         ("task", t(
-            "Na rovině by byl každý bod na tolika snímcích, kolik vypsala buňka s plánem. Proč při sledování terénu vychází medián menší a při stálé výšce a sledování povrchu větší? Kde v mapě stálé výšky jsou místa s nejmenším počtem snímků a proč? Pro fotogrammetrii lesa se obvykle doporučuje vyšší překryv: změň `FO` a `SO` a sleduj podíl bodů s méně než 9 snímky.",
+            "Na rovině by byl každý bod na tolika snímcích, kolik vypsala buňka s plánem. Proč při sledování terénu vychází medián menší a při stálé výšce a sledování povrchu větší? Kde v mapě stálé výšky jsou místa s nejmenším počtem snímků a proč? Pro fotogrammetrii lesa se obvykle doporučuje vyšší překryv: změňte `FO` a `SO` a sledujte podíl bodů s méně než 9 snímky.",
             "On flat ground every point would be on as many images as the plan cell printed. Why is the median lower for terrain following and higher for constant height and surface following? Where in the constant-height map are the points with the fewest images, and why? Forest photogrammetry usually calls for higher overlap: change `FO` and `SO` and watch the share of points on fewer than 9 images.")),
         ("task", t(
-            "Podívej se na nejmenší odstup od povrchu a rozsah GSD. Proč je při stálé výšce odstup nad nejvyššími korunami nejmenší a GSD nejvíc kolísá? Co by se stalo při sledování terénu, kdyby stromy od skenování v letech 2009–2013 vyrostly o 5 m nebo kdyby v území stál stožár, který DMP nezachytil? Nastav `H0 = 50` a porovnej.",
+            "Podívejte se na nejmenší odstup od povrchu a rozsah GSD. Proč je při stálé výšce odstup nad nejvyššími korunami nejmenší a GSD nejvíc kolísá? Co by se stalo při sledování terénu, kdyby stromy od skenování v letech 2009–2013 vyrostly o 5 m nebo kdyby v území stál stožár, který DMP nezachytil? Nastavte `H0 = 50` a porovnejte.",
             "Look at the smallest clearance above the surface and the range of GSD. Why is the clearance above the tallest crowns smallest and GSD most variable at constant height? What would happen with terrain following if the trees had grown 5 m since the 2009–2013 scanning, or if there were a mast in the area that the DMP did not capture? Set `H0 = 50` and compare.")),
         ("md", t(
             "## 4. Jak rychle by dron musel stoupat\n\nPři sledování terénu nebo povrchu letí dron rychlostí V a výška se mění podle profilu linky. Svislá rychlost je V krát sklon profilu. Když přesáhne limit stoupání nebo klesání, musí dron zpomalit. Tabulka ukazuje různé délky vyhlazení: 2 m znamená bez vyhlazení.",
@@ -255,7 +255,7 @@ for mode in ["terrain", "surface"]:
 pd.DataFrame(rows).T.round(2)
 ''')),
         ("task", t(
-            "Proč je profil povrchu mnohem strmější než profil terénu, i když jde o stejné linky? Jakou nejkratší délku vyhlazení potřebuješ, aby dron při 8 m/s stačil s limitem 6 m/s, a co tím ztratíš (sloupce s tím, o kolik letí výš než H0)? Jak by se výsledek změnil při rychlosti 12 m/s?",
+            "Proč je profil povrchu mnohem strmější než profil terénu, i když jde o stejné linky? Jakou nejkratší délku vyhlazení potřebujete, aby dron při 8 m/s stačil s limitem 6 m/s, a co tím ztratíte (sloupce s tím, o kolik letí výš než H0)? Jak by se výsledek změnil při rychlosti 12 m/s?",
             "Why is the surface profile much steeper than the terrain profile, although the lines are the same? What is the shortest smoothing length that lets the drone keep within the 6 m/s limit at 8 m/s, and what do you lose (the columns showing how much higher than H0 it flies)? How would the result change at 12 m/s?")),
         ("md", t(
             "## 5. Vítr a směr linek\n\nDron drží rychlost vůči vzduchu V. Na lince po větru se rychlost vůči zemi zvětší, proti větru zmenší a při bočním větru musí dron nadržovat, takže se zmenší v obou směrech. Spočítáme čas celé mise pro azimuty linek od 0° do 165° s dnešním větrem v 80 m. Linky pokrývají celý obdélník území, otočka stojí `T_TURN` sekund.",
@@ -360,7 +360,7 @@ orient = pd.DataFrame(rows).set_index("line azimuth (°)")
 orient.round(1)
 ''')),
         ("task", t(
-            "Při jakém azimutu je dnes mise nejkratší a jak velký je rozdíl proti nejhoršímu? Proč jsou linky po větru a proti větru pomalejší než linky napříč větru, i když se zisk po větru a ztráta proti větru zdánlivě vyrovnají? Nastav `WIND = 2` a pak `WIND = 0`: který azimut vyhraje teď a proč (počet linek a otoček)? Co se stane, když `WIND` přesáhne `V`?",
+            "Při jakém azimutu je dnes mise nejkratší a jak velký je rozdíl proti nejhoršímu? Proč jsou linky po větru a proti větru pomalejší než linky napříč větru, i když se zisk po větru a ztráta proti větru zdánlivě vyrovnají? Nastavte `WIND = 2` a pak `WIND = 0`: který azimut vyhraje teď a proč (počet linek a otoček)? Co se stane, když `WIND` přesáhne `V`?",
             "At which azimuth is today's mission shortest, and how big is the difference from the worst? Why are downwind and upwind lines slower than crosswind lines, although the gain downwind and the loss upwind seem to cancel out? Set `WIND = 2` and then `WIND = 0`: which azimuth wins now and why (number of lines and turns)? What happens when `WIND` exceeds `V`?")),
         ("md", t(
             "## 6. Rozdělení mise na baterie\n\nLinky se přidávají do letu jedna po druhé, dokud po další lince zbývá energie na přímý návrat k místu vzletu. Pak dron přistane, vymění baterii a další let začne přeletem k následující lince.",
@@ -425,9 +425,9 @@ ax.plot(*HOME, "r^", ms=12); ax.arrow(W - 120, Hh - 120, wvec[0] * 12, wvec[1] *
 ax.set(xlim=(-20, W + 20), ylim=(-20, Hh + 20), title=f"flights per battery, wind {WIND:.1f} m/s from {WDIR:.0f}° (arrow)"); plt.show()
 ''')),
         ("task", t(
-            "Kolik letů mise potřebuje a proč mají lety různý počet linek? Přesuň místo vzletu `HOME` do středu území (600, 400) a spusť znovu buňky od načtení dat: ušetříš let? Nastav `TEMP = 0.75` jako v mrazu. Proč se při plánování počítá s návratem proti větru, i když vítr může během letu zeslábnout?",
+            "Kolik letů mise potřebuje a proč mají lety různý počet linek? Přesuňte místo vzletu `HOME` do středu území (600, 400) a spusťte znovu buňky od načtení dat: ušetříte let? Nastavte `TEMP = 0.75` jako v mrazu. Proč se při plánování počítá s návratem proti větru, i když vítr může během letu zeslábnout?",
             "How many flights does the mission need, and why do the flights have different numbers of lines? Move the take-off point `HOME` to the centre of the area (600, 400) and rerun the cells from the data loading: do you save a flight? Set `TEMP = 0.75` as in frost. Why does planning count on returning against the wind, even though the wind may weaken during the flight?")),
         ("task", t(
-            "+ Nastav `LON, LAT` na svah nad Brněnskou přehradou (16.4798, 49.2467) nebo na údolí u Hosína u Hluboké nad Vltavou (14.4769, 49.0452), kde stoupá terén také od východu k západu, a porovnej pokrytí, vyhlazení a počet letů s Roztoky.",
+            "+ Nastavte `LON, LAT` na svah nad Brněnskou přehradou (16.4798, 49.2467) nebo na údolí u Hosína u Hluboké nad Vltavou (14.4769, 49.0452), kde stoupá terén také od východu k západu, a porovnejte pokrytí, vyhlazení a počet letů s Roztoky.",
             "+ Set `LON, LAT` to the slope above the Brno reservoir (16.4798, 49.2467) or the valley near Hosín by Hluboká nad Vltavou (14.4769, 49.0452), where the terrain also rises from east to west, and compare coverage, smoothing and number of flights with Roztoky.")),
     ]

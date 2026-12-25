@@ -27,7 +27,7 @@ def meta(P):
         "title": {"cs": "Můžu letět? Skutečné zprávy METAR a vítr ve výšce letu", "en": "Can I fly? Real METAR reports and wind at flight height"},
         "visual": {"cs": "Můžu letět? Počasí pro drony", "en": "Can I fly? Weather for drones"},
         "lead": {
-            "cs": "V laboratoři jsi dekódoval ukázkové zprávy METAR, přepočítal vítr z letiště na místo a výšku letu a rozhodoval podle semaforu. Tady stáhneš skutečné zprávy METAR z českých letišť za posledních 24 hodin, sám je dekóduješ a výsledek porovnáš s modelovou předpovědí větru ve 80 a 120 m.",
+            "cs": "V laboratoři jste dekódoval ukázkové zprávy METAR, přepočítal vítr z letiště na místo a výšku letu a rozhodoval podle semaforu. Tady stáhnete skutečné zprávy METAR z českých letišť za posledních 24 hodin, sám je dekódujete a výsledek porovnáte s modelovou předpovědí větru ve 80 a 120 m.",
             "en": "In the lab you decoded example METAR reports, converted the airport wind to the flight site and height and decided with a traffic light. Here you download real METAR reports from Czech airports for the last 24 hours, decode them yourself and compare the result with a model forecast of wind at 80 and 120 m.",
         },
         "goal": {
@@ -35,7 +35,7 @@ def meta(P):
             "en": "decode METAR, compute relative humidity and an estimate of the cloud base, convert the 10 m wind to flight height over different terrain, estimate the return against the wind, and decide about flying over the next 24 hours.",
         },
         "data": {
-            "cs": "zprávy METAR a TAF " + P["data_cs"] + " ze služby NOAA Aviation Weather Center; hodinová předpověď z Open-Meteo " + P["fc_cs"] + ". Data se mění každou půlhodinu, tvoje čísla budou jiná než v uloženém notebooku.",
+            "cs": "zprávy METAR a TAF " + P["data_cs"] + " ze služby NOAA Aviation Weather Center; hodinová předpověď z Open-Meteo " + P["fc_cs"] + ". Data se mění každou půlhodinu, vaše čísla budou jiná než v uloženém notebooku.",
             "en": "METAR and TAF reports " + P["data_en"] + " from the NOAA Aviation Weather Center; an hourly forecast from Open-Meteo " + P["fc_en"] + ". The data change every half hour, so your numbers will differ from the stored notebook.",
         },
         "sources": {
@@ -143,7 +143,7 @@ met["estimated base m"] = 125 * (met["T °C"] - met["Td °C"])
 met.head(12).round(1)
 ''')),
         ("task", t(
-            "Vyber si jednu zprávu a dekóduj ji ručně skupinu po skupině; souhlasí s tabulkou? Které skupiny by samy o sobě vyloučily let VLOS (dohlednost, mlha, nízká oblačnost, srážky)? Proč je pro pilota důležitější rozdíl T − Td než samotná teplota?",
+            "Vyberte si jednu zprávu a dekódujte ji ručně skupinu po skupině; souhlasí s tabulkou? Které skupiny by samy o sobě vyloučily let VLOS (dohlednost, mlha, nízká oblačnost, srážky)? Proč je pro pilota důležitější rozdíl T − Td než samotná teplota?",
             "Pick one report and decode it by hand group by group; does it agree with the table? Which groups alone would rule out a VLOS flight (visibility, fog, low cloud, precipitation)? Why is the difference T − Td more important to a pilot than the temperature alone?")),
         ("code", t('''
 c = met.dropna(subset=["základna BKN/OVC m"])
@@ -159,7 +159,7 @@ plt.axline((0, 0), slope=1, color="gray", ls=":")
 plt.xlabel("125 m · (T − Td)"); plt.ylabel("reported BKN/OVC base (m)"); plt.title(f"{len(c)} reports with BKN/OVC cloud"); plt.show()
 ''')),
         ("task", t(
-            "Jak dobře odhad 125 m · (T − Td) odpovídá skutečně nahlášené základně? Odhad platí pro kupovitou oblačnost v dobře promíchané vrstvě za dne. Najdi zprávy, kde selhává, a vysvětli proč (noc, vrstevnatá oblačnost, inverze, oblačnost z jiné vzduchové hmoty).",
+            "Jak dobře odhad 125 m · (T − Td) odpovídá skutečně nahlášené základně? Odhad platí pro kupovitou oblačnost v dobře promíchané vrstvě za dne. Najděte zprávy, kde selhává, a vysvětlete proč (noc, vrstevnatá oblačnost, inverze, oblačnost z jiné vzduchové hmoty).",
             "How well does the estimate 125 m · (T − Td) match the reported cloud base? The estimate holds for cumulus in a well-mixed daytime layer. Find reports where it fails and explain why (night, stratiform cloud, inversion, cloud from another air mass).")),
         ("md", t(
             "## 3. Vítr ve výšce letu nad jiným terénem\n\nLetiště měří vítr v 10 m nad trávou (délka drsnosti z0 = 0,03 m). Ve výšce promíchání 60 m je vliv povrchu malý, tam vítr přeneseme na místo letu s jinou drsností z0 a posunutím nulové roviny d (Wieringa 1986). Platí pro neutrální zvrstvení (vítr, oblačno); za slunečného dne nebo v noci se profil liší.",
@@ -219,7 +219,7 @@ print(f"Open-Meteo for @PLACE_EN@: wind ratio 80 m / 10 m median {ratio80.median
 print(f"our profile over a field: {wind_at(80, 1.0, 0.03, 0) / 1.0:.2f}, over a suburb: {wind_at(80, 1.0, 0.5, 6) / wind_at(10, 1.0, 0.5, 6):.2f}")
 ''')),
         ("task", t(
-            "Proč nad lesem vychází ve 30 m slabší průměrný vítr než nad vodou, ale ve 100 m skoro stejný? Kolega říká: „Letiště hlásí 6 m/s, dron snese 12 m/s, máme dvojnásobnou rezervu.“ Nastav `u10 = 6` a odpověz mu čísly pro výšku 100 m. Jak se poměr 80 m / 10 m z modelu Open-Meteo liší od našeho profilu a proč (zvrstvení během dne a noci)?",
+            "Proč nad lesem vychází ve 30 m slabší průměrný vítr než nad vodou, ale ve 100 m skoro stejný? Kolega říká: „Letiště hlásí 6 m/s, dron snese 12 m/s, máme dvojnásobnou rezervu.“ Nastavte `u10 = 6` a odpovězte mu čísly pro výšku 100 m. Jak se poměr 80 m / 10 m z modelu Open-Meteo liší od našeho profilu a proč (zvrstvení během dne a noci)?",
             "Why is the mean wind at 30 m weaker over forest than over water, but almost the same at 100 m? A colleague says: \"The airport reports 6 m/s, the drone handles 12 m/s, we have a twofold margin.\" Set `u10 = 6` and answer with numbers for 100 m. How does the 80 m / 10 m ratio from the Open-Meteo model differ from our profile and why (stability during day and night)?")),
         ("md", t(
             "## 4. Cesta zpět proti větru\n\nDron letí vůči vzduchu rychlostí V, vítr ve výšce letu má rychlost U. Na trase $D$ tam po větru a zpět proti větru trvá let\n\n$$\nt = \\frac{D}{V + U} + \\frac{D}{V - U}.\n$$",
@@ -240,7 +240,7 @@ plt.xlabel("wind at flight height U (m/s)"); plt.ylabel("out and back (min)"); p
 print(f"no wind {2 * D / V / 60:.1f} min; doubled at U = {V / np.sqrt(2):.1f} m/s")
 ''')),
         ("task", t(
-            "Odvoď ze vzorce, při jakém větru se čas tam a zpět zdvojnásobí (výsledek U = V/√2 vypisuje buňka). Proč nestačí, že průměrný vítr ve výšce letu je pod odolností dronu, když jsou nárazy (sloupec nárazy v METAR) o 30–50 % vyšší? Jak bys podle toho naplánoval trasu?",
+            "Odvoďte ze vzorce, při jakém větru se čas tam a zpět zdvojnásobí (výsledek U = V/√2 vypisuje buňka). Proč nestačí, že průměrný vítr ve výšce letu je pod odolností dronu, když jsou nárazy (sloupec nárazy v METAR) o 30–50 % vyšší? Jak byste podle toho naplánoval trasu?",
             "Derive from the formula at what wind the round-trip time doubles (the cell prints U = V/√2). Why is it not enough that the mean wind at flight height is below the drone's wind resistance when gusts (the gust column in METAR) are 30–50 % higher? How would you plan the route accordingly?")),
         ("md", t(
             "## 5. Semafor na příštích 48 hodin\n\nPro každou hodinu předpovědi z Open-Meteo pro místo letu rozhodneme: vítr ve 120 m a nárazy proti limitu dronu, srážky, dohlednost a riziko námrazy (teplota pod 1 °C a T − Td do 2 °C).",
@@ -273,7 +273,7 @@ colors = {"ok": "#cfe8cf", "caution": "#ffe7a3", "NO GO": "#f4b6b6"}
 out.style.apply(lambda r: [f"background-color: {colors[r['verdict']]}"] * len(r), axis=1)
 ''')),
         ("task", t(
-            "Kdy bys v příštích 48 hodinách letěl a co v ostatních hodinách rozhoduje? Porovnej předpověď s posledním TAF pro @TAF_ACC_CS@: shodují se? Nárazy ve 120 m jsme odhadli poměrem nárazů a větru v 10 m; proč je to hrubé a proč je výsledek spíš na straně bezpečnosti, nebo naopak? Nastav `limit = 10.7` (odolnost malého dronu do 250 g, např. DJI Mini 4 Pro). Co se změní?",
+            "Kdy byste v příštích 48 hodinách letěl a co v ostatních hodinách rozhoduje? Porovnejte předpověď s posledním TAF pro @TAF_ACC_CS@: shodují se? Nárazy ve 120 m jsme odhadli poměrem nárazů a větru v 10 m; proč je to hrubé a proč je výsledek spíš na straně bezpečnosti, nebo naopak? Nastavte `limit = 10.7` (odolnost malého dronu do 250 g, např. DJI Mini 4 Pro). Co se změní?",
             "When would you fly in the next 48 hours and what decides the other hours? Compare the forecast with the latest TAF for @TAF_EN@: do they agree? We estimated gusts at 120 m from the gust-to-wind ratio at 10 m; why is that rough, and is the result on the safe side or not? Set `limit = 10.7` (wind resistance of a small sub-250 g drone such as the DJI Mini 4 Pro). What changes?")),
         ("task", t(
             "+ Spolužáci mohou mít notebook pro jiné místo a jiná letiště (Roztoky a Praha; Brno-Bystrc a Brno-Tuřany; Hluboká a Linec). Porovnejte ve stejnou hodinu vítr z METAR, poměr větru 80 m / 10 m z Open-Meteo a výsledek semaforu. Proč se poměr liší podle místa a terénu?",

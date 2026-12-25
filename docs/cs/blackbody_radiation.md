@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Záření černého tělesa](https://openskylab.s
 
 ## O čem notebook je
 
-Laboratoř ukazuje Planckův zákon, Wienův posun, čtvrtou mocninu Stefanova–Boltzmannova zákona a vliv emisivity. Tady stejné vzorce použiješ na skutečný termální snímek Landsatu 8 z vlny veder 26. června 2019 a z digitálních čísel spočítáš teplotu povrchu Prahy.
+Laboratoř ukazuje Planckův zákon, Wienův posun, čtvrtou mocninu Stefanova–Boltzmannova zákona a vliv emisivity. Tady stejné vzorce použijete na skutečný termální snímek Landsatu 8 z vlny veder 26. června 2019 a z digitálních čísel spočítáte teplotu povrchu Prahy.
 
 ## Cíl
 
@@ -81,7 +81,7 @@ Parametry, které student mění:
 
 - `T_list = [300, 600, 900, 5772]`: teploty v K (krajina, kamna, požár, povrch Slunce)
 
-**Úkol 1.** Kolikrát vzroste celkový tok a kolikrát zář v 10,9 µm, když teplotu zdvojnásobíš z 300 na 600 K? Proč se obě čísla liší? Spočítej také, o kolik procent víc vyzáří asfalt o 45 °C než tráva o 25 °C.
+**Úkol 1.** Kolikrát vzroste celkový tok a kolikrát zář v 10,9 µm, když teplotu zdvojnásobíte z 300 na 600 K? Proč se obě čísla liší? Spočítejte také, o kolik procent víc vyzáří asfalt o 45 °C než tráva o 25 °C.
 
 ### 3. Skutečná scéna: z DN na jasovou teplotu
 
@@ -97,7 +97,7 @@ Parametry, které student mění:
 
 - `lon, lat, half = 14.42, 50.08, 8000`: střed výřezu (°) a poloviční šířka (m)
 
-**Úkol 2.** Najdi na mapě Vltavu, velké parky nebo lesy (Stromovka, Hvězda, Krč) a zastavěné plochy s halami. Jaké jasové teploty mají? Proč je rozdíl mezi vodou a střechami hal kolem poledne tak velký? Proč není jasová teplota totéž co teplota povrchu?
+**Úkol 2.** Najděte na mapě Vltavu, velké parky nebo lesy (Stromovka, Hvězda, Krč) a zastavěné plochy s halami. Jaké jasové teploty mají? Proč je rozdíl mezi vodou a střechami hal kolem poledne tak velký? Proč není jasová teplota totéž co teplota povrchu?
 
 ### 4. Emisivita
 
@@ -108,7 +108,7 @@ Parametry, které student mění:
 - `eps_soil, eps_veg, eps_water = 0.97, 0.99, 0.991`: emisivity
 - `T_true = 273.15 + 40`: skutečná teplota povrchu v K
 
-**Úkol 3.** Kde je oprava o emisivitu největší a proč? Zhruba o kolik kelvinů se senzor splete na každou setinu emisivity? Změň `eps_soil` na 0,95 (beton, asfalt) a sleduj, jak se změní oprava v zastavěných plochách.
+**Úkol 3.** Kde je oprava na emisivitu největší a proč? Zhruba o kolik kelvinů se senzor splete na každou setinu emisivity? Změňte `eps_soil` na 0,95 (beton, asfalt) a sledujte, jak se změní oprava v zastavěných plochách.
 
 ### 5. Odraz oblohy
 
@@ -122,7 +122,7 @@ Parametry, které student mění:
 
 - `T_surf = z_viz("T_surf", 273.15 + 27)`: teplota povrchu
 
-**Úkol 4.** Proč lesklý plech pod jasnou oblohou vypadá v termokameře mrazivě studený, i když má 27 °C? Proč při obloze stejně teplé jako povrch nehraje emisivita žádnou roli? Za jakého počasí bys proto plánoval termální snímkování střech?
+**Úkol 4.** Proč lesklý plech pod jasnou oblohou vypadá v termokameře mrazivě studený, i když má 27 °C? Proč při obloze stejně teplé jako povrch nehraje emisivita žádnou roli? Za jakého počasí byste proto plánoval termální snímkování střech?
 
 ### 6. Požár menší než pixel
 
@@ -132,9 +132,9 @@ Parametry, které student mění:
 
 - `T_fire = z_viz("T_fire", 900)`: teplota požáru v K
 
-**Úkol 5.** Při jakém podílu požáru se pixel ohřeje o 10 K ve 3,9 µm a při jakém v 10,9 µm? Jakou plochu to je v pixelu MODIS 1 × 1 km? Vysvětli rozdíl Wienovým zákonem. Proč algoritmy ve dne hlídají i odražené Slunce ve 3,9 µm?
+**Úkol 5.** Při jakém podílu požáru se pixel ohřeje o 10 K ve 3,9 µm a při jakém v 10,9 µm? Jakou plochu to je v pixelu MODIS 1 × 1 km? Vysvětlete rozdíl Wienovým zákonem. Proč algoritmy ve dne hlídají i odražené Slunce ve 3,9 µm?
 
-**Rozšíření (nepovinné).** Porovnej se spolužákem, který spustil notebook pro jiné místo a den: jaký rozsah jasových teplot vyšel jemu? Kolik z rozdílu může jít na vrub jiného dne a hodiny, jiné výšky Slunce a jiného složení krajiny?
+**Rozšíření (nepovinné).** Porovnejte se spolužákem, který spustil notebook pro jiné místo a den: jaký rozsah jasových teplot vyšel jemu? Kolik z rozdílu může jít na vrub jiného dne a hodiny, jiné výšky Slunce a jiného složení krajiny?
 
 ## Co je potřeba
 

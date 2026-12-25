@@ -8,7 +8,7 @@ META = {
               "en": "Where may I fly, advanced: zone geometry, a map of allowed height, flight levels and the AIRAC cycle"},
     "visual": {"cs": "Kde a jak smím létat", "en": "Where and how may I fly"},
     "lead": {
-        "cs": "Pokročilá verze notebooku o zeměpisných zónách UAS. Na aktuálních datech ŘLP zjistíš, které zóny se dronu podle svislých hranic vůbec týkají, sestavíš mapu povolené výšky letu kolem Brna z gridových sítí, spočítáš ze zpráv METAR, jak vysoko ve skutečnosti leží letové hladiny, zkontroluješ data platnosti zón proti cyklu AIRAC a nakreslíš svislý řez zónami z Bystrce na letiště Tuřany nad skutečným terénem. Je to výuková pomůcka, ne právní posouzení: před letem vždy ověř zóny v aplikaci DroneMap a podmínky v opatřeních obecné povahy ÚCL.",
+        "cs": "Pokročilá verze notebooku o zeměpisných zónách UAS. Na aktuálních datech ŘLP zjistíte, které zóny se dronu podle svislých hranic vůbec týkají, sestavíte mapu povolené výšky letu kolem Brna z gridových sítí, spočítáte ze zpráv METAR, jak vysoko ve skutečnosti leží letové hladiny, zkontrolujete data platnosti zón proti cyklu AIRAC a nakreslíte svislý řez zónami z Bystrce na letiště Tuřany nad skutečným terénem. Je to výuková pomůcka, ne právní posouzení: před letem vždy ověřte zóny v aplikaci DroneMap a podmínky v opatřeních obecné povahy ÚCL.",
         "en": "The advanced version of the notebook on UAS geographical zones. On current ŘLP data you find out which zones concern a drone at all according to their vertical limits, build a map of allowed flight height around Brno from the grids, compute from METAR reports how high flight levels really are, check the effective dates of zones against the AIRAC cycle and draw a vertical cross-section of the zones from Bystrc to Tuřany airport over the real terrain. This is a teaching aid, not legal advice: before a flight always check the zones in the DroneMap app and the conditions in the CAA measures of general nature (OOP).",
     },
     "goal": {
@@ -180,7 +180,7 @@ print(lim.to_string(index=False))
 print(lim.groupby("lower limit")["features"].sum().to_string())
 ''')),
         ("task", t(
-            "Kolik prvků začíná u země a kolik až ve výšce? Které vrstvy začínají vysoko a proč se dronu ve 120 m v nížině netýkají? Najdi zóny, které dron zasáhnou jen na horách, a urči, nad jakou nadmořskou výškou terénu. Nastav DRONE_AGL na 50 m a 150 m: co se změní? Proč nestačí znát jen vodorovnou hranici zóny?",
+            "Kolik prvků začíná u země a kolik až ve výšce? Které vrstvy začínají vysoko a proč se dronu ve 120 m v nížině netýkají? Najděte zóny, které dron zasáhnou jen na horách, a určete, nad jakou nadmořskou výškou terénu. Nastavte DRONE_AGL na 50 m a 150 m: co se změní? Proč nestačí znát jen vodorovnou hranici zóny?",
             "How many features start at the ground and how many only at height? Which layers start high, and why do they not concern a drone at 120 m in the lowlands? Find the zones that reach a drone only in the mountains and determine above what terrain altitude. Set DRONE_AGL to 50 m and 150 m: what changes? Why is it not enough to know only the horizontal boundary of a zone?")),
         ("md", t(
             "## 3. Mapa povolené výšky kolem Brna\n\nGridové sítě GRID_CTR (kolem řízených letišť, buňky 30″) a GRID_ATZ (letištní provozní zóny neřízených letišť, buňky 15″) udávají v každé buňce, do jaké výšky nad terénem je let povolen bez dalšího souhlasu. Území vzorkujeme po 7,5″, takže každý bod leží uvnitř jedné buňky. Vedle toho spočítáme, kolik zón od země (GND) se v bodě překrývá.",
@@ -249,7 +249,7 @@ ax[1].set_title("number of zones from the ground overlapping at a point")
 plt.show()
 ''')),
         ("task", t(
-            "Jaký podíl území smíš podle sítí přeletět ve 120 m, jaký jen do 30 m a kde nesmíš vůbec? Kde je povolená výška 0 m a proč právě tam (porovnej s polohou letiště Tuřany, letiště Medlánky a heliportů v pravé mapě)? Znamená šedé území mimo síť, že tam smíš letět bez omezení? Vzpomeň na velké vrstvy, které jsme nestáhli.",
+            "Jaký podíl území smíte podle sítí přeletět ve 120 m, jaký jen do 30 m a kde nesmíte vůbec? Kde je povolená výška 0 m a proč právě tam (porovnejte s polohou letiště Tuřany, letiště Medlánky a heliportů v pravé mapě)? Znamená šedé území mimo síť, že tam smíte letět bez omezení? Vzpomeňte na velké vrstvy, které jsme nestáhli.",
             "What share of the area may you fly over at 120 m according to the grids, what share only up to 30 m, and where may you not fly at all? Where is the allowed height 0 m, and why there (compare with the position of Tuřany airport, Medlánky airfield and the heliports in the right map)? Does the grey area outside the grid mean you may fly there without restrictions? Remember the large layers we did not download.")),
         ("md", t(
             "## 4. Jak vysoko je letová hladina?\n\nLetová hladina FL je tlaková výška ve stovkách stop při standardním tlaku 1013,25 hPa. Skutečná nadmořská výška hladiny závisí na tlaku u země (QNH) a na teplotě vzduchu: v teplém vzduchu leží výš, ve studeném níž. Vezmeme QNH a teplotu ze zpráv METAR za posledních 7 dní a spočítáme skutečnou výšku hladin, které jsou dolní hranicí prostorů LKR320A.",
@@ -306,7 +306,7 @@ ax.set_ylabel("true altitude (m a.s.l.)"); ax.legend(); ax.grid(alpha=0.3); ax.s
 plt.show()
 ''')),
         ("task", t(
-            "O kolik metrů se během týdne měnila skutečná výška FL65 a FL95? Co ji ovlivňuje víc, QNH, nebo teplota? Spočítej, kolik metrů výšky odpovídá změně QNH o 1 hPa. Jak vysoko nad Děvínem (asi 550 m n. m.) začíná prostor LKTB4 (FL65) v nejnižším a nejvyšším případě? Proč se v letectví vyšší hranice udávají letovými hladinami, i když jejich skutečná výška kolísá?",
+            "O kolik metrů se během týdne měnila skutečná výška FL65 a FL95? Co ji ovlivňuje víc, QNH, nebo teplota? Spočítejte, kolik metrů výšky odpovídá změně QNH o 1 hPa. Jak vysoko nad Děvínem (asi 550 m n. m.) začíná prostor LKTB4 (FL65) v nejnižším a nejvyšším případě? Proč se v letectví vyšší hranice udávají letovými hladinami, i když jejich skutečná výška kolísá?",
             "By how many metres did the true altitude of FL65 and FL95 change during the week? What affects it more, QNH or temperature? Compute how many metres of height correspond to a change of QNH by 1 hPa. How high above Děvín (about 550 m a.s.l.) does the LKTB4 area (FL65) start in the lowest and the highest case? Why are higher limits in aviation given as flight levels, although their true altitude varies?")),
         ("md", t(
             "## 5. Kdy zóny platí: cyklus AIRAC\n\nZměny leteckých informací nabývají účinnosti v pevných dnech cyklu AIRAC, které se opakují po 28 dnech, a ŘLP aktualizuje data zón v návaznosti na tento cyklus. Každý prvek zóny má datum platnosti (effective_date). Zjistíme, která data platnosti jsou data AIRAC.",
@@ -339,7 +339,7 @@ nxt = AIRAC_REF + pd.Timedelta(days=28 * ((today - AIRAC_REF).days // 28 + 1))
 print(f"today {today:%Y-%m-%d}, next AIRAC date {nxt:%Y-%m-%d}")
 ''')),
         ("task", t(
-            "Která data platnosti odpovídají cyklu AIRAC a která ne? Které vrstvy se měnily nejčastěji a proč právě ty? Zóna OOPUAS-0055 má datum mimo cyklus: najdi na stránce ŘLP nebo v DroneMap, o jakou zónu jde, a vysvětli, proč může vzniknout mimo cyklus. Kdy je příští datum AIRAC a co uděláš před letem po tomto datu?",
+            "Která data platnosti odpovídají cyklu AIRAC a která ne? Které vrstvy se měnily nejčastěji a proč právě ty? Zóna OOPUAS-0055 má datum mimo cyklus: najděte na stránce ŘLP nebo v DroneMap, o jakou zónu jde, a vysvětlete, proč může vzniknout mimo cyklus. Kdy je příští datum AIRAC a co uděláte před letem po tomto datu?",
             "Which effective dates match the AIRAC cycle and which do not? Which layers changed most often, and why those? The OOPUAS-0055 zone has a date outside the cycle: find on the ŘLP page or in DroneMap what zone it is, and explain why it can be created outside the cycle. When is the next AIRAC date, and what do you do before a flight after that date?")),
         ("md", t(
             "## 6. Svislý řez zónami\n\nNa přímce z Bystrce na letiště Brno-Tuřany navzorkujeme terén z DMR 5G po 25 m a pro každou zónu, kterou přímka protíná, převedeme dolní a horní hranici na nadmořskou výšku (AGL nad terénem, FL jako ve standardní atmosféře). Černá čára je terén plus povolená výška z gridových sítí.",
@@ -432,9 +432,9 @@ ok = np.nan_to_num(grid_h, nan=120) >= FLIGHT_AGL
 print(f"a flight at {FLIGHT_AGL} m above ground is possible according to the grids along {100 * ok.mean():.0f} % of the profile; terrain {terr.min():.0f}–{terr.max():.0f} m a.s.l.")
 ''')),
         ("task", t(
-            "Na kolika procentech délky profilu smíš podle sítí letět ve 120 m nad terénem a kde povolená výška klesá k nule? Které zóny profil protíná od země a které začínají vysoko nad dronem? Nastav FLIGHT_AGL na 50 m: jak se výsledek změní? Proč pro let dronu nestačí znát jen zóny, do kterých padá místo startu?",
+            "Na kolika procentech délky profilu smíte podle sítí letět ve 120 m nad terénem a kde povolená výška klesá k nule? Které zóny profil protíná od země a které začínají vysoko nad dronem? Nastavte FLIGHT_AGL na 50 m: jak se výsledek změní? Proč pro let dronu nestačí znát jen zóny, do kterých padá místo startu?",
             "Along what percentage of the profile may you fly at 120 m above ground according to the grids, and where does the allowed height drop to zero? Which zones does the profile cross from the ground and which start high above the drone? Set FLIGHT_AGL to 50 m: how does the result change? Why is it not enough for a drone flight to know only the zones the take-off site falls into?")),
         ("task", t(
-            "+ Nastav BBOX, A, B a STATION na okolí letiště Václava Havla (STATION = \"LKPR\", konec profilu 50,10° s. š., 14,26° v. d.) a porovnej mapu povolené výšky a svislý řez s Brnem.",
+            "+ Nastavte BBOX, A, B a STATION na okolí letiště Václava Havla (STATION = \"LKPR\", konec profilu 50,10° s. š., 14,26° v. d.) a porovnejte mapu povolené výšky a svislý řez s Brnem.",
             "+ Set BBOX, A, B and STATION to the area around Václav Havel Airport (STATION = \"LKPR\", end of the profile 50.10° N, 14.26° E) and compare the map of allowed height and the cross-section with Brno.")),
     ]

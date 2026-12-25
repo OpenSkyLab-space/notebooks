@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Vlícovací body a přesnost](https://openskylab.
 
 ## O čem notebook je
 
-Laboratoř simuluje, jak rozmístění vlícovacích bodů a způsob georeferencování ovlivní přesnost mapy z dronu. Tady stejné principy ověříš na skutečných bodech bodového pole ČÚZK: každý bod má souřadnice z GNSS v ETRS89 a zároveň souřadnice v S-JTSK a nadmořskou výšku v Bpv. Převod mezi systémy odhadneš z několika vlícovacích bodů a jeho přesnost změříš na ostatních, nezávislých kontrolních bodech. Je to stejná úloha jako georeferencování bloku snímků, jen na území desítek kilometrů.
+Laboratoř simuluje, jak rozmístění vlícovacích bodů a způsob georeferencování ovlivní přesnost mapy z dronu. Tady stejné principy ověříte na skutečných bodech bodového pole ČÚZK: každý bod má souřadnice z GNSS v ETRS89 a zároveň souřadnice v S-JTSK a nadmořskou výšku v Bpv. Převod mezi systémy odhadnete z několika vlícovacích bodů a jeho přesnost změříte na ostatních, nezávislých kontrolních bodech. Je to stejná úloha jako georeferencování bloku snímků, jen na území desítek kilometrů.
 
 ## Cíl
 
@@ -49,7 +49,7 @@ Parametry, které student mění:
 
 - `LAYOUT = "shluk v rohu"`: jedno z rozmístění výše
 
-**Úkol 1.** Pro „shluk v rohu“ porovnej RMSE_H na vlícovacích a na kontrolních bodech. Proč jsou odchylky na vlícovacích bodech tak malé a proč z nich nelze vykázat přesnost? Kde na mapě rostou odchylky kontrolních bodů? Pak zvol „rohy + střed“: proč je teď odchylka na vlícovacích bodech větší než na kontrolních?
+**Úkol 1.** Pro „shluk v rohu“ porovnejte RMSE_H na vlícovacích a na kontrolních bodech. Proč jsou odchylky na vlícovacích bodech tak malé a proč z nich nelze vykázat přesnost? Kde na mapě rostou odchylky kontrolních bodů? Pak zvolte „rohy + střed“: proč je teď odchylka na vlícovacích bodech větší než na kontrolních?
 
 ### 3. Porovnání rozmístění, polohy i výšky
 
@@ -63,7 +63,7 @@ kde $\zeta$ je výšková anomálie (v okolí Prahy kolem 44–46 m). Když z vl
 
 Z jediného vlícovacího bodu lze polohově odhadnout jen posun. UTM a S-JTSK jsou ale vůči sobě pootočené a mají jiné měřítko, proto tu chyba vyjde v kilometrech. U bloku snímků z RTK nebo PPK je natočení i měřítko dané už polohami snímků.
 
-**Úkol 2.** Které rozmístění je nejlepší polohově a které výškově? Proč body „jen podél linie“ polohu ještě drží, ale rovinu výšek (náklon) neurčí? Co dělá jediný bod ve středu a k čemu se přesto hodí, když máš RTK nebo PPK? Proč by záměna elipsoidické a nadmořské výšky byla v ČR chyba desítek metrů?
+**Úkol 2.** Které rozmístění je nejlepší polohově a které výškově? Proč body „jen podél linie“ polohu ještě drží, ale rovinu výšek (náklon) neurčí? Co dělá jediný bod ve středu a k čemu se přesto hodí, když máte RTK nebo PPK? Proč by záměna elipsoidické a nadmořské výšky byla v ČR chyba desítek metrů?
 
 ### 4. Kolik kontrolních bodů?
 
@@ -86,7 +86,7 @@ Parametry, které student mění:
 - `N_GCP = [3, 4, 6, 8, 12, 20, 40]`: počty vlícovacích bodů
 - `REPEAT = 200`: počet losování pro každý počet
 
-**Úkol 4.** Která transformace je nejlepší se 3–4 body a která se 40 body? Proč je afinní transformace při všech počtech o něco horší než Helmertova, kdežto polynom 2. stupně je od 8 bodů výrazně lepší? Co to říká o tvaru skutečného rozdílu mezi S-JTSK a UTM? Porovnej 90. percentil polynomu se 6 body s mediánem: jak riskantní je model, který má skoro tolik parametrů jako podmínek? Podle čeho bys v praxi volil model transformace nebo počet parametrů autokalibrace kamery?
+**Úkol 4.** Která transformace je nejlepší se 3–4 body a která se 40 body? Proč je afinní transformace při všech počtech o něco horší než Helmertova, kdežto polynom 2. stupně je od 8 bodů výrazně lepší? Co to říká o tvaru skutečného rozdílu mezi S-JTSK a UTM? Porovnejte 90. percentil polynomu se 6 body s mediánem: jak riskantní je model, který má skoro tolik parametrů jako podmínek? Podle čeho byste v praxi volil model transformace nebo počet parametrů autokalibrace kamery?
 
 ## Co je potřeba
 

@@ -8,7 +8,7 @@ META = {
               "en": "From pixel to class, advanced: time series, spatial validation and area estimates"},
     "visual": {"cs": "Od pixelu ke třídě", "en": "From pixel to class"},
     "lead": {
-        "cs": "Pokročilá verze notebooku ke klasifikaci. Místo jednoho snímku pracuješ se třemi snímky Sentinel-2 z jara, léta a podzimu 2024 u Roztok, klasifikátor minimální vzdálenosti si napíšeš sám, přesnost ověříš prostorovou validací a plochy tříd odhadneš i s nejistotou, jak se to dělá v praxi. Část kódu doplňuješ sám.",
+        "cs": "Pokročilá verze notebooku ke klasifikaci. Místo jednoho snímku pracujete se třemi snímky Sentinel-2 z jara, léta a podzimu 2024 u Roztok, klasifikátor minimální vzdálenosti si napíšete sám, přesnost ověříte prostorovou validací a plochy tříd odhadnete i s nejistotou, jak se to dělá v praxi. Část kódu doplňujete sám.",
         "en": "The advanced version of the classification notebook. Instead of one image you work with three Sentinel-2 images from spring, summer and autumn 2024 near Roztoky, write the minimum distance classifier yourself, check accuracy with spatial validation and estimate class areas with their uncertainty, as is done in practice. Part of the code you write yourself.",
     },
     "goal": {
@@ -129,10 +129,10 @@ for a in ax: a.axis("off")
 plt.show()
 ''')),
         ("md", t(
-            "## 2. Příznaky z časové řady\n\nZ každého snímku vezmeme odrazivost deseti pásem a tři indexy: NDVI (zeleň), NDWI (voda, McFeeters 1996) a NDMI (vlhkost listů). Se třemi snímky má každý pixel 39 příznaků. Indexy jsou ve slovníku `INDICES` jako funkce a můžeš přidat vlastní.",
+            "## 2. Příznaky z časové řady\n\nZ každého snímku vezmeme odrazivost deseti pásem a tři indexy: NDVI (zeleň), NDWI (voda, McFeeters 1996) a NDMI (vlhkost listů). Se třemi snímky má každý pixel 39 příznaků. Indexy jsou ve slovníku `INDICES` jako funkce a můžete přidat vlastní.",
             "## 2. Features from a time series\n\nFrom every image we take the reflectance of ten bands and three indices: NDVI (greenness), NDWI (water, McFeeters 1996) and NDMI (leaf moisture). With three images every pixel has 39 features. The indices are functions in the `INDICES` dictionary, and you can add your own.")),
         ("code", t('''
-INDICES = {                                                  # ◀ parametr: indexy počítané z každého snímku; přidej vlastní
+INDICES = {                                                  # ◀ parametr: indexy počítané z každého snímku; přidejte vlastní
     "NDVI": lambda r: (r["nir"] - r["red"]) / (r["nir"] + r["red"]),
     "NDWI": lambda r: (r["green"] - r["nir"]) / (r["green"] + r["nir"]),
     "NDMI": lambda r: (r["nir08"] - r["swir16"]) / (r["nir08"] + r["swir16"]),
@@ -183,10 +183,10 @@ ax = prof.T.plot(marker="o", color=COLORS, figsize=(7, 3.5)); ax.set(ylabel="med
 prof.round(2)
 ''')),
         ("task", t(
-            "Jak se mění medián NDVI louky a pole mezi dubnem, červencem a zářím a proč (osev, sklizeň, seč)? Proč je pro rozlišení pole a louky víc snímků lepší než jeden? Přidej do `INDICES` vlastní index, třeba NDRE = (nir − rededge1) / (nir + rededge1), spusť buňky znovu a v kroku 5 sleduj, jestli pomohl.",
+            "Jak se mění medián NDVI louky a pole mezi dubnem, červencem a zářím a proč (osev, sklizeň, seč)? Proč je pro rozlišení pole a louky víc snímků lepší než jeden? Přidejte do `INDICES` vlastní index, třeba NDRE = (nir − rededge1) / (nir + rededge1), spusťte buňky znovu a v kroku 5 sledujte, jestli pomohl.",
             "How does the median NDVI of grassland and cropland change between April, July and September, and why (sowing, harvest, mowing)? Why are several images better than one for telling cropland from grassland? Add your own index to `INDICES`, for example NDRE = (nir − rededge1) / (nir + rededge1), run the cells again and watch in step 5 whether it helped.")),
         ("md", t(
-            "## 3. Vlastní klasifikátor minimální vzdálenosti\n\nKlasifikátor minimální vzdálenosti přiřadí pixel třídě, jejíž střed (průměrný vektor příznaků) je nejblíž. Napíšeme ho v numpy na pár řádků a ověříme, že dává totéž co `NearestCentroid` ze scikit-learn. Trénujeme na severní polovině výřezu, testujeme na jižní. Větev pro Mahalanobisovu vzdálenost, která bere v úvahu rozptyl a korelace příznaků uvnitř třídy, doplníš sám.",
+            "## 3. Vlastní klasifikátor minimální vzdálenosti\n\nKlasifikátor minimální vzdálenosti přiřadí pixel třídě, jejíž střed (průměrný vektor příznaků) je nejblíž. Napíšeme ho v numpy na pár řádků a ověříme, že dává totéž co `NearestCentroid` ze scikit-learn. Trénujeme na severní polovině výřezu, testujeme na jižní. Větev pro Mahalanobisovu vzdálenost, která bere v úvahu rozptyl a korelace příznaků uvnitř třídy, doplníte sám.",
             "## 3. Your own minimum distance classifier\n\nThe minimum distance classifier assigns a pixel to the class whose centre (mean feature vector) is nearest. We write it in a few lines of numpy and check that it gives the same as `NearestCentroid` from scikit-learn. We train on the northern half of the window and test on the southern half. You write the branch for the Mahalanobis distance, which takes the spread and correlation of features within a class into account, yourself.")),
         ("code", t('''
 rng = np.random.default_rng(0)
@@ -206,7 +206,7 @@ def min_distance(X_train, y_train, X_test, metric="euclid"):
     if metric == "euclid":
         d = ((X_test[:, None, :] - centres[None, :, :]) ** 2).sum(2)
     elif metric == "mahalanobis":
-        raise NotImplementedError("doplň: kovarianční matice každé třídy, její inverze a vzdálenost (x − μ)ᵀ Σ⁻¹ (x − μ)")
+        raise NotImplementedError("doplňte: kovarianční matice každé třídy, její inverze a vzdálenost (x − μ)ᵀ Σ⁻¹ (x − μ)")
     return d.argmin(1)
 
 metric = "euclid"                 # ◀ parametr: "euclid", nebo po doplnění "mahalanobis"
@@ -244,7 +244,7 @@ qda = QuadraticDiscriminantAnalysis(reg_param=1e-3).fit(Xs[train], y[train])
 print(f"maximum likelihood (QDA) for comparison: {qda.score(Xs[~train], y[~train]):.1%}")
 ''')),
         ("task", t(
-            "Doplň ve funkci `min_distance` větev `mahalanobis` (kovarianční matice každé třídy z trénovacích pixelů, `np.linalg.inv`, vzdálenost (x − μ)ᵀ Σ⁻¹ (x − μ)) a nastav `metric = \"mahalanobis\"`. Jak se výsledek srovná s eukleidovskou vzdáleností a s QDA? QDA je maximální věrohodnost: proč se od tvé Mahalanobisovy vzdálenosti přesto liší (člen s ln |Σ| a apriorní pravděpodobnosti)? Proč je u eukleidovské vzdálenosti nutná standardizace? Zkus ji vypnout (`Xs = X`).",
+            "Doplňte ve funkci `min_distance` větev `mahalanobis` (kovarianční matice každé třídy z trénovacích pixelů, `np.linalg.inv`, vzdálenost (x − μ)ᵀ Σ⁻¹ (x − μ)) a nastavte `metric = \"mahalanobis\"`. Jak se výsledek srovná s eukleidovskou vzdáleností a s QDA? QDA je maximální věrohodnost: proč se od vaší Mahalanobisovy vzdálenosti přesto liší (člen s ln |Σ| a apriorní pravděpodobnosti)? Proč je u eukleidovské vzdálenosti nutná standardizace? Zkuste ji vypnout (`Xs = X`).",
             "Write the `mahalanobis` branch in `min_distance` (covariance matrix of each class from the training pixels, `np.linalg.inv`, distance (x − μ)ᵀ Σ⁻¹ (x − μ)) and set `metric = \"mahalanobis\"`. How does the result compare with the Euclidean distance and with QDA? QDA is maximum likelihood: why does it still differ from your Mahalanobis distance (the ln |Σ| term and the prior probabilities)? Why is standardisation needed for the Euclidean distance? Try switching it off (`Xs = X`).")),
         ("md", t(
             "## 4. Náhodná, nebo prostorová validace?\n\nSousední pixely si jsou podobné. Když vzorek rozdělíme na trénovací a testovací náhodně, testovací pixel má často souseda v tréninku a přesnost vyjde příliš dobře. Prostorová validace dělí vzorek po čtvercích: celý čtverec je buď v tréninku, nebo v testu (Roberts a kol. 2017). Porovnáme náhodné rozdělení, čtverce a rozdělení na sever a jih.",
@@ -273,7 +273,7 @@ print(f"squares with at least one sample pixel: {len(np.unique(blocks))}")
 pd.DataFrame({k: {"mean": v.mean(), "min": v.min(), "max": v.max()} for k, v in cv.items()}).T.round(3)
 ''')),
         ("task", t(
-            "Proč vychází náhodné rozdělení nejlépe a rozdělení sever × jih nejhůř? Nastav `BLOCK_M` na 200 a 1000 m: jak se mění průměr a rozptyl přesnosti a proč? Kterému číslu bys věřil, kdyby se mapa měla použít na sousedním území, a které bys uvedl ve zprávě?",
+            "Proč vychází náhodné rozdělení nejlépe a rozdělení sever × jih nejhůř? Nastavte `BLOCK_M` na 200 a 1000 m: jak se mění průměr a rozptyl přesnosti a proč? Kterému číslu byste věřil, kdyby se mapa měla použít na sousedním území, a které byste uvedl ve zprávě?",
             "Why does the random split come out best and the north × south split worst? Set `BLOCK_M` to 200 and 1000 m: how do the mean and spread of accuracy change and why? Which number would you trust if the map were to be used in a neighbouring area, and which would you report?")),
         ("md", t(
             "## 5. Co přinese který snímek\n\nPrůběh v čase odliší třídy, které jsou v jednom okamžiku podobné. Spočítáme přesnost náhodného lesa (prostorová validace po čtvercích) pro každý snímek zvlášť, pro dvojice i pro všechny tři, a míru F1 každé třídy pro letní snímek a pro všechny tři.",
@@ -312,7 +312,7 @@ for label, cols in [(f"only {DAYS[1][5:]}", one), ("all images", allc)]:
 pd.DataFrame(f1, index=names).round(2)
 ''')),
         ("task", t(
-            "Který samotný snímek je nejlepší a která dvojice? O kolik pomohly všechny tři snímky a u které třídy nejvíc? Vysvětli to grafem NDVI z kroku 2. Kdy by další snímek už nepomohl a co by pak pomohlo víc (jiné příznaky, lepší reference, víc trénovacích pixelů)?",
+            "Který samotný snímek je nejlepší a která dvojice? O kolik pomohly všechny tři snímky a u které třídy nejvíc? Vysvětlete to grafem NDVI z kroku 2. Kdy by další snímek už nepomohl a co by pak pomohlo víc (jiné příznaky, lepší reference, víc trénovacích pixelů)?",
             "Which single image is best, and which pair? How much did all three images help, and for which class most? Explain it with the NDVI plot from step 2. When would another image no longer help, and what would help more then (other features, a better reference, more training pixels)?")),
         ("md", t(
             "## 6. Mapa a odhad ploch s nejistotou\n\nPlocha třídy spočítaná z mapy (počet pixelů krát plocha pixelu) je zatížená chybami klasifikace. Dobrá praxe (Olofsson a kol. 2014) je odhadnout plochu z náhodného vzorku kontrolních pixelů vybraného zvlášť v každé třídě mapy (stratifikovaný výběr) a uvést interval spolehlivosti. Mapu vytvoříme z poloviny čtverců a plochy odhadneme na zbytku území. Referencí je tu WorldCover, který máme pro všechny pixely, takže můžeme odhad porovnat se skutečným součtem.",
@@ -381,9 +381,9 @@ plt.show()
 out.round(2)
 ''')),
         ("task", t(
-            "Které třídy mapa nadhodnocuje a které podhodnocuje? Je blíž součtu WorldCoveru plocha z mapy, nebo odhad ze vzorku, a leží součet v intervalu ±95 %? Nastav `n_h` na 30 a 300: jak se mění interval a proč? V praxi referenci pro všechny pixely nemáš: proč pak plocha z mapy nestačí? A proč ani WorldCover není „pravda“ (jeho celková přesnost je kolem 77 %, Zanaga a kol. 2022)?",
+            "Které třídy mapa nadhodnocuje a které podhodnocuje? Je blíž součtu WorldCoveru plocha z mapy, nebo odhad ze vzorku, a leží součet v intervalu ±95 %? Nastavte `n_h` na 30 a 300: jak se mění interval a proč? V praxi referenci pro všechny pixely nemáte: proč pak plocha z mapy nestačí? A proč ani WorldCover není „pravda“ (jeho celková přesnost je kolem 77 %, Zanaga a kol. 2022)?",
             "Which classes does the map overestimate and which does it underestimate? Is the WorldCover total closer to the map area or to the sample estimate, and does it fall inside the ±95 % interval? Set `n_h` to 30 and 300: how does the interval change and why? In practice you do not have a reference for every pixel: why is the map area not enough then? And why is not even WorldCover the “truth” (its overall accuracy is about 77 %, Zanaga et al. 2022)?")),
         ("task", t(
-            "+ Vyzkoušej jiné místo: najdi v katalogu Earth Search tři bezoblačné snímky jednoho roku (jaro, léto, podzim), změň `DATES`, `LON` a `LAT` a podle zeměpisné polohy i dlaždici WorldCover v proměnné `WORLDCOVER` (dlaždice 3 × 3°, např. N48E015 pro Moravu). Vyjdou závěry kroků 4 až 6 stejně?",
+            "+ Vyzkoušejte jiné místo: najděte v katalogu Earth Search tři bezoblačné snímky jednoho roku (jaro, léto, podzim), změňte `DATES`, `LON` a `LAT` a podle zeměpisné polohy i dlaždici WorldCover v proměnné `WORLDCOVER` (dlaždice 3 × 3°, např. N48E015 pro Moravu). Vyjdou závěry kroků 4 až 6 stejně?",
             "+ Try another place: find three cloud-free images of one year (spring, summer, autumn) in the Earth Search catalogue, change `DATES`, `LON` and `LAT`, and the WorldCover tile in the `WORLDCOVER` variable according to the location (3 × 3° tiles, e.g. N48E015 for Moravia). Do the conclusions of steps 4 to 6 hold?")),
     ]

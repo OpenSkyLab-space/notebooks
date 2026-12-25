@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Proč dron letí](https://openskylab.space/edu_vi
 
 ## O čem notebook je
 
-Pokročilá verze notebooku o letu dronu. Mavic 3E podle výrobce visí 38 minut, ale stálou rychlostí 32,4 km/h letí 45 minut: v dopředném letu tedy potřebuje méně výkonu než na místě. Sestavíš model výkonu z teorie hybnosti, nakalibruješ ho na tyto dva údaje a použiješ ho na nejlepší rychlost pro výdrž a dolet, na skutečný vítr ve 120 m za poslední tři měsíce, na hustotu vzduchu a na let těsně nad zemí.
+Pokročilá verze notebooku o letu dronu. Mavic 3E podle výrobce visí 38 minut, ale stálou rychlostí 32,4 km/h letí 45 minut: v dopředném letu tedy potřebuje méně výkonu než na místě. Sestavíte model výkonu z teorie hybnosti, nakalibrujete ho na tyto dva údaje a použijete ho na nejlepší rychlost pro výdrž a dolet, na skutečný vítr ve 120 m za poslední tři měsíce, na hustotu vzduchu a na let těsně nad zemí.
 
 ## Cíl
 
@@ -32,7 +32,7 @@ Parametry, které student mění:
 - `FM = 0.60`: účinnost rotoru při visení (figure of merit)
 - `V_TIP = 90.0`: obvodová rychlost konce listu (m/s), odhad
 
-**Úkol 1.** Proč indukovaný výkon s rychlostí klesá a škodlivý roste? Při jaké rychlosti má dron nejdelší výdrž a při jaké největší dolet, a proč to nejsou stejné rychlosti? Je ekvivalentní plocha odporu f věrohodná pro dron velikosti Mavicu (odhadni čelní plochu trupu a součinitel odporu kolem 1)? Změň `FM` na 0,5 a 0,7: jak se změní kalibrace a výsledné rychlosti?
+**Úkol 1.** Proč indukovaný výkon s rychlostí klesá a škodlivý roste? Při jaké rychlosti má dron nejdelší výdrž a při jaké největší dolet, a proč to nejsou stejné rychlosti? Je ekvivalentní plocha odporu f věrohodná pro dron velikosti Mavicu (odhadněte čelní plochu trupu a součinitel odporu kolem 1)? Změňte `FM` na 0,5 a 0,7: jak se změní kalibrace a výsledné rychlosti?
 
 ### 3. Let proti větru
 
@@ -49,7 +49,7 @@ Parametry, které student mění:
 - `LAT, LON = 50.152, 14.392`: místo (Roztoky)
 - `WIND_LIMIT = 12.0`: odolnost vůči větru podle výrobce (m/s)
 
-**Úkol 3.** Jak se liší vítr v 10 a ve 120 m a co to znamená, když vítr odhaduješ u země před vzletem? V kolika procentech denních hodin by vítr ve 120 m překročil odolnost dronu? O kolik procent víc energie na kilometr spotřebuje typický návrat proti větru proti bezvětří a co z toho plyne pro rezervu baterie?
+**Úkol 3.** Jak se liší vítr v 10 a ve 120 m a co to znamená, když vítr odhadujete u země před vzletem? V kolika procentech denních hodin by vítr ve 120 m překročil odolnost dronu? O kolik procent víc energie na kilometr spotřebuje typický návrat proti větru proti bezvětří a co z toho plyne pro rezervu baterie?
 
 ### 5. Hustota vzduchu
 
@@ -59,15 +59,15 @@ Parametry, které student mění:
 
 - `RHO_MOUNTAIN = 0.90`: hustota pro vysoké hory (kg/m³), zhruba 2600 m n. m.
 
-**Úkol 4.** O kolik se v řidším vzduchu zkrátí doba visení a jak se posunou rychlosti nejdelší výdrže a největšího doletu? Proč se dolet v horách téměř nemění, i když výkon roste? (Porovnej, jak na hustotě závisí indukovaný a škodlivý výkon.) Co by se stalo, kdyby dron ve stejných horách nesl náklad, který zvýší hmotnost o 20 %? Zkus `m` v buňce modelu.
+**Úkol 4.** O kolik se v řidším vzduchu zkrátí doba visení a jak se posunou rychlosti nejdelší výdrže a největšího doletu? Proč se dolet v horách téměř nemění, i když výkon roste? (Porovnejte, jak na hustotě závisí indukovaný a škodlivý výkon.) Co by se stalo, kdyby dron ve stejných horách nesl náklad, který zvýší hmotnost o 20 %? Zkuste `m` v buňce modelu.
 
 ### 6. Visení těsně nad zemí
 
 Blízko země se proud pod rotorem nemůže volně rozšířit, indukovaná rychlost klesne a stejný tah stojí méně výkonu. Cheeseman a Bennett (1955) to popsali vztahem $v_\mathrm{IGE} / v_\mathrm{OGE} = 1 - (R / 4z)^2$, kde $R$ je poloměr rotoru a $z$ jeho výška nad zemí. Vztah platí pro jeden rotor; u kvadrokoptéry se proudy čtyř vrtulí navíc ovlivňují.
 
-**Úkol 5.** Do jaké výšky nad zemí je vliv země u Mavicu znatelný (úspora výkonu nad 2 %)? Proč dron při přistání těsně nad zemí „plave“ a proč je to u velkých vrtulí výraznější v metrech? Proč ti vliv země nepomůže při letu nad vysokou vegetací nebo nad vodou se zvlněnou hladinou stejně jako nad betonem?
+**Úkol 5.** Do jaké výšky nad zemí je vliv země u Mavicu znatelný (úspora výkonu nad 2 %)? Proč dron při přistání těsně nad zemí „plave“ a proč je to u velkých vrtulí výraznější v metrech? Proč vám vliv země nepomůže při letu nad vysokou vegetací nebo nad vodou se zvlněnou hladinou stejně jako nad betonem?
 
-**Rozšíření (nepovinné).** Uprav model na Matrice 350 RTK (hmotnost 6,47 kg, vrtule 21″, baterie 2 × 263 Wh). Výrobce udává 55 min letu bez nákladu; doplň `T_FLIGHT`, odhadni `T_HOVER` a sleduj, jak výdrž klesá s nákladem až do maximální vzletové hmotnosti 9,2 kg.
+**Rozšíření (nepovinné).** Upravte model na Matrice 350 RTK (hmotnost 6,47 kg, vrtule 21″, baterie 2 × 263 Wh). Výrobce udává 55 min letu bez nákladu; doplňte `T_FLIGHT`, odhadněte `T_HOVER` a sledujte, jak výdrž klesá s nákladem až do maximální vzletové hmotnosti 9,2 kg.
 
 ## Co je potřeba
 

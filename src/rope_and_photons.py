@@ -18,7 +18,7 @@ def meta(P):
         "title": {"cs": "Fotony v pásmech " + P["sat_gen_cs"], "en": "Photons in the " + P["sat"] + " bands"},
         "visual": {"cs": "Švihadlo a fotony", "en": "Rope and photons"},
         "lead": {
-            "cs": """V laboratoři jsi sledoval vlnu na laně. Její rychlost $v$, vlnovou délku
+            "cs": """V laboratoři jste sledoval vlnu na laně. Její rychlost $v$, vlnovou délku
 $\\lambda$ (vzdálenost mezi sousedními vrcholy) a frekvenci $f$ (počet kmitů
 za sekundu) spojuje vztah
 
@@ -38,7 +38,7 @@ $h$ je Planckova konstanta; energii budeme vyjadřovat v elektronvoltech (eV),
 jednotce energie. **Kratší vlnová délka znamená vyšší frekvenci a větší energii
 fotonu.** Při stejné frekvenci znamená více fotonů dopadajících na stejnou
 plochu za sekundu více přenesené energie; energie jednotlivého fotonu se nemění.
-Tady to spočítáš pro skutečná pásma družice """ + P["sat"] + ".",
+Tady to spočítáte pro skutečná pásma družice """ + P["sat"] + ".",
             "en": """In the lab you watched a wave on a rope. Its speed $v$, wavelength
 $\\lambda$ (the distance between neighbouring crests) and frequency $f$ (the number of
 oscillations per second) are linked by
@@ -215,7 +215,7 @@ plt.show()
 print(f"blue (B2) / red (B4) photon: {bands.E_photon_eV['B2'] / bands.E_photon_eV['B4']:.2f} ×")
 ''')),
         ("task", t(
-            "Ověř poměr energií modrého a červeného fotonu jen z vlnových délek, bez konstant. Proč stačí poměr λ? Jak se změní energie jednoho fotonu, když je modré světlo dvakrát jasnější?",
+            "Ověřte poměr energií modrého a červeného fotonu jen z vlnových délek, bez konstant. Proč stačí poměr λ? Jak se změní energie jednoho fotonu, když je modré světlo dvakrát jasnější?",
             "Check the energy ratio of the blue and red photon from the wavelengths alone, without constants. Why is the ratio of λ enough? How does the energy of one photon change when the blue light is twice as bright?")),
         ("md", t(
             """## 4. Od energie záření k toku fotonů
@@ -264,7 +264,7 @@ fig.legend(loc="lower left", bbox_to_anchor=(0.08, 0.15)); plt.show()
 bands[["E0_W_m2_um", "E_photon_eV", "photons_per_s_m2_um"]].style.format("{:.3g}")
 ''')),
         ("task", t(
-            "Spektrální ozářenost E0 klesá od modré (B2) k SWIR 2 (B12) více než dvacetkrát. Klesá stejně i spektrální hustota toku fotonů? Vysvětli rozdíl. V kterém pásmu dopadá na metr čtvereční nejvíc fotonů na mikrometr spektra a proč to není pásmo s nejvyšším E0?",
+            "Spektrální ozářenost E0 klesá od modré (B2) k SWIR 2 (B12) více než dvacetkrát. Klesá stejně i spektrální hustota toku fotonů? Vysvětlete rozdíl. V kterém pásmu dopadá na metr čtvereční nejvíc fotonů na mikrometr spektra a proč to není pásmo s nejvyšším E0?",
             "The spectral irradiance E0 falls more than twentyfold from blue (B2) to SWIR 2 (B12). Does the spectral photon flux density fall in the same way? Explain the difference. In which band does the most photons per micrometre fall on a square metre, and why is it not the band with the highest E0?")),
         ("md", t(
             "## 5. Které pásmo uvidí křemíkový čip\n\nFoton detektor uvolní elektron jen tehdy, když má aspoň energii zakázaného pásu materiálu. U křemíku je to asi 1,12 eV. Spočítáme mezní vlnovou délku a podíváme se, jak velká část citlivosti každého pásma leží pod ní.",
@@ -285,7 +285,7 @@ bands["share_detectable"] = pd.Series(share)
 bands[["lambda_nm", "E_photon_eV", "share_detectable"]].style.format({"lambda_nm": "{:.0f}", "E_photon_eV": "{:.2f}", "share_detectable": "{:.0%}"})
 ''')),
         ("task", t(
-            "Která pásma Sentinelu-2 by křemíkový detektor zachytil celá, která jen zčásti a která vůbec? Nastav `Eg = 0.75` (InGaAs) a spusť buňku znovu. Co se změnilo? Sentinel-2 má pro pásma B10 až B12 detektory z HgCdTe: proč?",
+            "Která pásma Sentinelu-2 by křemíkový detektor zachytil celá, která jen zčásti a která vůbec? Nastavte `Eg = 0.75` (InGaAs) a spusťte buňku znovu. Co se změnilo? Sentinel-2 má pro pásma B10 až B12 detektory z HgCdTe: proč?",
             "Which Sentinel-2 bands would a silicon detector capture fully, partly and not at all? Set `Eg = 0.75` (InGaAs) and run the cell again. What changed? Sentinel-2 uses HgCdTe detectors for bands B10 to B12: why?")),
         ("md", t(
             "## 6. Termální záření a radar\n\nPorovnáme fotony z termálního pásma (10,9 µm, jako Landsat 8 TIRS) a z radaru Sentinel-1 (5,405 GHz) s typickou tepelnou energií kmitů v detektoru při pokojové teplotě, k · T.",
@@ -312,10 +312,10 @@ print(f"k·T at {T} K = {kT * 1000:.1f} meV")
 other.style.format({"lambda_m": "{:.3g}", "E_eV": "{:.3g}", "E_over_kT": "{:.3g}"})
 ''')),
         ("task", t(
-            "Termální foton má energii jen asi čtyřikrát větší než k · T, radarový foton je víc než tisíckrát slabší než k · T. Proč proto termální kamery s fotonovými detektory chladí a proč mikrobolometr a radarová anténa neměří jednotlivé fotony, ale ohřev, resp. elektrické pole vlny? Nastav `T = 77` (kapalný dusík) a porovnej.",
+            "Termální foton má energii jen asi čtyřikrát větší než k · T, radarový foton je víc než tisíckrát slabší než k · T. Proč proto termální kamery s fotonovými detektory chladí a proč mikrobolometr a radarová anténa neměří jednotlivé fotony, ale ohřev, resp. elektrické pole vlny? Nastavte `T = 77` (kapalný dusík) a porovnejte.",
             "A thermal photon has only about four times the energy of k · T, a radar photon is more than a thousand times weaker than k · T. Why are thermal cameras with photon detectors cooled, and why do a microbolometer and a radar antenna measure heating or the electric field of the wave rather than individual photons? Set `T = 77` (liquid nitrogen) and compare.")),
         ("task", t(
-            "Na jaké vlnové délce má foton energii 10 eV (přibližná hranice ionizace)? Do které oblasti spektra patří? Chemické vazby v molekulách mají energii v řádu několika eV. Vysvětli, proč jediný foton UV záření může poškodit DNA, zatímco silný radarový signál nese celkem víc energie, a přesto žádnou vazbu nerozbije ani nic neionizuje.",
+            "Na jaké vlnové délce má foton energii 10 eV (přibližná hranice ionizace)? Do které oblasti spektra patří? Chemické vazby v molekulách mají energii v řádu několika eV. Vysvětlete, proč jediný foton UV záření může poškodit DNA, zatímco silný radarový signál nese celkem víc energie, a přesto žádnou vazbu nerozbije ani nic neionizuje.",
             "At what wavelength does a photon have an energy of 10 eV (the approximate ionisation threshold)? Which part of the spectrum is it? Chemical bonds in molecules have energies of a few eV. Explain why a single UV photon can damage DNA while a strong radar signal carries more energy in total and still breaks no bond and ionises nothing.")),
         ("task", t(
         "+ Spolužáci mohou mít notebook pro jinou družici řady Sentinel-2 (2A, 2B nebo 2C). Porovnejte střední vlnové délky pásem a hodnoty E0: o kolik nanometrů se pásma stejného jména liší a proč s tím musí počítat, kdo skládá časovou řadu ze snímků více družic?",

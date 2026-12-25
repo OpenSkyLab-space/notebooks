@@ -9,7 +9,7 @@ META = {
               "en": "The drone as a measuring instrument: timing, position and angles on a real flight"},
     "visual": {"cs": "Dron jako měřicí přístroj", "en": "The drone as a measuring instrument"},
     "lead": {
-        "cs": "Laboratoř ukazuje, že dron je soustava přístrojů: přijímač GNSS, barometr, inerciální jednotka, gimbal a kamera, které měří každý trochu jinde a v trochu jiném okamžiku. Tady to ověříš na skutečném mapovacím letu nad Bahnami (DJI Mavic 2 Pro, bez RTK). Ke každému snímku máš polohu a výšky zapsané dronem, natočení těla a kamery a střed kamery spočtený z fotogrammetrie (SfM). Z jejich rozdílů zjistíš, jak rychle dron letěl, jak se naklání, o kolik se zpožďuje zápis polohy a jak moc se obraz rozmaže.",
+        "cs": "Laboratoř ukazuje, že dron je soustava přístrojů: přijímač GNSS, barometr, inerciální jednotka, gimbal a kamera, které měří každý trochu jinde a v trochu jiném okamžiku. Tady to ověříte na skutečném mapovacím letu nad Bahnami (DJI Mavic 2 Pro, bez RTK). Ke každému snímku máte polohu a výšky zapsané dronem, natočení těla a kamery a střed kamery spočtený z fotogrammetrie (SfM). Z jejich rozdílů zjistíte, jak rychle dron letěl, jak se naklání, o kolik se zpožďuje zápis polohy a jak moc se obraz rozmaže.",
         "en": "The lab shows that a drone is a set of instruments: a GNSS receiver, a barometer, an inertial unit, a gimbal and a camera, each measuring in a slightly different place and at a slightly different moment. Here you test this on a real mapping flight over Bahna (DJI Mavic 2 Pro, no RTK). For each image you have the position and heights recorded by the drone, the body and camera orientation and the camera centre computed by photogrammetry (SfM). From their differences you find how fast the drone flew, how it tilts, how much the position record lags and how much the image is blurred.",
     },
     "goal": {
@@ -177,7 +177,7 @@ def cells(t):
         ("md", t("Během expozice se dron posune o v · t_exp. Když je to víc než asi polovina pixelu na zemi (GSD), snímek se viditelně rozmaže. Kamera L1D-20c nemá mechanickou závěrku: čip se vyčítá po řádcích (rolling shutter) a během vyčtení se dron posune o v · t_read.",
                  "During the exposure the drone moves by v · t_exp. If that is more than about half a ground pixel (GSD), the image is visibly blurred. The L1D-20c camera has no mechanical shutter: the sensor is read out row by row (rolling shutter) and during readout the drone moves by v · t_read.")),
         ("code", t(*BLUR)),
-        ("task", t("Jaké expoziční časy kamera použila a jak velké je rozmazání v pixelech? Jaký nejdelší čas by při této rychlosti a výšce dal rozmazání pod 0,5 px? Co bys změnil v plánu letu, kdyby bylo pod mrakem tmavěji?",
+        ("task", t("Jaké expoziční časy kamera použila a jak velké je rozmazání v pixelech? Jaký nejdelší čas by při této rychlosti a výšce dal rozmazání pod 0,5 px? Co byste změnil v plánu letu, kdyby bylo pod mrakem tmavěji?",
                    "Which exposure times did the camera use and how large is the blur in pixels? What is the longest time that would keep the blur below 0.5 px at this speed and height? What would you change in the flight plan if it were darker under clouds?")),
         ("md", t("## 6. Výška z GNSS a z barometru", "## 6. GNSS and barometric height")),
         ("md", t("Dron měří výšku barometrem (rozdíl tlaku proti místu vzletu) a přijímačem GNSS. `h_gnss` je absolutní výška z XMP posunutá tak, aby šla porovnat s `h_baro`.",

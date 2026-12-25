@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Kalibrace multispektrální kamery](https://opens
 
 ## O čem notebook je
 
-Laboratoř ukazuje, co s odrazivostí udělá mrak, náklon dronu, vinětace a malý panel. Tady projdeš celý řetězec na skutečných snímcích kamery MicaSense Altum: snímek kalibračního panelu před letem a snímek z letu nad křižovatkou silnic, lesem, stromořadím a travnatým polem. Všechny potřebné údaje (černá úroveň, vinětace, kalibrační koeficienty, odrazivost panelu, údaje senzoru osvětlení DLS 2) jsou uložené přímo v souborech TIFF.
+Laboratoř ukazuje, co s odrazivostí udělá mrak, náklon dronu, vinětace a malý panel. Tady projdete celý řetězec na skutečných snímcích kamery MicaSense Altum: snímek kalibračního panelu před letem a snímek z letu nad křižovatkou silnic, lesem, stromořadím a travnatým polem. Všechny potřebné údaje (černá úroveň, vinětace, kalibrační koeficienty, odrazivost panelu, údaje senzoru osvětlení DLS 2) jsou uložené přímo v souborech TIFF.
 
 ## Cíl
 
@@ -41,7 +41,7 @@ Parametry, které student mění:
 
 - `BAND = 4`: pásmo 1 modré, 2 zelené, 3 červené, 4 NIR, 5 red edge
 
-**Úkol 1.** Projdi pásma 1 až 5. O kolik procent zesiluje korekce vinětace signál v rohu snímku a ve kterém pásmu nejvíc? Kolik procent pixelů je saturovaných a kde ve snímku jsou? Proč saturovaný pixel nejde opravit žádnou kalibrací a co s tím při letu uděláš?
+**Úkol 1.** Projděte pásma 1 až 5. O kolik procent zesiluje korekce vinětace signál v rohu snímku a ve kterém pásmu nejvíc? Kolik procent pixelů je saturovaných a kde ve snímku jsou? Proč saturovaný pixel nejde opravit žádnou kalibrací a co s tím při letu uděláte?
 
 ### 3. Kalibrační panel
 
@@ -56,7 +56,7 @@ Parametry, které student mění:
 - `SHRINK = 1.0`: zmenšení oblasti z metadat (1 = celá oblast, 0,3 = jen střed)
 - `GROW_PX = 0`: oblast naopak zvětšit o tolik pixelů (napodobí nepřesné vyznačení panelu)
 
-**Úkol 2.** Nastav GROW_PX na 30, 60 a 90 (podívej se na detail, kam oblast sahá): jak se změní průměrná radiance panelu a koeficient k? O kolik procent by se tím posunula odrazivost celé mapy? Pak nastav SHRINK = 0,2: co se stane s variabilitou a proč? Proč se do průměru berou jen pixely ze středu panelu a proč musí být panel na snímku dost velký (kolik pixelů tu má)?
+**Úkol 2.** Nastavte GROW_PX na 30, 60 a 90 (podívejte se na detail, kam oblast sahá): jak se změní průměrná radiance panelu a koeficient k? O kolik procent by se tím posunula odrazivost celé mapy? Pak nastavte SHRINK = 0,2: co se stane s variabilitou a proč? Proč se do průměru berou jen pixely ze středu panelu a proč musí být panel na snímku dost velký (kolik pixelů tu má)?
 
 ### 4. Senzor osvětlení DLS a jeho náklon
 
@@ -84,7 +84,7 @@ Parametry, které student mění:
 
 - `REGIONS = {"silnice": (slice(500, 840), slice(660, 750)), "travnaté pole": (slice(200, 800), slice(1550, 1950)), "les": (slice(100, 800), slice(40, 500))}`: oblasti (řádky, sloupce)
 
-**Úkol 4.** Jakou odrazivost panelu dá metoda „jen DLS“ a o kolik procent se liší od kalibračního listu? Která metoda je tu nejspolehlivější a proč? O kolik se liší „jen panel“ a „panel + DLS“ a čím to je (vrať se ke kroku 4)? Odpovídají křivky silnice, travnatého pole a lesa tomu, co znáš ze spektrálních signatur?
+**Úkol 4.** Jakou odrazivost panelu dá metoda „jen DLS“ a o kolik procent se liší od kalibračního listu? Která metoda je tu nejspolehlivější a proč? O kolik se liší „jen panel“ a „panel + DLS“ a čím to je (vraťte se ke kroku 4)? Odpovídají křivky silnice, travnatého pole a lesa tomu, co znáte ze spektrálních signatur?
 
 ### 6. NDVI a co s ním dělá kalibrace
 
@@ -98,7 +98,7 @@ Parametry, které student mění:
 
 - `NDVI_MIN = 0.5`: práh NDVI pro „vegetaci“
 
-**Úkol 5.** Proč se NDVI z radiance tolik liší od NDVI z odrazivosti, i když jde o stejný snímek? Proč vynechání korekce vinětace NDVI skoro nezmění, ale odrazivost v rozích ano (srovnej s krokem 2)? Jak by se změnil podíl vegetace, kdyby někdo prahoval NDVI z radiance?
+**Úkol 5.** Proč se NDVI z radiance tolik liší od NDVI z odrazivosti, i když jde o stejný snímek? Proč vynechání korekce vinětace NDVI skoro nezmění, ale odrazivost v rozích ano (srovnejte s krokem 2)? Jak by se změnil podíl vegetace, kdyby někdo prahoval NDVI z radiance?
 
 **Rozšíření (nepovinné).** Spolužáci mohou mít notebook pro jinou kameru (RedEdge-MX, Altum, Altum-PT). Porovnejte koeficient k z panelu, změnu ozáření mezi panelem a letem a rozdíl metod „jen DLS“ a „panel + DLS“. Liší se víc kamery, nebo podmínky osvětlení při letu?
 

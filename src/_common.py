@@ -111,7 +111,7 @@ def open_meteo(params, tries=6):
         except requests.RequestException as e:
             reason = type(e).__name__
         print("Open-Meteo:", reason, "– zkusím znovu"); time.sleep(5 * (i + 1))
-    raise RuntimeError("Open-Meteo neodpovídá, spusť buňku za chvíli znovu.")
+    raise RuntimeError("Open-Meteo neodpovídá, spusťte buňku za chvíli znovu.")
 ''',
     "en": '''
 def open_meteo(params, tries=6):

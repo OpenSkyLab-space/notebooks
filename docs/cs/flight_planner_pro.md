@@ -4,7 +4,7 @@ Popis notebooku k laboratoři [Plánovač letu dronu](https://openskylab.space/e
 
 ## O čem notebook je
 
-Pokročilá verze notebooku k plánování letu. Na zalesněném svahu údolí Vltavy u Roztok porovnáš tři způsoby, jak držet výšku: stálou nad místem vzletu, sledování terénu z DMR 5G a sledování povrchu korun z DMP 1G. Pro každý spočítáš, na kolika snímcích je každý bod vidět, jaký je odstup od stromů a jak rychle by dron musel stoupat. Pak podle dnešní předpovědi větru vybereš směr linek a rozdělíš misi na lety po jedné baterii.
+Pokročilá verze notebooku k plánování letu. Na zalesněném svahu údolí Vltavy u Roztok porovnáte tři způsoby, jak držet výšku: stálou nad místem vzletu, sledování terénu z DMR 5G a sledování povrchu korun z DMP 1G. Pro každý spočítáte, na kolika snímcích je každý bod vidět, jaký je odstup od stromů a jak rychle by dron musel stoupat. Pak podle dnešní předpovědi větru vyberete směr linek a rozdělíte misi na lety po jedné baterii.
 
 ## Cíl
 
@@ -39,9 +39,9 @@ Parametry, které student mění:
 
 Pro každý snímek spočítáme, které buňky povrchu leží v jeho záběru. Záběr se zvětšuje s výškou kamery nad tím, co vidí, takže koruny blíž ke kameře pokryje menší výřez. Porovnáme tři režimy: **stálá** výška H0 nad místem vzletu, **terén** (H0 nad DMR 5G) a **povrch** (H0 nad DMP 1G). U sledování se výškový profil linky vyhlazuje (`SMOOTH`).
 
-**Úkol 1.** Na rovině by byl každý bod na tolika snímcích, kolik vypsala buňka s plánem. Proč při sledování terénu vychází medián menší a při stálé výšce a sledování povrchu větší? Kde v mapě stálé výšky jsou místa s nejmenším počtem snímků a proč? Pro fotogrammetrii lesa se obvykle doporučuje vyšší překryv: změň `FO` a `SO` a sleduj podíl bodů s méně než 9 snímky.
+**Úkol 1.** Na rovině by byl každý bod na tolika snímcích, kolik vypsala buňka s plánem. Proč při sledování terénu vychází medián menší a při stálé výšce a sledování povrchu větší? Kde v mapě stálé výšky jsou místa s nejmenším počtem snímků a proč? Pro fotogrammetrii lesa se obvykle doporučuje vyšší překryv: změňte `FO` a `SO` a sledujte podíl bodů s méně než 9 snímky.
 
-**Úkol 2.** Podívej se na nejmenší odstup od povrchu a rozsah GSD. Proč je při stálé výšce odstup nad nejvyššími korunami nejmenší a GSD nejvíc kolísá? Co by se stalo při sledování terénu, kdyby stromy od skenování v letech 2009–2013 vyrostly o 5 m nebo kdyby v území stál stožár, který DMP nezachytil? Nastav `H0 = 50` a porovnej.
+**Úkol 2.** Podívejte se na nejmenší odstup od povrchu a rozsah GSD. Proč je při stálé výšce odstup nad nejvyššími korunami nejmenší a GSD nejvíc kolísá? Co by se stalo při sledování terénu, kdyby stromy od skenování v letech 2009–2013 vyrostly o 5 m nebo kdyby v území stál stožár, který DMP nezachytil? Nastavte `H0 = 50` a porovnejte.
 
 ### 4. Jak rychle by dron musel stoupat
 
@@ -51,7 +51,7 @@ Parametry, které student mění:
 
 - `V_UP, V_DOWN = 6.0, 6.0`: nejvyšší rychlost stoupání a klesání (m/s), Mavic 3E v normálním režimu
 
-**Úkol 3.** Proč je profil povrchu mnohem strmější než profil terénu, i když jde o stejné linky? Jakou nejkratší délku vyhlazení potřebuješ, aby dron při 8 m/s stačil s limitem 6 m/s, a co tím ztratíš (sloupce s tím, o kolik letí výš než H0)? Jak by se výsledek změnil při rychlosti 12 m/s?
+**Úkol 3.** Proč je profil povrchu mnohem strmější než profil terénu, i když jde o stejné linky? Jakou nejkratší délku vyhlazení potřebujete, aby dron při 8 m/s stačil s limitem 6 m/s, a co tím ztratíte (sloupce s tím, o kolik letí výš než H0)? Jak by se výsledek změnil při rychlosti 12 m/s?
 
 ### 5. Vítr a směr linek
 
@@ -59,11 +59,11 @@ Dron drží rychlost vůči vzduchu V. Na lince po větru se rychlost vůči zem
 
 Parametry, které student mění:
 
-- `WIND = float(met.wind_speed_80m.iloc[hour])`: rychlost větru (m/s); výchozí je největrnější hodina dneška mezi 6 a 20 h
+- `WIND = float(met.wind_speed_80m.iloc[hour])`: rychlost větru (m/s); výchozí je dnešní hodina s nejsilnějším větrem mezi 6 a 20 h
 - `WDIR = float(met.wind_direction_80m.iloc[hour])`: odkud vítr fouká (°, 0 = od severu)
 - `T_TURN = 8.0`: čas na jednu otočku (s), orientačně
 
-**Úkol 4.** Při jakém azimutu je dnes mise nejkratší a jak velký je rozdíl proti nejhoršímu? Proč jsou linky po větru a proti větru pomalejší než linky napříč větru, i když se zisk po větru a ztráta proti větru zdánlivě vyrovnají? Nastav `WIND = 2` a pak `WIND = 0`: který azimut vyhraje teď a proč (počet linek a otoček)? Co se stane, když `WIND` přesáhne `V`?
+**Úkol 4.** Při jakém azimutu je dnes mise nejkratší a jak velký je rozdíl proti nejhoršímu? Proč jsou linky po větru a proti větru pomalejší než linky napříč větru, i když se zisk po větru a ztráta proti větru zdánlivě vyrovnají? Nastavte `WIND = 2` a pak `WIND = 0`: který azimut vyhraje teď a proč (počet linek a otoček)? Co se stane, když `WIND` přesáhne `V`?
 
 ### 6. Rozdělení mise na baterie
 
@@ -74,9 +74,9 @@ Parametry, které student mění:
 - `AZ = int(orient["čas (min)"].idxmin())`: azimut linek (°); výchozí je nejrychlejší z tabulky
 - `E_BAT, TEMP, RESERVE = 77.0, 1.0, 0.20`: baterie (Wh), využitelná kapacita (v mrazu 0,7–0,8), rezerva při přistání
 
-**Úkol 5.** Kolik letů mise potřebuje a proč mají lety různý počet linek? Přesuň místo vzletu `HOME` do středu území (600, 400) a spusť znovu buňky od načtení dat: ušetříš let? Nastav `TEMP = 0.75` jako v mrazu. Proč se při plánování počítá s návratem proti větru, i když vítr může během letu zeslábnout?
+**Úkol 5.** Kolik letů mise potřebuje a proč mají lety různý počet linek? Přesuňte místo vzletu `HOME` do středu území (600, 400) a spusťte znovu buňky od načtení dat: ušetříte let? Nastavte `TEMP = 0.75` jako v mrazu. Proč se při plánování počítá s návratem proti větru, i když vítr může během letu zeslábnout?
 
-**Rozšíření (nepovinné).** Nastav `LON, LAT` na svah nad Brněnskou přehradou (16.4798, 49.2467) nebo na údolí u Hosína u Hluboké nad Vltavou (14.4769, 49.0452), kde stoupá terén také od východu k západu, a porovnej pokrytí, vyhlazení a počet letů s Roztoky.
+**Rozšíření (nepovinné).** Nastavte `LON, LAT` na svah nad Brněnskou přehradou (16.4798, 49.2467) nebo na údolí u Hosína u Hluboké nad Vltavou (14.4769, 49.0452), kde stoupá terén také od východu k západu, a porovnejte pokrytí, vyhlazení a počet letů s Roztoky.
 
 ## Co je potřeba
 

@@ -6,7 +6,7 @@ META = {
               "en": "Rope and photons, advanced: how many photons a Sentinel-2 pixel and a drone pixel collect"},
     "visual": {"cs": "Švihadlo a fotony", "en": "Rope and photons"},
     "lead": {
-        "cs": "Pokročilá verze notebooku o fotonech. Ze skutečné scény Sentinel-2 nad Roztoky spočítáš, kolik fotonů dopadne za dobu přeletu jednoho pixelu na detektor v pásmech B02, B04, B08 a B11, jaký z toho plyne odstup signálu od šumu a jak ho mění velikost dalekohledu. Pak stejný výpočet uděláš pro kameru na dronu a zjistíš, proč malý objektiv nízko nad zemí sbírá podobně mnoho fotonů jako dalekohled na dráze.",
+        "cs": "Pokročilá verze notebooku o fotonech. Ze skutečné scény Sentinel-2 nad Roztoky spočítáte, kolik fotonů dopadne za dobu přeletu jednoho pixelu na detektor v pásmech B02, B04, B08 a B11, jaký z toho plyne odstup signálu od šumu a jak ho mění velikost dalekohledu. Pak stejný výpočet uděláte pro kameru na dronu a zjistíte, proč malý objektiv nízko nad zemí sbírá podobně mnoho fotonů jako dalekohled na dráze.",
         "en": "The advanced version of the photons notebook. From a real Sentinel-2 scene over Roztoky you compute how many photons reach the detector in bands B02, B04, B08 and B11 during the time the satellite crosses one pixel, what signal-to-noise ratio follows from that and how the telescope size changes it. You then do the same calculation for a drone camera and find out why a small lens low above the ground collects about as many photons as a telescope in orbit.",
     },
     "goal": {
@@ -174,10 +174,10 @@ print(f"ground-track speed {v_ground / 1000:.2f} km/s, pupil area {A * 1e4:.0f} 
 pd.DataFrame(rows).T.round(3)
 ''')),
         ("task", t(
-            "Proč má B11 nejvíc fotoelektronů, i když je zář v krátkovlnném infračerveném pásmu nižší než v blízkém infračerveném? Rozlož rozdíl mezi B04 a B11 na příspěvky šířky pásma, vlnové délky (energie fotonu), velikosti pixelu a doby přeletu.",
+            "Proč má B11 nejvíc fotoelektronů, i když je zář v krátkovlnném infračerveném pásmu nižší než v blízkém infračerveném? Rozložte rozdíl mezi B04 a B11 na příspěvky šířky pásma, vlnové délky (energie fotonu), velikosti pixelu a doby přeletu.",
             "Why does B11 have the most photoelectrons although the radiance in the shortwave infrared is lower than in the near infrared? Split the difference between B04 and B11 into the contributions of band width, wavelength (photon energy), pixel size and crossing time.")),
         ("task", t(
-            "Porovnej SNR tmavých (2 %) a světlých (98 %) pixelů v B04. Které povrchy ve výřezu to jsou? Změň `ETA` na 0,6 a pak na 0,15: jak se změní SNR a proč jen s odmocninou?",
+            "Porovnejte SNR tmavých (2 %) a světlých (98 %) pixelů v B04. Které povrchy ve výřezu to jsou? Změňte `ETA` na 0,6 a pak na 0,15: jak se změní SNR a proč jen s odmocninou?",
             "Compare the SNR of dark (2 %) and bright (98 %) pixels in B04. Which surfaces in the window are they? Change `ETA` to 0.6 and then to 0.15: how does SNR change, and why only with the square root?")),
         ("md", t(
             "## 3. Jak vypadá fotonový šum\n\nNasimulujeme snímek B04 tak, jak by ho zachytily pupily různé velikosti: místo očekávaného počtu N vylosujeme pro každý pixel náhodné číslo z Poissonova rozdělení. Obraz terénu je ve všech třech stejný, mění se jen šum.",
@@ -208,7 +208,7 @@ for a, D in zip(ax, DIAMETERS):
 plt.show()
 ''')),
         ("task", t(
-            "Pupila se zmenší třikrát (150 → 50 mm). Kolikrát klesne N a kolikrát SNR? Při jakém průměru pupily by SNR mediánu v B04 kleslo pod 10? Ověř změnou `DIAMETERS`.",
+            "Pupila se zmenší třikrát (150 → 50 mm). Kolikrát klesne N a kolikrát SNR? Při jakém průměru pupily by SNR mediánu v B04 kleslo pod 10? Ověřte změnou `DIAMETERS`.",
             "The pupil shrinks three times (150 → 50 mm). By what factor does N drop, and by what factor SNR? At what pupil diameter would the median SNR in B04 fall below 10? Check by changing `DIAMETERS`.")),
         ("md", t(
             "## 4. Dron proti družici\n\nPro dron počítáme se stejným pásmem B04 a stejnou září, protože scéna je stejná. Doba expozice je tu nejdelší možná, aby se obraz za letu nerozmazal o víc než jeden pixel (pixel / rychlost). Parametry dronu jsou orientační, odpovídají malé multispektrální kameře.",
@@ -237,7 +237,7 @@ for label, D, H, g, t in [("Sentinel-2 MSI", D_PUPIL, H_ORBIT, gsd, gsd / v_grou
 pd.DataFrame(cmp).T.style.format("{:.3g}")
 ''')),
         ("task", t(
-            "Pupila dronu má asi 2500krát menší plochu než pupila MSI, a přesto je počet fotoelektronů srovnatelný, dokonce vyšší. Vysvětli to pomocí součinu A·Ω a doby expozice. Co se stane s N, když dron poletí dvakrát výš se stejnou kamerou (pixel se zvětší dvakrát)?",
+            "Pupila dronu má asi 2500krát menší plochu než pupila MSI, a přesto je počet fotoelektronů srovnatelný, dokonce vyšší. Vysvětlete to pomocí součinu A·Ω a doby expozice. Co se stane s N, když dron poletí dvakrát výš se stejnou kamerou (pixel se zvětší dvakrát)?",
             "The drone pupil has about 2500 times smaller area than the MSI pupil, and yet the number of photoelectrons is comparable, even higher. Explain it with the product A·Ω and the exposure time. What happens to N when the drone flies twice as high with the same camera (the pixel doubles)?")),
         ("md", t(
             "## 5. Slučování pixelů a kvantování\n\nSloučením n × n pixelů se sečtou fotoelektrony, signál roste s n², šum s n, SNR tedy s n. Na konci porovnáme fotonový šum s krokem kvantování: hodnota v L1C je celé číslo (DN) a jeden krok DN odpovídá určitému počtu elektronů.",
@@ -268,9 +268,9 @@ step_e = photons(step_L, info[bid]["lambda_um"], info[bid]["width_um"], 10)
 print(f"one DN in B04 = {step_e:.1f} e⁻ (at ETA = {ETA}); quantisation noise = step/√12 = {step_e / np.sqrt(12):.1f} e⁻, photon noise at the median = {np.sqrt(N10):.0f} e⁻")
 ''')),
         ("task", t(
-            "Kolikrát vzroste SNR, když 10m pixely sloučíš do 60 m? Co tím ztratíš? Je kvantování L1C pro přesnost hodnot důležité, nebo převládá fotonový šum? Co by se stalo, kdyby se odrazivost ukládala jen s 8 bity (krok 1/255)?",
+            "Kolikrát vzroste SNR, když 10m pixely sloučíte do 60 m? Co tím ztratíte? Je kvantování L1C pro přesnost hodnot důležité, nebo převládá fotonový šum? Co by se stalo, kdyby se odrazivost ukládala jen s 8 bity (krok 1/255)?",
             "By what factor does SNR grow when 10 m pixels are merged into 60 m? What do you lose? Does L1C quantisation matter for the accuracy of the values, or does photon noise dominate? What would happen if reflectance were stored with only 8 bits (step 1/255)?")),
         ("task", t(
-            "+ Změň `H_ORBIT` na 500 km a `D_PUPIL` tak, aby SNR zůstalo stejné. Porovnej výsledek s menšími družicemi pro pozorování Země, o kterých něco víš.",
+            "+ Změňte `H_ORBIT` na 500 km a `D_PUPIL` tak, aby SNR zůstalo stejné. Porovnejte výsledek s menšími družicemi pro pozorování Země, o kterých něco víte.",
             "+ Change `H_ORBIT` to 500 km and `D_PUPIL` so that SNR stays the same. Compare the result with smaller Earth observation satellites you know something about.")),
     ]
