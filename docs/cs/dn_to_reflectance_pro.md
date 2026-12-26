@@ -43,7 +43,7 @@ kde $\varphi_s$ je azimut Slunce. Přímé ozáření svahu je úměrné cos i; 
 
 Vezmeme lesní pixely podle WorldCoveru a proložíme přímku $\rho = m \cos i + b$. Kdyby svah osvětlovalo jen přímé Slunce a les odrážel stejně do všech směrů, byla by odrazivost úměrná cos i a posun b by byl nulový. Poměr $C = b/m$ je základem C-korekce (Teillet a kol. 1982).
 
-**Úkol 2.** Ve kterém pásmu a období je vztah s cos i nejsilnější? Proč má modré pásmo velké C, tedy velký posun ve srovnání se sklonem, a SWIR skoro nulové? Spoj to s podílem difuzního světla oblohy v jednotlivých vlnových délkách.
+**Úkol 2.** Ve kterém pásmu a období je vztah s cos i nejsilnější? Proč má modré pásmo velké C, tedy velký posun ve srovnání se sklonem, a SWIR skoro nulové? Spojte to s podílem difuzního světla oblohy v jednotlivých vlnových délkách.
 
 ### 4. Pět korekcí
 
@@ -71,7 +71,7 @@ Parametry, které student mění:
 
 ## Co je potřeba
 
-Google účet a prohlížeč; notebook běží v Google Colab a nic se neinstaluje do počítače. Buňky se spouštějí popořadě shora dolů, odpovědi se píšou do buněk *Tvoje odpověď* pod úkoly.
+Google účet a prohlížeč; notebook běží v Google Colab a nic se neinstaluje do počítače. Buňky se spouštějí popořadě shora dolů, odpovědi se píšou do buněk *Vaše odpověď* pod úkoly.
 
 ## Zdroje dat a literatura
 

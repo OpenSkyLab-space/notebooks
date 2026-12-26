@@ -72,7 +72,7 @@ NDVI lze ze Sentinelu-2 spočítat s širokým pásmem B8 (střed kolem 833 nm, 
 
 ## Co je potřeba
 
-Google účet a prohlížeč; notebook běží v Google Colab a nic se neinstaluje do počítače. Buňky se spouštějí popořadě shora dolů, odpovědi se píšou do buněk *Tvoje odpověď* pod úkoly.
+Google účet a prohlížeč; notebook běží v Google Colab a nic se neinstaluje do počítače. Buňky se spouštějí popořadě shora dolů, odpovědi se píšou do buněk *Vaše odpověď* pod úkoly.
 
 ## Zdroje dat a literatura
 
