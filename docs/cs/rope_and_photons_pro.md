@@ -82,7 +82,7 @@ Sloučením n × n pixelů se sečtou fotoelektrony, signál roste s n², šum s
 
 ## Co je potřeba
 
-Google účet a prohlížeč; notebook běží v Google Colab a nic se neinstaluje do počítače. Buňky se spouštějí popořadě shora dolů, odpovědi se píšou do buněk *Tvoje odpověď* pod úkoly.
+Google účet a prohlížeč; notebook běží v Google Colab a nic se neinstaluje do počítače. Buňky se spouštějí popořadě shora dolů, odpovědi se píšou do buněk *Vaše odpověď* pod úkoly.
 
 ## Zdroje dat a literatura
 
