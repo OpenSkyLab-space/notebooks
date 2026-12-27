@@ -222,7 +222,7 @@ plt.show()
 pd.DataFrame(rows).set_index(["season", "band"]).round(3)
 ''')),
         ("task", t(
-            "Ve kterém pásmu a období je vztah s cos i nejsilnější? Proč má modré pásmo velké C, tedy velký posun ve srovnání se sklonem, a SWIR skoro nulové? Spoj to s podílem difuzního světla oblohy v jednotlivých vlnových délkách.",
+            "Ve kterém pásmu a období je vztah s cos i nejsilnější? Proč má modré pásmo velké C, tedy velký posun ve srovnání se sklonem, a SWIR skoro nulové? Spojte to s podílem difuzního světla oblohy v jednotlivých vlnových délkách.",
             "In which band and season is the relationship with cos i strongest? Why does the blue band have a large C, i.e. a large offset compared with the slope, and SWIR almost zero? Relate it to the share of diffuse skylight at different wavelengths.")),
         ("md", t(
             "## 4. Pět korekcí\n\nKosinová korekce ρ · cos θ_s / cos i předpokládá jen přímé světlo. C-korekce přidá C do čitatele i jmenovatele, Minnaertova korekce ρ · (cos θ_s / cos i)^k odhadne exponent k z dat a SCS+C (Soenen a kol. 2005) bere v úvahu, že stromy rostou svisle, ne kolmo ke svahu. Hodnotíme korelaci s cos i po korekci, rozptyl odrazivosti lesa a poměr mediánů na strmých jižních a severních svazích (u stejného lesa by měl být blízko 1).",

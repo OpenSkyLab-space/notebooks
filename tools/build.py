@@ -204,13 +204,13 @@ def header(meta, lang):
         "",
         t("**Data:** ", "**Data:** ") + meta["data"][lang],
         "",
-        t(f"**Úkoly:** {meta['tasks']['cs']}. Odpovědi piš do buněk *Tvoje odpověď* pod úkoly. "
+        t(f"**Úkoly:** {meta['tasks']['cs']}. Odpovědi pište do buněk *Vaše odpověď* pod úkoly. "
           f"Řádky označené `# ◀ parametr` můžete měnit a buňku spustit znovu (Shift + Enter).",
           f"**Tasks:** {meta['tasks']['en']}. Write your answers in the *Your answer* cells below the tasks. "
           f"Lines marked `# ◀ parameter` are meant to be changed; run the cell again with Shift + Enter."),
         "",
         t(f"**Čas:** asi {meta['minutes']} min. Potřebujete Google účet (Colab); nic se neinstaluje do počítače. "
-          "Buňky spouštěj popořadě shora dolů.",
+          "Buňky spouštějte popořadě shora dolů.",
           f"**Time:** about {meta['minutes']} min. You need a Google account (Colab); nothing is installed on your computer. "
           "Run the cells in order from top to bottom."),
     ]
@@ -384,7 +384,7 @@ def build_one(stem, meta, cells_fn):
                 n_task += not text.startswith("+")
                 label = t("Úkol", "Task") + f" {n_task}" if not text.startswith("+") else t("Rozšíření (nepovinné)", "Extension (optional)")
                 cells.append(nbf.v4.new_markdown_cell(f"> **✏️ {label}.** " + text.lstrip("+ ").replace("\n", "\n> ")))
-                cells.append(nbf.v4.new_markdown_cell(t("*Tvoje odpověď:* ", "*Your answer:* ")))
+                cells.append(nbf.v4.new_markdown_cell(t("*Vaše odpověď:* ", "*Your answer:* ")))
             else:
                 raise ValueError(kind)
         assert not lab_cells, (stem, "lab settings cell needs a setup cell to follow")

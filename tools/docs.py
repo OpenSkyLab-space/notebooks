@@ -93,7 +93,7 @@ def page(stem, meta, cells_fn, lang):
         t("## Co je potřeba", "## Requirements"),
         "",
         t("Google účet a prohlížeč; notebook běží v Google Colab a nic se neinstaluje do počítače. "
-          "Buňky se spouštějí popořadě shora dolů, odpovědi se píšou do buněk *Tvoje odpověď* pod úkoly.",
+          "Buňky se spouštějí popořadě shora dolů, odpovědi se píšou do buněk *Vaše odpověď* pod úkoly.",
           "A Google account and a browser; the notebook runs in Google Colab and nothing is installed on the computer. "
           "Cells are run in order from top to bottom, answers go into the *Your answer* cells below the tasks."),
         "",
